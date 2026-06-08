@@ -1,0 +1,485 @@
+\graphicspath{{contents/}}
+
+% ----------------------------------------
+\section{はじめに}
+% ----------------------------------------
+
+低マッハ数流れにおける空力騒音（aeroacoustic noise）の
+数値予測は，自動車・航空機・楽器など広範な工学分野において
+重要な課題である．
+支配方程式の観点から，空力音響の数値計算手法は大きく
+\textbf{直接解法}と\textbf{分離解法}の二つに分類される．
+直接解法は圧縮性 Navier--Stokes (NS) 方程式を単一のソルバで
+解くのに対し，分離解法は非圧縮性 NS 方程式による流れ場解析と，
+acoustic analogy に基づく音響場解析を順次あるいは並列に実施する．
+本レポートでは，講義資料をもとに両手法の数学的背景，
+利点と欠点，および計算コストの観点から両者を比較・考察する．
+
+% ----------------------------------------
+\section{直接解法}
+% ----------------------------------------
+
+\subsection{支配方程式}
+
+直接解法では，圧縮性 NS 方程式（エネルギー保存式を含む）を
+そのまま離散化・求解することにより，流れ場と音場を同時に得る．
+支配方程式は，質量，運動量，エネルギーの保存則から導かれる
+以下の系で記述される．
+
+\begin{equation}
+  \frac{\partial \bm{Q}}{\partial t}
+  + \frac{\partial \bm{E}}{\partial x}
+  + \frac{\partial \bm{F}}{\partial y}
+  + \frac{\partial \bm{G}}{\partial z}
+  = \frac{\partial \bm{E}_v}{\partial x}
+  + \frac{\partial \bm{F}_v}{\partial y}
+  + \frac{\partial \bm{G}_v}{\partial z}
+  + \bm{V}
+  \label{eq:NS_compressible}
+\end{equation}
+
+ここで $\bm{Q}$ は保存量ベクトル，$\bm{E},\bm{F},\bm{G}$ は
+対流フラックス，$\bm{E}_v,\bm{F}_v,\bm{G}_v$ は粘性フラックス，
+$\bm{V}$ は埋め込み境界法（volume penalization 法）の
+仮想外力項を表す．
+複雑形状への対応として埋め込み境界法が用いられる場合，
+マスク関数 $\chi(\bm{x})$ を
+
+\begin{equation}
+  \chi(\bm{x}) =
+  \begin{cases}
+    1 & \text{（物体内部）} \\
+    0 & \text{（流体領域）}
+  \end{cases}
+  \label{eq:mask}
+\end{equation}
+
+と定義し，物体境界をカルテシアン格子上で表現する．
+この手法は構造格子の高次精度差分（コンパクトスキーム）と
+組み合わせることができ，メッシュ再生成を必要としない点で
+移動境界問題に有利である．
+
+\subsection{空間差分の高次精度化：コンパクトスキーム}
+
+低マッハ数流れにおける音圧レベルは，流れ場圧力変動の
+$1/1000$ 以下に達することがある．
+このような微小な音圧を精度よく捉えるには，
+通常の 2 次精度中心差分では不十分であり，
+高次精度の離散化スキームが不可欠である．
+Lele \cite{Lele1991} が提案したコンパクトスキームは，
+5 点ステンシルで 6 次精度の空間微分を実現する．
+一階微分の離散化式は以下のように表される．
+
+\begin{equation}
+  \alpha \frac{\partial f}{\partial \xi}\bigg|_{i-1}
+  + \frac{\partial f}{\partial \xi}\bigg|_{i}
+  + \alpha \frac{\partial f}{\partial \xi}\bigg|_{i+1}
+  = c \frac{f_{i+3} - f_{i-3}}{6\Delta\xi}
+  + b \frac{f_{i+2} - f_{i-2}}{4\Delta\xi}
+  + a \frac{f_{i+1} - f_{i-1}}{2\Delta\xi},
+  \quad i \in \{3, \ldots, N-2\}
+  \label{eq:compact}
+\end{equation}
+
+ここで係数は $\alpha = 1/3,\ \beta = 0,\ a = 14/9,\ b = 1/9,\ c = 0$
+であり，$\beta = 0$ のため $i\pm 2$ の微分項は消える．
+すなわち実質的に 5 点ステンシル
+（$i-1,\,i,\,i+1$ の微分値と $i\pm1,\,i\pm2$ の関数値）で
+6 次精度を達成している．
+コンパクトスキームは実効波数特性に優れ，
+1 波長あたり約 8 点程度で解像可能である．
+
+\subsection{直接解法の利点}
+
+\begin{enumerate}
+  \item \textbf{フィードバック音・共鳴音の再現が可能である．}
+    流れ場と音場を同一方程式系で解くため，
+    音波が上流に伝播して渦の生成・剥離を誘起する
+    フィードバック機構（例：キャビティ音）を
+    原理的に捉えられる．
+    分離解法ではこの連成効果は解けない．
+
+  \item \textbf{高マッハ数流れにも適用可能である．}
+    圧縮性効果が本質的に重要な超音速・遷音速流れ，
+    あるいはエンジン排気系のような条件下でも
+    支配方程式の適用範囲外となることがない．
+
+  \item \textbf{音響学的なモデル仮定を必要としない．}
+    音源項のモデル化（acoustic analogy の選択）が
+    不要であり，物理現象を直接記述するため
+    音の発生機構に関する仮定誤差が入らない．
+
+  \item \textbf{音源と音場の双方向相互作用を解析できる．}
+    圧力場・密度場・速度場をすべて同時に計算するため，
+    近接音場（擬似音場）を含む音の伝播過程全体を
+    一貫して評価できる．
+\end{enumerate}
+
+\subsection{直接解法の欠点}
+
+\begin{enumerate}
+  \item \textbf{計算コストが極めて大きい．}
+    音速 $a_0$ と流速 $U_0$ が大きく異なる低マッハ数流れ
+    （自動車周りでは $M \sim 0.1$ 程度）では，
+    音速を基準にクーラン数（CFL 数）を設定する必要があり，
+    時間刻み $\Delta t$ を大幅に小さくせざるを得ない．
+    これにより，同等の流れ場解析と比べて計算ステップ数が
+    著しく増大する．
+    講義資料中の事例（100 万要素規模の角柱）では，
+    直接計算で約 160 時間を要したのに対し，
+    分離計算では流れ場解析 7 時間＋音響解析 3 時間の
+    合計 10 時間程度であった．
+
+  \item \textbf{数値誤差の影響が相対的に大きい．}
+    音圧変動は流れ場圧力変動の $1/1000$ 以下であるため，
+    数値拡散・数値分散に起因する誤差が
+    空気抵抗解析（空力解析）と比較して相対的に深刻である．
+    通常の 2 次精度スキームでは低マッハ数の空力騒音を
+    正確に解くことは困難であり，
+    コンパクトスキームや格子ボルツマン法（LBM）等の
+    高次精度手法を適用することが事実上必須となる．
+
+  \item \textbf{解析ドメインの問題がある．}
+    音場（波長スケール）と流れ場（渦スケール）のスケールが
+    大きく異なるため，遠方の音場まで含めた広大な計算領域を
+    高解像度で離散化する必要がある．
+    例えば 2 kHz の音波に対応するメッシュ解像度（$\sim$2 mm）を
+    自動車全体に適用すると，50 億要素規模の格子が必要となる．
+
+  \item \textbf{無反射境界条件の実装が必要である．}
+    境界面での音波の反射は物理的に誤った結果を生じさせるため，
+    PML（Perfectly Matched Layer）等の非反射境界条件の
+    適切な実装が求められる．
+
+  \item \textbf{境界層の解像度が低下しやすい．}
+    構造格子系を採用した場合，曲面境界近傍の
+    境界層内渦（スケール $\sim 100\,\mu\text{m}$）を
+    十分な解像度で表現することが難しい．
+\end{enumerate}
+
+% ----------------------------------------
+\section{分離解法}
+% ----------------------------------------
+
+\subsection{支配方程式と acoustic analogy}
+
+分離解法では，まず非圧縮性 NS 方程式で流れ場を解き，
+得られた流れ場情報から音源を抽出し，
+音響場を別途計算する．
+音源モデルの基礎となる Lighthill 方程式は以下の通りである．
+
+\begin{equation}
+  \frac{1}{a_0^2} \frac{\partial^2 p'}{\partial t^2}
+  - \frac{\partial^2 p'}{\partial x_i \partial x_j}
+  = \frac{\partial^2 T_{ij}}{\partial x_i \partial x_j}
+  \label{eq:Lighthill}
+\end{equation}
+
+ここで $T_{ij} = \rho u_i u_j + (p' - a_0^2 \rho')\delta_{ij} - \tau_{ij}$
+は Lighthill 応力テンソルであり，
+右辺が音源項である．
+式 \eqref{eq:Lighthill} を時間に関してフーリエ変換し，
+$p' = \tilde{p}_a e^{-i\omega t}$，$T_{ij} = \tilde{T}_{ij} e^{-i\omega t}$
+と置くことにより，以下のヘルムホルツ方程式が得られる．
+
+\begin{equation}
+  \frac{\partial^2 \tilde{p}_a}{\partial x_i \partial x_j}
+  + k^2 \tilde{p}_a
+  = - \frac{\partial^2 \tilde{T}_{ij}}{\partial x_i \partial x_j}
+  \label{eq:Helmholtz}
+\end{equation}
+
+ここで $k = \omega / a_0$ は波数である．
+これを有限要素法（FEM）で弱形式化すると，
+重み関数 $N_k$ を用いた以下の積分方程式が得られる．
+
+\begin{equation}
+  -\int_\Omega \frac{\partial \tilde{p}_a}{\partial x_j}
+  \frac{\partial N_k}{\partial x_j} \, d\Omega
+  + \left[ \frac{\partial \tilde{p}_a}{\partial x_j} N_k \right]_\Omega
+  + \int_\Omega k^2 \tilde{p}_a N_k \, d\Omega
+  = \int_\Omega \frac{\partial \tilde{T}_{ij}}{\partial x_j}
+  \frac{\partial N_k}{\partial x_j} \, d\Omega
+  - \left[ \frac{\partial \tilde{T}_{ij}}{\partial x_j} N_k \right]_\Omega
+  \label{eq:FEM_weak}
+\end{equation}
+
+\subsection{Ribner 音源と計算効率化}
+
+Lighthill 方程式の右辺には空間 2 階微分が含まれるため，
+その計算には多大なデータ処理（例：4 物理量 $\times$ 1 億要素
+$\times$ 4 バイト $\times$ FFT 処理 $\sim$ 10 TB 規模）が必要となる．
+これを回避するため，Acoustic Perturbation Equation (APE) に基づく
+近似を導入し，Ribner 音源
+
+\begin{equation}
+  \frac{1}{a_0^2} \frac{\partial^2 p_a}{\partial t^2}
+  - \frac{\partial^2 p_a}{\partial x_i \partial x_j}
+  \approx
+  -\frac{1}{a_0^2} \frac{\partial^2 p_h}{\partial t^2}
+  \label{eq:Ribner}
+\end{equation}
+
+が用いられる．
+ここで $p_h$ は非圧縮流れ場の流体圧力（hydrodynamic pressure）であり，
+非圧縮条件下では空間 2 階微分項がゼロとなる．
+この近似により音源の空間微分演算が消え，
+周波数領域では時間微分が $-\omega^2$ の乗算で置き換えられるため，
+FFT 処理のみで音源の導出が可能となる．
+
+離散化後のヘルムホルツ方程式は
+
+\begin{equation}
+  \frac{\partial^2 \tilde{p}_a}{\partial x_i \partial x_j}
+  + k^2 \tilde{p}_a = -k^2 \tilde{p}_h
+  \label{eq:Helmholtz_Ribner}
+\end{equation}
+
+と書け，解法が確立された標準的なヘルムホルツ方程式の形となる．
+
+\subsection{分離解法の利点}
+
+\begin{enumerate}
+  \item \textbf{計算コストが直接解法に比べて大幅に小さい．}
+    流れ場解析は非圧縮性 NS 方程式を使用するため，
+    音速を基準にした時間刻みの制約がなく，
+    より大きな $\Delta t$ で計算が進められる．
+    同規模問題（角柱）での比較では，
+    直接計算 160 時間に対し，
+    分離計算は流れ場 7 時間＋音響 3 時間で
+    約 16 分の 1 程度のコストに抑えられる．
+
+  \item \textbf{音響学的現象の独立した解析が可能である．}
+    音響ソルバのみに壁面のインピーダンス境界条件や
+    吸音材の周波数依存特性を組み込むことができ，
+    室内音場解析や透過損失計算などに柔軟に対応できる．
+
+  \item \textbf{音響解析に周波数領域の高度なソルバを適用できる．}
+    Ribner 音源を使用することで，
+    周波数ごとに独立したヘルムホルツ方程式を解けばよく，
+    FEM との組み合わせで大規模な音響解析（数千万要素規模）が
+    実現可能となる．
+
+  \item \textbf{大規模流体解析との連成が現実的である．}
+    HPCIプロジェクトにおける自動車車内騒音解析では，
+    52 億要素の CFD（京: 4096 ノード, 22 時間/秒）と
+    3700 万要素の音響解析（FX10: 24 ノード, 30 時間/512 周波数）を
+    分離して実施することで，実用的な計算ターンアラウンドを実現している．
+\end{enumerate}
+
+\subsection{分離解法の欠点}
+
+\begin{enumerate}
+  \item \textbf{フィードバック音・共鳴音が解析できない．}
+    流れ場と音場を一方向に（one-way）連成するため，
+    音波が流れ場に影響を与えるフィードバック機構を
+    本質的に取り扱えない．
+    キャビティ音や笛の発音機構のような
+    音響フィードバックが重要な問題には，
+    この手法を適用することができない．
+
+  \item \textbf{表面音源（FW-H 法, Curle 法）の物理的解釈が不明確である．}
+    Ffowcs Williams--Hawkings (FW-H) 方程式や Curle 式に基づく
+    表面音源の定式化では，流れと音の関係が必ずしも直観的でなく，
+    音の発生機構を物理的に解釈することが難しい場合がある．
+
+  \item \textbf{データストレージ量が膨大になる場合がある．}
+    流体解析と音響解析をオフラインで連成する場合，
+    流体解析の全時間ステップにわたる体積音源データを保存する必要があり，
+    Lighthill 音源項（4 物理量 $\times$ 1 億要素 $\times$ 4 バイト $\times$
+    多数の時間ステップ）は 10 TB オーダーに達する．
+    この問題に対処するため，流体解析と音響解析をオンラインで連成し，
+    FFT を逐次実行する手法が提案されている．
+
+  \item \textbf{空間音源（体積音源）の精度が低い．}
+    Lighthill テンソル $T_{ij}$ の空間 2 階微分を数値的に
+    計算する際の誤差が大きく，空間音源の精度確保が難しい．
+    Ribner 近似はその回避策であるが，
+    非圧縮性仮定が成立しない領域（高マッハ数部分等）では
+    近似精度が低下しうる．
+
+  \item \textbf{音源のモデル化に課題が残る．}
+    音源項の定式化（Lighthill，APE，Ribner 等）の選択が
+    計算精度に大きく影響するが，最適な音源表現の確立は
+    未解決の研究課題である．
+    特に音源項と音の物理的発生機構との対応関係の
+    明確化が今後の重要な課題として挙げられている．
+\end{enumerate}
+
+% ----------------------------------------
+\section{両手法の比較}
+% ----------------------------------------
+
+\subsection{計算コストの定量的比較}
+
+講義資料で示された 100 万要素規模の角柱問題における
+計算時間の実測値を表 \ref{tab:cost} に示す．
+
+\begin{table}[htbp]
+  \centering
+  \caption{直接解法と分離解法の計算コスト比較（100 万要素規模の角柱，
+  京都大学学術情報メディアセンター Fujitsu HX600，2 ノード）}
+  \label{tab:cost}
+  \begin{tabular}{lcccc}
+    \toprule
+    手法 & 格子点数 & ステップ数 & 計算時間 \\
+    \midrule
+    直接計算（圧縮性 NS） & 80 万 & 10 万 & 160 時間 \\
+    分離計算（流れ場）   & 57 万 &  4 万 &   7 時間 \\
+    分離計算（音響場）   & 270 万 & --- & 3 時間（$+$9 時間 FFT） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{総合比較}
+
+表 \ref{tab:comparison} に，両手法の利点・欠点を観点別に整理する．
+
+\begin{table}[htbp]
+  \centering
+  \caption{直接解法と分離解法の総合比較}
+  \label{tab:comparison}
+  \begin{tabular}{p{3.2cm}p{5.5cm}p{5.5cm}}
+    \toprule
+    観点 & 直接解法 & 分離解法 \\
+    \midrule
+    支配方程式
+      & 圧縮性 NS 方程式（全物理量を同一解法で）
+      & 非圧縮 NS ＋ 波動方程式（Helmholtz 方程式） \\[4pt]
+    フィードバック
+      & 解析可能（原理的に完全）
+      & 解析不可（一方向連成のみ） \\[4pt]
+    高マッハ数対応
+      & 可能
+      & 困難（非圧縮性仮定に基づくため） \\[4pt]
+    計算コスト
+      & 大（音速基準の $\Delta t$ 制約あり）
+      & 小（流れ場は音速の制約なし） \\[4pt]
+    数値精度要求
+      & 高次精度スキーム必須
+      & 流れ場は低次でも対応可能 \\[4pt]
+    音響的現象の抽出
+      & 困難（流れ場と音場が混在）
+      & 容易（インピーダンス等の設定が可能） \\[4pt]
+    データストレージ
+      & 中程度
+      & オフライン連成時に膨大（$\sim$ 10 TB） \\[4pt]
+    音源モデル
+      & 不要
+      & 必要（Lighthill，Ribner，FW-H など） \\[4pt]
+    音発生機構の解釈
+      & 直接的
+      & 音源定義に依存し不明確になりやすい \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ----------------------------------------
+\section{考察}
+% ----------------------------------------
+
+両手法の比較から，直接解法と分離解法は互いの欠点を補完する
+関係にあることが分かる．
+
+直接解法は物理的完全性に優れ，フィードバック音や
+音響共鳴を扱える唯一の選択肢であるが，
+低マッハ数流れへの適用では計算コストの面で
+依然として大きな制約を抱えている．
+音速 $a_0 \approx 340\,\text{m/s}$ と
+自動車周りの代表流速 $U_0 \approx 30\,\text{m/s}$ では
+マッハ数 $M = U_0/a_0 \approx 0.09$ であり，
+音速を基準とする CFL 制約は流体の対流スケールを基準とした場合の
+約 $1/M \approx 11$ 倍の計算ステップを要求する．
+加えて，自動車全体の空力騒音解析では境界層渦スケール
+（$\sim 100\,\mu\text{m}$）から音波長（$\sim 2\,\text{mm}$ at 2 kHz）
+まで広大なスケールレンジを解像する必要があり，
+DNS（直接数値シミュレーション）規模では
+50 億から 1000 億要素程度の格子が求められる．
+現状のスパコン性能ではこれを実用時間内に解くことは困難であり，
+LES（Large Eddy Simulation）との組み合わせや
+格子ボルツマン法の活用が検討されている．
+
+一方，分離解法は計算コストの低減に大きく貢献するが，
+フィードバック音が解析できないという本質的制約を持つ．
+また，Lighthill 方程式に現れる音源項の空間 2 階微分は，
+数値的に精度よく評価することが難しく，
+特に不均一な格子系では誤差が蓄積しやすい．
+Ribner 音源はこの問題を空間微分なしで近似的に解消する
+有効な手法であるが，非圧縮性仮定が成立しない領域では
+その適用に注意が必要である．
+
+さらに，実用的な自動車車内騒音解析では，
+CFD（52 億要素）・構造振動（1500 万自由度）・音響解析（3700 万要素）
+を段階的に連成する 1-way 連成解析（REVOCAP）が採用されており，
+各ソルバを独立に最適化できる分離解法の優位性が
+HPCIプロジェクトの実績として示されている．
+
+今後の課題としては，音源モデルの物理的明確化，
+流体解析と音響解析のオンライン連成によるデータストレージ問題の解消，
+そしてフィードバック音を伴う問題への分離解法の拡張（例：
+弱連成による反復解法）が挙げられる．
+
+% ----------------------------------------
+\section{結論}
+% ----------------------------------------
+
+本レポートでは，空力音響解析における直接解法と分離解法について，
+支配方程式・計算コスト・適用範囲の観点から
+その利点と欠点を整理した．
+得られた主要な結論を以下に示す．
+
+\begin{enumerate}
+  \item 直接解法（圧縮性 NS 方程式）は，
+    フィードバック音・共鳴音の予測および
+    高マッハ数流れへの適用という観点で優れるが，
+    低マッハ数流れでは計算コストが膨大になり，
+    高次精度スキームの適用が不可欠である．
+
+  \item 分離解法（非圧縮性 NS ＋ acoustic analogy）は，
+    計算コストの大幅削減と音響学的現象の独立抽出を可能にするが，
+    フィードバック音が原理的に解析不可能であり，
+    音源モデルの精度確保とデータストレージ管理が課題となる．
+
+  \item 自動車全体の空力騒音解析のように，
+    広い周波数帯域・複雑形状・大規模解析を要する実務問題では，
+    現状では分離解法（特に Ribner 音源に基づく APE＋Helmholtz 系）が
+    実用的な選択肢として機能している．
+
+  \item 両手法の適用範囲を明確に把握し，
+    問題の物理的特性（フィードバックの有無，マッハ数，解析規模）
+    に応じて適切な手法を選択することが重要である．
+\end{enumerate}
+
+% ----------------------------------------
+% 参考文献
+% ----------------------------------------
+\begin{thebibliography}{99}
+  \bibitem{Lele1991}
+    S.\ K.\ Lele,
+    ``Compact Finite Difference Schemes with Spectral-like Resolution,''
+    \textit{Journal of Computational Physics},
+    Vol.~103, No.~1, pp.~16--42, 1992.
+
+  \bibitem{Lighthill1952}
+    M.\ J.\ Lighthill,
+    ``On Sound Generated Aerodynamically. I. General Theory,''
+    \textit{Proceedings of the Royal Society of London A},
+    Vol.~211, pp.~564--587, 1952.
+
+  \bibitem{FWH1969}
+    J.\ E.\ Ffowcs Williams and D.\ L.\ Hawkings,
+    ``Sound Generation by Turbulence and Surfaces in Arbitrary Motion,''
+    \textit{Philosophical Transactions of the Royal Society of London A},
+    Vol.~264, pp.~321--342, 1969.
+
+  \bibitem{Curle1955}
+    N.\ Curle,
+    ``The Influence of Solid Boundaries upon Aerodynamic Sound,''
+    \textit{Proceedings of the Royal Society of London A},
+    Vol.~231, pp.~505--514, 1955.
+
+  \bibitem{Ribner1962}
+    H.\ S.\ Ribner,
+    ``Aerodynamic Sound from Fluid Dilatations,''
+    \textit{UTIA Report}, No.~86, University of Toronto, 1962.
+\end{thebibliography}

@@ -1,0 +1,21 @@
+\contentsline {section}{\numberline {1}Lighthill方程式の導出}{3}{}%
+\contentsline {subsection}{\numberline {1.1}基礎方程式}{3}{}%
+\contentsline {paragraph}{連続の式（質量保存則）}{3}{}%
+\contentsline {paragraph}{運動方程式（Navier--Stokes方程式）}{3}{}%
+\contentsline {paragraph}{エネルギー方程式（等エントロピー条件）}{3}{}%
+\contentsline {paragraph}{音速の定義式}{3}{}%
+\contentsline {subsection}{\numberline {1.2}運動方程式の操作}{4}{}%
+\contentsline {subsection}{\numberline {1.3}Lighthillテンソルの定義}{4}{}%
+\contentsline {subsection}{\numberline {1.4}速度の消去とLighthill方程式の導出}{4}{}%
+\contentsline {subsection}{\numberline {1.5}各項の物理的解釈}{5}{}%
+\contentsline {section}{\numberline {2}ヘビサイド関数を用いたCurleの式の導出と物体の影響}{5}{}%
+\contentsline {subsection}{\numberline {2.1}ヘビサイド関数の導入}{5}{}%
+\contentsline {subsection}{\numberline {2.2}ヘビサイド関数を乗じた基礎方程式}{6}{}%
+\contentsline {paragraph}{運動量方程式への $H$ の適用}{6}{}%
+\contentsline {paragraph}{連続の式への $H$ の適用}{6}{}%
+\contentsline {subsection}{\numberline {2.3}Curle方程式の導出}{6}{}%
+\contentsline {subsection}{\numberline {2.4}各項の物理的意味}{6}{}%
+\contentsline {subsection}{\numberline {2.5}ヘビサイド関数の役割と物体が存在すると空力音が大きくなる理由}{7}{}%
+\contentsline {paragraph}{ヘビサイド関数の役割}{7}{}%
+\contentsline {paragraph}{物体が存在すると空力音が大きくなる定量的根拠}{7}{}%
+\contentsline {paragraph}{まとめ}{7}{}%
