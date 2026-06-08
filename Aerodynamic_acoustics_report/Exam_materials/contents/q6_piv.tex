@@ -1,0 +1,118 @@
+\newpage
+\section{画像解析を用いた空力音源可視化手法の比較}
+
+\begin{answerbox}{試験回答}
+空力音響の実験的解析において代表的な画像計測手法として,
+PIV（粒子画像流速計測法）と PSP（感圧塗料法）がある.
+
+\textbf{PIV} は流れ場の速度・渦度分布を計測し,
+Powell--Howe の渦音理論と組み合わせることで
+Lamb ベクトル $\boldsymbol{\omega} \times \mathbf{u}$ から
+音源の空間分布を推定できる.
+円柱（$D=4$ mm, $U=18$ m/s, $Re=4{,}800$）の実験では,
+後流の渦形成領域（$x/D \approx 1 \sim 3$）が主音源であることを確認した.
+
+\textbf{PSP} は物体表面の圧力分布を面計測し,
+Curle の理論と組み合わせることで遠方音圧を予測する.
+非接触・高空間分解能であるが, 時間分解能に制限がある.
+
+両手法の本質的な違いは\hly{音源の「位置」を特定できるか否か}にある.
+Curle 理論（表面圧力積分）は音の大きさを予測できるが音源位置は特定できない.
+一方, PIV + 渦音理論は\hly{音源の空間分布を直接可視化}できる.
+\end{answerbox}
+
+\begin{explanationbox}{詳細解説}
+
+\subsection*{PIV（粒子画像流速計測法）による音源推定}
+
+PIV では流体中に混入したトレーサー粒子を
+パルスレーザーで照射し, 2時刻間の粒子移動から速度場を算出する.
+
+
+$$\mathbf{u}(x,y) = \frac{\alpha \cdot \Delta\mathbf{X}}{\Delta t}$$
+
+取得した速度場から渦度 $\omega_z = \partial v/\partial x - \partial u/\partial y$
+を算出し, Howe の定式化により遠方音圧を予測する.
+
+
+$$p(\mathbf{x},t) \approx \frac{\rho_0}{4\pi c_0}
+  \frac{x_i}{|\mathbf{x}|^2}
+  \frac{\partial}{\partial t}
+  \int_V (\boldsymbol{\omega} \times \mathbf{u})_i \, dV
+  \bigg|_{t-|\mathbf{x}|/c_0}$$
+
+\textbf{円柱後流の実験例}（$D=4$ mm, $U=18$ m/s, $Re=4{,}800$）では,
+後流を領域 A〜D に分割し各領域の Lamb ベクトル積分値を比較した結果,
+領域 C（$x/D \approx 1 \sim 3$）のカルマン渦形成・放出域が
+\important{主音源}であることを特定した.
+予測スペクトルと実測値は良好に一致し,
+エオルス音周波数 $f = St \cdot U/D = 0.2 \times 18/0.004 = 900$ Hz
+に明確なピークが確認された.
+
+\subsection*{PSP（感圧塗料法）による音源推定}
+
+PSP は酸素濃度に感応する蛍光塗料を物体表面に塗布し,
+励起光照射時の発光強度から表面圧力を面計測する手法である.
+Curle の理論と組み合わせることで遠方音圧を予測できる.
+
+
+$$p_a \approx \frac{x_i}{4\pi c_0 |\mathbf{x}|^2}
+  \frac{\partial}{\partial t}
+  \int_S p\, n_i \, dS \bigg|_{t-|\mathbf{x}|/c_0}$$
+
+\textbf{特徴}: 圧力分布を面全体で同時計測できるため,
+物体表面の圧力変動パターンを高空間分解能で把握できる.
+ただし CCD カメラのフレームレートに依存するため
+時間分解能は PIV と比較して低い傾向がある.
+
+\subsection*{両手法の比較}
+
+\begin{center}
+\begin{tabular}{lcc}
+  \toprule
+  項目 & PIV + 渦音理論 & PSP + Curle 理論 \\
+  \midrule
+  計測対象     & 流れ場（速度・渦度） & 表面圧力分布 \\
+  音源の位置特定 & \good\ 可能（空間分布） & \bad\ 不可（積分量） \\
+  時間分解能   & \good\ 高い（ダイナミック PIV） & \bad\ 低い（CCD 依存） \\
+  空間分解能   & 中程度（粒子密度依存） & \good\ 高い（塗料連続膜） \\
+  適用領域     & 流れ場全体 & 物体表面のみ \\
+  侵襲性       & \good\ 非接触 & 表面塗布が必要 \\
+  理論的基盤   & Powell--Howe（渦音） & Curle（表面圧力） \\
+  予測精度     & マイクとよく一致 & 相関長補正が必要 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{手法選択の指針}
+
+\begin{itemize}
+  \item \important{どこから音が出ているか}を特定したい
+        → \hly{PIV + 渦音理論}（音源の空間分布を可視化）
+
+  \item \important{物体表面の圧力変動}を高精度に把握したい
+        → \hly{PSP + Curle 理論}（面全体の圧力を同時計測）
+
+  \item 低騒音設計への応用（改良箇所の特定）
+        → PIV が有利（音源分布から設計指針を直接導出）
+
+  \item スペクトル予測・騒音レベル評価
+        → 両手法とも適用可能, ただし相関長補正が重要
+\end{itemize}
+
+\subsection*{Lighthill テンソルと渦音理論の等価性}
+
+低マッハ数・非圧縮流れにおいて,
+Lighthill の音響アナロジー（$T_{ij} = \rho v_i v_j$）と
+Powell--Howe の渦音理論（Lamb ベクトル $\boldsymbol{\omega} \times \mathbf{u}$）は
+ベクトル恒等式
+
+
+$$\nabla\left(\frac{|\mathbf{u}|^2}{2}\right)
+  = (\mathbf{u}\cdot\nabla)\mathbf{u} + \boldsymbol{\omega}\times\mathbf{u}$$
+
+により等価となる. PIV で Lamb ベクトルを直接算出できるのは
+この等価性があるためであり, 実験と理論を結ぶ重要な橋渡しとなっている.
+
+\end{explanationbox}
+

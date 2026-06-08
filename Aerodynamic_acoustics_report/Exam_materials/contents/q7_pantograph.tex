@@ -1,0 +1,181 @@
+\newpage
+\section{パンタグラフ騒音の音源解析}
+
+\begin{answerbox}{試験回答}
+新幹線では走行速度 $V \geq 220$ km/h においてパンタグラフが
+主要騒音源となる. パンタグラフを構成する舟体・主枠・碍子等の
+各部材からカルマン渦が周期的に放出され,
+双極子音源として機能するためである.
+
+双極子放射の速度依存性より,
+
+
+$$P \propto \rho_0^2 C_L^2 U^6 D L_c S_t^2$$
+
+音圧レベルは速度の 6 乗に比例するため,
+速度が 1.36 倍（220 km/h $\to$ 300 km/h）になるだけで
+約 $+8$ dB 増加する.
+
+低騒音化には, (1) 断面形状の最適化による揚力変動 $C_L$ の低減,
+(2) カバーによる流速低減, (3) 穴あき構造によるスパン方向相関長
+$L_c$ の短縮, の 3 つのアプローチが有効である.
+特に相関長を $4D$ から $1.2D$ に短縮することで約 $-10$ dB の
+低減が実現された.
+\end{answerbox}
+
+\begin{explanationbox}{詳細解説}
+
+\subsection*{なぜパンタグラフが主要騒音源となるか}
+
+新幹線の騒音源は低速域では車輪・レール接触音が支配的だが,
+速度上昇とともに空力騒音が急増する.
+双極子音源の放射パワーは $P \propto U^6$ に比例するため,
+速度依存性が非常に強い.
+
+
+$$\Delta L = 60 \log_{10} \frac{U_2}{U_1}$$
+
+パンタグラフは車体上部に突出した複雑形状の構造体であり,
+高速走行時には各部材から周期的な渦放出が生じる.
+これが変動揚力・抗力を生み, 双極子音源として強い騒音を放射する.
+
+\subsection*{各部材の音源特性}
+
+\begin{center}
+\begin{tabular}{llll}
+  \toprule
+  部材 & 断面形状 & 主な周波数 & 音源特性 \\
+  \midrule
+  舟体（集電舟） & 矩形・角柱 & 600--3{,}000 Hz
+    & \hly{最大音源}, $St \approx 0.2$ で渦放出 \\
+  主枠（アーム） & 円柱・楕円 & 400--2{,}000 Hz
+    & 複数部材の干渉, 広帯域 \\
+  碍子（がいし） & 複雑形状   & $\sim$300 Hz（広帯域）
+    & 低周波, カバーで対策 \\
+  連結部・ヒンジ & 角柱       & 高周波
+    & 細部形状の影響大 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+舟体（$D = 40$ mm, $U = 83.3$ m/s）のエオルス音周波数:
+
+
+$$f = St \cdot \frac{U}{D}
+    = 0.2 \times \frac{83.3}{0.040}
+    = 416\ \mathrm{Hz}$$
+
+\subsection*{表面圧力計測による音源解析}
+
+縮尺模型（$D = 40$ mm, $Re = 10^4$）を低騒音風洞で計測し,
+無次元周波数 $f^* = fD/U = 0.2$ にピークを確認した.
+Curle の理論により遠方音圧を予測し実測と比較することで,
+各部材の音源強度を定量的に評価できる.
+
+
+$$p_a \approx \frac{x_i}{4\pi c_0 |\mathbf{x}|^2}
+  \frac{\partial}{\partial t}
+  \int_S p\, n_i \, dS \bigg|_{t-|\mathbf{x}|/c_0}$$
+
+\subsection*{スパン方向相関長と音源強度}
+
+音源の放射パワーは表面圧力変動の振幅だけでなく,
+スパン方向の\keyword{相関長 $L_c$}（coherence length）に強く依存する.
+
+
+$$P \propto C_L^2 \rho_0^2 U^6 D L_c S_t^2$$
+
+スパン方向に $N$ 個の音源が並ぶとき,
+完全相関では $P \propto N^2$ となるが,
+無相関では $P \propto N$ となる.
+相関長を短縮することで音源の位相が乱れ, 遠方への放射が弱まる.
+
+\begin{center}
+\begin{tabular}{ccc}
+  \toprule
+  相関長 $L_c$ & 音圧レベル & 低減量 \\
+  \midrule
+  $L_c = 4D$（通常円柱）    & 65 dB & 基準 \\
+  $L_c = 1.2D$（穴あき円柱）& 55 dB & \hly{$-10$ dB} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+相関長低減による理論的な音圧低減量:
+
+
+$$\Delta L = 10 \log_{10} \frac{L_{c,\text{new}}}{L_{c,\text{old}}}
+  = 10 \log_{10} \frac{1.2D}{4D}
+  \approx -5.2\ \mathrm{dB}$$
+
+実験では干渉効果も含め $-10$ dB の低減を達成した.
+
+\subsection*{低騒音化の歴史的発展}
+
+\begin{center}
+\begin{tabular}{llll}
+  \toprule
+  系列 & 対策 & 根拠 & 効果 \\
+  \midrule
+  300 系
+    & カバーで流速半減
+    & $\Delta L = 60\log_{10}(1/2) = -18$ dB（理論値）
+    & $-10$ dB（実際） \\
+    & & カバー端部に新音源 $+8$ dB が発生
+    & \\
+  \midrule
+  300X 系
+    & 碍子カバー最適化
+    & スモークワイヤ可視化 + マイクアレイ解析
+    & $-3.2$ dB \\
+  \midrule
+  700 系
+    & 翼型断面に形状最適化
+    & LES + 風洞試験の組み合わせ
+    & 総合 $-$数 dB \\
+    & 開発期間短縮
+    & 数値解析導入: 12 か月 $\to$ 3 か月
+    & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+300 系カバーが理論値より効果が小さかった理由は,
+カバー端部で新たな剥離・渦放出が生じ,
+$+8$ dB の音源が追加されたためである.
+
+
+$$\Delta L_{\text{正味}} = -18\ \mathrm{dB} + 8\ \mathrm{dB}
+  = -10\ \mathrm{dB}$$
+
+\subsection*{低騒音設計のための 3 つのアプローチ}
+
+\begin{itemize}
+  \item \important{音源強度の低減}\\
+    断面形状の流線型化により揚力変動 $C_L$ を低減する.
+
+    $$\Delta L = 20 \log_{10} \frac{C_{L,\text{new}}}{C_{L,\text{old}}}$$
+
+  \item \important{速度の低減}\\
+    カバー等で局所流速 $U$ を低下させる.
+    ただしカバー自体が新音源とならないよう形状の最適化が必要.
+
+    $$\Delta L = 60 \log_{10} \frac{U_{\text{new}}}{U_{\text{old}}}$$
+
+  \item \important{スパン方向相関長 $L_c$ の短縮}\\
+    穴あき構造・表面粗さにより渦の位相を乱し $L_c$ を短縮する.
+
+    $$\Delta L = 10 \log_{10} \frac{L_{c,\text{new}}}{L_{c,\text{old}}}$$
+\end{itemize}
+
+\begin{center}
+  \colorbox{hlYellow}{%
+    \begin{minipage}{0.88\linewidth}
+      人間の聴覚特性（A 特性）では 1〜4 kHz が最も敏感であるため,
+      舟体（600--3{,}000 Hz）の対策が騒音感に最も大きく影響する.
+    \end{minipage}%
+  }
+\end{center}
+
+\end{explanationbox}
+

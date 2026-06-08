@@ -4,6 +4,9 @@ contents/q1_strouhal.tex
 contents/q2_classification.tex
 contents/q3_fluid_force.tex
 contents/q4_lighthill.tex
+contents/q5_sound_source.tex
+contents/q6_piv.tex
+contents/q7_pantograph.tex
 Exam_materials.tex
 Makefile
 siunitx.tex

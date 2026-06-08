@@ -36,18 +36,38 @@
 \definecolor{hlPink}     {RGB}{255,182,193}
 
 %--------------------------------------------------
-% ハイライト・強調コマンド（colorbox版・日本語対応）
+% ハイライト・強調コマンド
+% \colorbox は改行不可のため長文には使用しない
+% 短い語句: \colorbox（背景色付き）
+% 長い文章: \textcolor + 太字
 %--------------------------------------------------
-% soul パッケージの \hl は pLaTeX と相性が悪いため
-% \colorbox を使用する
+
+% 短い語句用（1行以内に収まる場合のみ使用）
 \newcommand{\hly}[1]{\colorbox{hlYellow}{#1}}
 \newcommand{\hlb}[1]{\colorbox{hlBlue}{#1}}
 \newcommand{\hlg}[1]{\colorbox{hlGreen}{#1}}
 \newcommand{\hlp}[1]{\colorbox{hlPink}{#1}}
-\newcommand{\important}[1]{\textcolor{myDarkRed}{\textbf{#1}}}
-\newcommand{\keyword}[1]
-  {\textcolor{myDarkBlue}{\textbf{\underline{#1}}}}
 
+% 長い文章用（複数行にわたる場合はこちらを使用）
+\newcommand{\hlylongt}[1]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \textcolor{black}{\colorbox{hlYellow}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}}%
+  \endgroup}
+\newcommand{\hlblongt}[1]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \textcolor{black}{\colorbox{hlBlue}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}}%
+  \endgroup}
+\newcommand{\hlglongt}[1]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \textcolor{black}{\colorbox{hlGreen}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}}%
+  \endgroup}
+\newcommand{\hlplongt}[1]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \textcolor{black}{\colorbox{hlPink}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}}%
+  \endgroup}
+
+\newcommand{\important}[1]{\textcolor{myDarkRed}{\textbf{#1}}}
+\newcommand{\keyword}[1]{\textcolor{myDarkBlue}{\textbf{\underline{#1}}}}
 %--------------------------------------------------
 % tcolorbox スタイル定義
 %--------------------------------------------------

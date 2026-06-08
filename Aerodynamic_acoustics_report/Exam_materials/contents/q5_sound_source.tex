@@ -1,0 +1,568 @@
+\section{空力音源の詳細}
+
+%==========================================================
+\subsection{単極子音源 (Monopole Source)}
+%==========================================================
+
+\begin{answerbox}
+
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 単極子の物理的定義}\\
+単極子音源とは,
+\hly{点音源から全方向に等しく音が放射される}
+最も基本的な音源形態である.
+体積速度（単位時間あたりの体積変化率）$Q(t)$ が時間変化するとき,
+遠方場の音圧は以下のように表される.
+\begin{formulabox}
+\begin{equation}
+  p(r,t) = \frac{\rho_0}{4\pi r}
+  \dot{Q}\!\left(t - \frac{r}{c_0}\right)
+\end{equation}
+\end{formulabox}
+ここで $r$ は音源からの距離,
+$\dot{Q} = dQ/dt$ は体積加速度である.
+\important{体積の時間変化率（体積加速度）が大きいほど音圧が大きい.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 指向性}\\
+単極子は\hly{全方向に均一な球面波}を放射する.
+指向性パターンは完全な球形であり, 方向依存性をもたない.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 音響放射パワーと速度依存性}\\
+代表速度 $u$, 代表長さ $l$,
+流体密度 $\rho_0$, 音速 $c_0$ を用いると,
+\begin{formulabox}
+\begin{equation}
+  P_{\text{mono}} \propto \rho_0 l^2 u^3
+  \qquad (p^2 \propto u^3)
+\end{equation}
+\end{formulabox}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 工業的な代表例}
+\begin{itemize}
+  \item \textbf{拍手・爆発}: 空気の急激な体積変化
+  \item \textbf{エンジン燃焼音}: 燃焼による急激な体積膨張
+  \item \textbf{サイレン}: 空気の断続的な排出
+  \item \textbf{スピーカー（低周波）}:
+        コーンの往復運動による体積変化
+\end{itemize}
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries なぜ $p^2 \propto u^3$ になるのか?}\\
+体積変化は代表面積 $l^2$ と代表速度 $u$ の積に比例するため,
+体積速度は $Q \propto u l^2$ となる.
+体積加速度は $\dot{Q} \propto u^2 l$
+（周期 $T \sim l/u$ で微分）となる.
+遠方場では $p \propto \dot{Q}/r \propto u^2 l / r$ であるから,
+$p^2 \propto u^4 l^2 / r^2$ となる.
+音響放射パワー
+$P = p^2 \cdot 4\pi r^2 / (\rho_0 c_0)$ を求めると,
+\hly{$P \propto \rho_0 l^2 u^3$}（$u^3$ 則）が得られる.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 単極子が最も放射効率が高い理由}\\
+双極子・四重極子と比較したとき,
+単極子はマッハ数の補正因子を持たない.
+これは体積変化が流体に直接作用するためであり,
+力の反力や応力の相殺が起こらないため放射効率が最大となる.
+低速流れ（$M \ll 1$）でも有効な音源として機能する.
+
+\end{explanationbox}
+
+\vspace{12pt}
+
+%==========================================================
+\subsection{双極子音源 (Dipole Source)}
+%==========================================================
+
+\begin{answerbox}
+
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 双極子の物理的定義}\\
+双極子音源とは,
+\hly{逆位相の2つの単極子が微小距離だけ離れて存在する}
+音源形態であり,
+物体に作用する流体力の時間変化が音源となる.
+遠方場の音圧は以下のように表される.
+\begin{formulabox}
+\begin{equation}
+  p(r,\theta,t) = \frac{\cos\theta}{4\pi c_0 r}
+  \dot{F}\!\left(t - \frac{r}{c_0}\right)
+\end{equation}
+\end{formulabox}
+ここで $\theta$ は力の方向と観測方向のなす角,
+$\dot{F} = dF/dt$ は流体力の時間微分である.
+\important{流体力の時間微分が大きく,
+力の方向に近いほど音圧が大きい.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 指向性}\\
+双極子は力の方向に最大,
+力に垂直な方向にゼロとなる\hly{「8の字型」}の指向性を持つ.
+$\cos\theta$ 因子がこの指向性を表し,
+$\theta = 0^{\circ}$（力の方向）で最大,
+$\theta = 90^{\circ}$（力に垂直）でゼロとなる.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 音響放射パワーと速度依存性}
+\begin{formulabox}
+\begin{equation}
+  P_{\text{dip}} \propto \rho_0 l^2 u^3 M^2
+  \qquad (p^2 \propto u^6)
+\end{equation}
+\end{formulabox}
+単極子に対してマッハ数の2乗 $M^2 = (u/c_0)^2$ だけ放射効率が低い.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 工業的な代表例}
+\begin{itemize}
+  \item \textbf{新幹線パンタグラフ}:
+        カルマン渦による揚力変動
+        → 上下方向に強く放射（$\theta = 0^{\circ}$）
+  \item \textbf{ファン・プロペラ騒音}:
+        翼に作用する揚力・抗力の変動
+  \item \textbf{自動車ドアミラー}:
+        後流渦による圧力変動
+  \item \textbf{円柱からのエオルス音}:
+        カルマン渦による揚力変動
+        （ストローハル周波数 $f = St\,U/d$）
+\end{itemize}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries Curleの理論との関係}\\
+Curleの理論は双極子音源を物体表面の圧力変動から
+定量的に予測する手法であり, 以下のように表される.
+\begin{formulabox}
+\begin{equation}
+  p_a(x,t) \approx \frac{x_i}{4\pi c_0 |x|^2}
+  \frac{\partial}{\partial t}
+  \int_S p\,n_i\,dS
+  \bigg|_{t-|x|/c_0}
+\end{equation}
+\end{formulabox}
+ここで $S$ は物体表面, $n_i$ は表面法線ベクトルである.
+\hly{表面圧力変動の時間微分の空間積分}が遠方音場を決定する.
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries なぜ $p^2 \propto u^6$ になるのか?}\\
+物体に作用する流体力は
+$F \propto \rho_0 u^2 l^2$（動圧$\times$面積）に比例する.
+時間変化の周期は $T \sim l/u$ であるため,
+$\dot{F} \propto F \cdot u/l \propto \rho_0 u^3 l$ となる.
+遠方場では $p \propto \dot{F}/(c_0 r)$ であるから,
+$p^2 \propto \rho_0^2 u^6 l^2/(c_0^2 r^2)$ となり,
+\hly{$P \propto \rho_0 l^2 u^3 M^2$（$u^6$ 則）}が得られる.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries パンタグラフ騒音への応用}\\
+新幹線パンタグラフの各部材は円柱・角柱に近い断面形状を持ち,
+カルマン渦を放出する.
+渦放出周波数は $f = St\,U/d$ であり,
+\SI{300}{km/h} 走行時（$U \approx \SI{83}{m/s}$,
+$d = \SI{40}{mm}$）では
+$f \approx \SI{400}{Hz}$ 付近にピーク音が生じる.
+双極子放射であるため揚力方向（線路垂直方向）に強く放射され,
+沿線への騒音影響が大きい.
+速度依存性が $u^6$ であることから,
+速度を半分にすると音圧レベルは
+$10\log_{10}(1/2)^6 \approx -18\ \mathrm{dB}$ 低減される.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 相関長（Coherence length）の影響}\\
+実際の有限長円柱では,
+スパン方向の渦放出に位相差が生じる.
+スパン方向の相関長 $L_c$ が短いほど,
+各部分の音源が独立に放射するため音圧は小さくなる.
+\begin{equation}
+  P \propto \frac{L_c}{D} \cdot P_{\text{2D}}
+\end{equation}
+\hlylongt{相関長を短くすることが双極子騒音低減の重要な設計指針となり,
+円柱表面に小孔を設けて渦の三次元化を促す対策が有効である.}
+
+\end{explanationbox}
+
+\vspace{12pt}
+
+%==========================================================
+\subsection{四重極子音源 (Quadrupole Source)}
+%==========================================================
+
+\begin{answerbox}
+
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 四重極子の物理的定義}\\
+四重極子音源とは,
+\hly{逆位相の2組の双極子が微小距離だけ離れて存在する}
+音源形態であり,
+流体中のレイノルズ応力（運動量輸送）の空間2階微分が音源となる.
+Lighthillテンソル $T_{ij} = \rho v_i v_j$ の
+空間2階微分が四重極子音源に対応する.
+\begin{formulabox}
+\begin{equation}
+  \frac{\partial^2 T_{ij}}{\partial x_i \partial x_j}
+  = \frac{\partial^2 (\rho v_i v_j)}{\partial x_i \partial x_j}
+\end{equation}
+\end{formulabox}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 指向性}\\
+四重極子は双極子よりさらに複雑な指向性を持ち,
+$\cos^2\theta$ または $\cos\theta\sin\theta$ 型の
+\hly{4つのローブ（花びら型）}を形成する.
+縦型四重極子（$T_{11}$）と横型四重極子（$T_{12}$）で
+異なる指向性パターンを示す.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 音響放射パワーと速度依存性}
+\begin{formulabox}
+\begin{equation}
+  P_{\text{quad}} \propto \rho_0 l^2 u^3 M^4
+  \qquad (p^2 \propto u^8)
+\end{equation}
+\end{formulabox}
+単極子に対してマッハ数の4乗 $M^4$ だけ放射効率が低い.
+低マッハ数では非常に小さいが,
+高速（$M \to 1$）になると急激に増大する.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 工業的な代表例}
+\begin{itemize}
+  \item \textbf{ジェットエンジン噴射音}:
+        高速噴流内の乱流渦によるレイノルズ応力変動.
+        噴流速度が高くなると $u^8$ 則で急増するため
+        航空機エンジン設計の最重要課題となる.
+  \item \textbf{高速乱流境界層騒音}:
+        超音速飛行時の機体表面乱流
+  \item \textbf{自由乱流}:
+        物体のない自由空間での渦渦相互作用
+\end{itemize}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries ジェットエンジン騒音への応用}\\
+ジェットエンジンの推力は
+$T \propto \rho_0 Q U$（$Q$: 質量流量, $U$: 噴流速度）であり,
+音響放射パワーは
+$P \propto \rho_0 D^2 u^8 / c_0^5$ となる.
+したがって,
+\begin{equation}
+  P \propto \frac{T^2 u^6}{c_0^5 \rho_0 D^2}
+\end{equation}
+\hlylongt{同一推力を維持しながら噴流速度 $u$ を半分にすると,
+$10\log_{10}(1/2)^8 \approx -24\ \mathrm{dB}$ の低減が達成される.}
+これが高バイパス比ターボファンエンジンの基本設計思想であり,
+大口径ファンで低速噴流を使用することで劇的な低騒音化が実現されている.
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries なぜ $p^2 \propto u^8$ になるのか?}\\
+レイノルズ応力は
+$T_{ij} = \rho v_i v_j \propto \rho_0 u^2$ に比例する.
+これの空間2階微分は
+$\partial^2 T_{ij}/\partial x_i\partial x_j
+\propto \rho_0 u^2/l^2$ となる.
+時間2階微分では $\partial^2/\partial t^2 \propto u^2/l^2$
+の因子がかかるため,
+等価な音源強度は $\propto \rho_0 u^4/l^2$ となる.
+遠方場での音圧は
+$p \propto \rho_0 u^4 l^2/(c_0^2 r)$,
+したがって\hly{$p^2 \propto u^8$（8乗則）}が得られる.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 3音源の放射効率の定量比較}\\
+$M = u/c_0$ を用いると3音源の放射効率
+$\eta = P/W$（$W \propto \rho_0 l^2 u^3$: 流体運動のパワー）
+は以下のようになる.
+\begin{center}
+\begin{tabular}{lccc}
+  \toprule
+  音源 & $\eta$ &
+  $M=0.08$（\SI{100}{km/h}）&
+  $M=0.245$（\SI{300}{km/h}）\\
+  \midrule
+  単極子   & $\sim M$   &
+  $8.0\times10^{-2}$ & $2.5\times10^{-1}$ \\
+  \rowcolor{hlPink}
+  双極子   & $\sim M^3$ &
+  $5.1\times10^{-4}$ & $1.5\times10^{-2}$ \\
+  四重極子 & $\sim M^5$ &
+  $3.3\times10^{-6}$ & $9.0\times10^{-4}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{4pt}
+\hlylongt{低速域（$M \ll 1$）では単極子の放射効率が圧倒的に高く,
+物体周りの低マッハ数流れでは双極子が支配的音源となる.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 多重極展開の数学的背景}\\
+Lighthillテンソルの遠方場解を多重極展開すると,
+音源項の空間微分の階数に対応して各音源が現れる.
+\begin{itemize}
+  \item 0階微分（体積項）$\to$ 単極子 $\propto M$
+  \item 1階微分（力項）$\to$ 双極子 $\propto M^3$
+  \item 2階微分（応力項）$\to$ 四重極子 $\propto M^5$
+\end{itemize}
+\hlylongt{各階数が増えるごとにマッハ数の2乗ずつ放射効率が低下する.
+これは音源の「相殺効果」が高次になるほど強くなるためである.}
+
+\end{explanationbox}
+
+\vspace{12pt}
+
+%==========================================================
+\subsection{Powellの渦音理論}
+%==========================================================
+
+\begin{answerbox}
+
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 渦音理論の基本概念}\\
+Curleの理論は表面圧力変動から音を予測するが,
+「なぜその圧力変動が生じるのか」という
+\important{真の音源は明らかにしない.}
+Powellの渦音理論（1964）は
+\keyword{渦度 $\bm{\omega} = \nabla \times \bm{u}$}
+そのものを音源として記述し,
+音の発生機構を直接説明する.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 渦音方程式}\\
+低マッハ数・非圧縮性近似のもとで,
+遠方場の音圧は以下のように表される.
+\begin{formulabox}
+\begin{equation}
+  p(x,t) = -\frac{\rho_0}{4\pi c_0}
+  \frac{\partial}{\partial t}
+  \int \left(\bm{\omega} \times \bm{u}\right) \cdot
+  \frac{x - y}{|x - y|}
+  \, dy
+\end{equation}
+\end{formulabox}
+ここで $\bm{\omega} \times \bm{u}$ は
+\keyword{Lamb vector（ラムベクトル）}と呼ばれ,
+渦度と速度の外積として定義される.
+\hly{Lamb vectorの時間変化が音の直接的な音源}であり,
+渦の非定常変形・移動・相互作用を表している.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 物体がある場合（Howeの理論）}\\
+物体が存在する場合,
+コンパクトグリーン関数 $G(x,y)$ を用いて
+物体の影響を取り込む.
+\begin{formulabox}
+\begin{equation}
+  p(x,t) = -\rho_0
+  \frac{\partial}{\partial t}
+  \int \left(\bm{\omega} \times \bm{u}\right) \cdot
+  \nabla_y G(x,y)
+  \, dy
+\end{equation}
+\end{formulabox}
+\hlylongt{コンパクトグリーン関数は物体形状に依存し,
+渦がどの位置にいるときに最も効率よく音を放射するかを示す.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries LighthillテンソルとLamb vectorの関係}
+\begin{itemize}
+  \item \textbf{Lighthillテンソル}: $T_{ij} = \rho v_i v_j$
+        （結果としての応力場）
+  \item \textbf{Lamb vector}: $\bm{\omega} \times \bm{u}$
+        （渦の運動そのもの）
+\end{itemize}
+低マッハ数・非圧縮性流れでは両者は等価であるが,
+\hlylongt{Lamb vectorは渦の空間分布と直接対応するため
+音源の可視化・物理解釈が容易である.}
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries Lamb vectorの物理的意味}\\
+$\bm{\omega} \times \bm{u}$ はオイラー方程式において
+対流加速度（非線形項）の渦度成分を表す.
+渦が移動・変形するとき,
+この項が時間変化し音波を生成する.
+
+\hlylongt{「渦がある」だけでは音は出ず,
+「渦が変化する」ときに初めて音が発生する.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries PIV計測との組み合わせ}\\
+Powellの渦音理論の最大の利点は,
+PIV（粒子画像流速計）で計測した速度場・渦度場から
+直接音圧を予測できる点である.
+\begin{equation}
+  \omega_z = \frac{\partial v}{\partial x}
+           - \frac{\partial u}{\partial y}
+  \quad \text{（2次元）}
+\end{equation}
+\hlylongt{流れ場の計測データのみから音源分布を推定できるため,
+設計段階での騒音予測や音源同定に有効である.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 各理論の適用範囲のまとめ}
+\begin{center}
+\begin{tabular}{llll}
+  \toprule
+  理論 & 音源 & 特徴 & 適用対象 \\
+  \midrule
+  Lighthill   & $T_{ij}$（応力） &
+  厳密だが音源同定が難しい & 自由乱流 \\
+  \rowcolor{hlBlue}
+  Curle       & 表面圧力変動 &
+  定量予測が容易 & 物体周り低速流れ \\
+  Powell/Howe & $\bm{\omega}\times\bm{u}$（渦度） &
+  物理解釈が明確 & 渦音・エッジ音 \\
+  FW-H        & 移動表面圧力 &
+  移動物体に対応 & 回転機械 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{explanationbox}
+
+\vspace{12pt}
+
+%==========================================================
+\subsection{音源の比較と設計への応用}
+%==========================================================
+
+\begin{answerbox}
+
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 3音源の総合比較}
+
+\begin{center}
+\begin{tabular}{lccc}
+  \toprule
+             & 単極子     & 双極子       & 四重極子 \\
+  \midrule
+  音源        & 体積変動   & 流体力変動   & レイノルズ応力 \\
+  指向性      & 球面（均一）& 8の字型     & 4ローブ型 \\
+  $p^2 \propto$ & $u^3$   & $u^6$       & $u^8$ \\
+  $P \propto$ & $\rho_0 l^2 u^3$ &
+              $\rho_0 l^2 u^3 M^2$ &
+              $\rho_0 l^2 u^3 M^4$ \\
+  \rowcolor{hlYellow}
+  支配域      & 常に       & $M < 0.3$   & $M > 0.8$ \\
+  代表例      & 拍手・爆発 & パンタグラフ & ジェット \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 速度を半分にした場合の低減効果}\\
+各音源に対して速度を半分（$u \to u/2$）にした場合の
+低減効果は以下のとおりである.
+\begin{formulabox}
+\begin{align}
+  \text{単極子}: &\quad
+  \Delta L = 10\log_{10}(1/2)^3 \approx -9\ \mathrm{dB} \\
+  \text{双極子}: &\quad
+  \Delta L = 10\log_{10}(1/2)^6 \approx -18\ \mathrm{dB} \\
+  \text{四重極子}: &\quad
+  \Delta L = 10\log_{10}(1/2)^8 \approx -24\ \mathrm{dB}
+\end{align}
+\end{formulabox}
+
+\hlylongt{双極子が支配的な新幹線パンタグラフでは,
+速度を半分にすると約18 dBの低減が期待される.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 低騒音設計の指針}
+\begin{itemize}
+  \item \textbf{単極子対策}:
+        体積変動の抑制
+        → マフラー・消音器の設置, 燃焼圧力変動の低減
+  \item \textbf{双極子対策}:
+        流体力変動の低減
+        → 断面形状の最適化（翼型断面）,
+        渦放出の三次元化（相関長の短縮）,
+        表面速度の低減（カバー設置）
+  \item \textbf{四重極子対策}:
+        噴流速度の低減
+        → 高バイパス比エンジン（大口径低速噴流）,
+        シェブロンノズル（噴流混合促進）
+\end{itemize}
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 新幹線パンタグラフ騒音低減の実例}\\
+300系新幹線（初期型）では単純なカバーで
+パンタグラフ周りの流速を低減する方式が採用された.
+双極子放射の $u^6$ 則により,
+流速を半分にすると $-18\ \mathrm{dB}$ の理論値が得られる.
+一方でカバー自体からも音が発生するため,
+実際の低減効果は約 $-10\ \mathrm{dB}$ にとどまった.
+700系以降では
+パンタグラフ部材の断面形状を翼型に近づけて
+カルマン渦の放出を抑制する方式に転換し,
+カバーなしでも低騒音を達成している.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 相関長モデルによる設計指針}\\
+有限長物体からの双極子放射では,
+スパン方向の相関長 $L_c$ が音圧に直接影響する.
+\begin{equation}
+  P \propto C_L^2\, \rho_0^2\, U^6\, D\, L_c\, S_t^2
+\end{equation}
+ここで $C_L$ は揚力係数, $D$ は代表径,
+$S_t$ は圧力スペクトル密度である.
+\hlylongt{表面に小孔を設けて流れを三次元化すると $L_c$ が短縮され,
+実験では $L_c = 4D \to 1.2D$ の短縮で
+約 $-10\ \mathrm{dB}$ の低減が確認されている.}
+
+\end{explanationbox}
+

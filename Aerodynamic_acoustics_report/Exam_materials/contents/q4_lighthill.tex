@@ -18,7 +18,7 @@
   \tag{2}
 \end{align}
 
-\hly{式(1)を時間 $t$ で微分する.}
+\noindent\hly{式(1)を時間 $t$ で微分する.}
 \begin{equation}
   \frac{\partial^2 \rho}{\partial t^2}
   + \frac{\partial}{\partial t}
@@ -26,7 +26,7 @@
   \tag{3}
 \end{equation}
 
-\hly{式(2)を空間 $x_i$ で微分する.}
+\noindent\hly{式(2)を空間 $x_i$ で微分する.}
 \begin{equation}
   \frac{\partial}{\partial x_i}
   \frac{\partial (\rho v_i)}{\partial t}
@@ -36,7 +36,7 @@
   \tag{4}
 \end{equation}
 
-\hlg{式(3)$-$式(4)により
+\noindent\hlg{式(3)$-$式(4)により
 $\partial(\rho v_i)/\partial t$ の項が消去される.}
 \begin{equation}
   \frac{\partial^2 \rho}{\partial t^2}
@@ -46,6 +46,7 @@ $\partial(\rho v_i)/\partial t$ の項が消去される.}
   \tag{5}
 \end{equation}
 
+\noindent
 等エントロピー条件
 $c_0^2 = \left(\partial p / \partial \rho\right)_s$
 より
@@ -88,7 +89,7 @@ ${\partial^2 p}/{\partial x_i^2}
   \rowcolor{hlYellow}
   $\rho v_i v_j$
     & レイノルズ応力・渦の非定常運動 & 無視できない & 四重極子 \\
-  $(p - c_0^2\rho)\delta_{ij}$
+  $(p-c_0^2\rho)\delta_{ij}$
     & 圧縮性効果 & 低マッハ数     & ---      \\
   $\sigma_{ij}$
     & 粘性応力   & 高レイノルズ数 & ---      \\
@@ -118,10 +119,8 @@ $T_{ij} \approx \rho v_i v_j$ となり,
 音波は密度変動 $\rho'$ の伝播現象であるため,
 $\rho'$ に関する2階偏微分方程式（波動方程式）を導きたい.
 そのために
-\hlb{「連続の式を時間微分」して
-$\partial^2\rho/\partial t^2$ の項を作り},
-\hlb{「運動方程式を空間微分」して
-$\partial(\rho v_i)/\partial t$ を消去}する.
+\hlb{「連続の式を時間微分」して $\partial^2\rho/\partial t^2$ の項を作り,}
+\hlb{「運動方程式を空間微分」して $\partial(\rho v_i)/\partial t$ を消去する.}
 これにより $\rho'$ のみを含む波動方程式が得られる.
 
 \vspace{6pt}
@@ -145,9 +144,9 @@ $\partial(\rho v_i)/\partial t$ を消去}する.
         渦度そのものを音源として記述.
 \end{itemize}
 
-\hlb{Lighthillテンソル $T_{ij}$ はあくまで「流れの結果」であり,
-真の音源（渦の構造）を直接示すものではない.
-真の音源を知るにはPowellの渦音理論が有効である.}
+\hlb{Lighthillテンソル $T_{ij}$ はあくまで「流れの結果」であり,}
+\hlb{真の音源（渦の構造）を直接示すものではない.}
+\hlb{真の音源を知るにはPowellの渦音理論が有効である.}
 
 \end{explanationbox}
 
