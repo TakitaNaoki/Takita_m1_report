@@ -1,25 +1,32 @@
 % ==== 必要事項のみ編集 ====
-\newcommand{\reportdate}{2025/5/7}
-\newcommand{\reportnumber}{16}
-\newcommand{\laboratory}{省エネルギー工学研究室}
+\newcommand{\reportdate}{2026年06月04日}
+\newcommand{\subject}{空力音響学}
+\newcommand{\teacher}{横山博史}
+%\newcommand{\laboratory}{省エネルギー工学研究室}
 \newcommand{\studentid}{M243160}
 \newcommand{\studentname}{滝田直輝}
-\newcommand{\reporttitle}{打合せ報告書}
+\newcommand{\reporttitle}{空力音響学第二回レポート}
+\newcommand{\reportsubtitle}{%
+  OpenFOAMによる非圧縮bluff body流れ解析の検証と限界}
 % ==========================
 
 \input{template}
 \begin{document}
 \thispagestyle{empty}
 
-\begin{flushright}
-\reportdate\\
-\laboratory\\
-学籍番号 \studentid 氏名 \studentname
-\end{flushright}
-
 \begin{center}
-{\fontsize{14pt}{16.8pt}\selectfont\gtfamily\bfseries \reporttitle\ No.\,\reportnumber} % 16.8 = 14.0 * 1.2
+  {\fontsize{16pt}{19.2pt}\selectfont\gtfamily\bfseries
+    \reporttitle}\\[8pt]
+ % {\fontsize{12pt}{14.4pt}\selectfont\gtfamily
+   % \reportsubtitle}\\[16pt]
+  {\fontsize{10.5pt}{12.6pt}\selectfont
+    科目名: \subject\quad
+    提出日: \reportdate\\[4pt]
+    学籍番号\ \studentid\quad 氏名\ \studentname
+  }
 \end{center}
+
+\vspace{12pt}
 \input{contents/contents}
 \end{document}
 

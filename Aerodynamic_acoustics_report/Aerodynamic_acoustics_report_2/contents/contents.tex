@@ -1,66 +1,238 @@
 \graphicspath{{contents/}}
 
-\section{実施内容の概要}
-AADNS4での解の信頼性を評価するために, 格子解像度を上げた計算格子を作成した.
+% -------------------------------------------------------
+\section{はじめに}
+% -------------------------------------------------------
 
-\section{格子設定}
- Table 1に去年作成した計算格子の各領域における格子解像度を示す. Flow regionの最小格子幅は $\Delta x_\mathrm{min}/R = 0.008$ を設定していたが, より物体表現を精度良くするために今年はより格子解像度を上げた計算格子を作成した. また, 前の計算格子はT1D2(ピッチ数 $P = 18$, 溝深さ $d/R = 0.2R$)をベースに作成したが, 今回の計算格子はT2D2(ピッチ数 $P = 9$, 溝深さ $d/R = 0.2R$)での解析も行えるように作成した. Table 2に今回作成した計算格子の各領域における格子解像度を示す. またFig.1に解析領域の概略図を示す. Flow regionにおける最小格子幅は0.008から0.004に変更した. これにより溝の深さ方向に50点で捉えることができる. Flow regionの周囲は音の伝搬を捉えるSound regionとし, 回転数 $n = 53.05\ \mathrm{s^{-1}}$, ピッチ数 $P = 9$ での横溝通過周波数nPに対応する1波長分の大きさ, すなわち $28.8R$ とした. 領域内の最大格子幅は, 5倍のnPの1波長を8点以上で捉えられるように $\Delta x_\mathrm{max}/R = 0.72$ とした. 遠方境界の近傍は, 格子を粗くすることで音波を減衰させるためのBuffer regionとし, 最大格子幅をT2D2における横溝通過周波数nP(477 Hz)の半波長である $14.4R$ とした. すなわち, Buffer regionの最大格子幅はT2D2のnPの1波長の1/2である. Buffer regionの大きさは, Sound region端部の格子幅 $\Delta x/R = 0.72$ から格子成長率1.1で最大格子幅 $14.4R$ まで成長させ, さらに外部境界付近ではBuffer regionにおける最大格子幅の格子を4点同じ格子幅で配置することで, 全体として $203.2R$ とした. なお, この長さはT2D2における横溝通過周波数$nP$の5波長以上である. 総格子数は5.5億である.
+空力騒音は流体の非定常・非線形運動に起因する現象であり,
+その理論的基盤はLighthillによって定式化された.
+Lighthill方程式はナビエ・ストークス（NS）方程式から導出されるが,
+その音源項には流体の非線形運動が集約されている.
+本レポートでは, 空力騒音の根本的なメカニズムを理解するために,
+(1) 移流項の非線形効果による流れ場の変動生成,
+および
+(2) レイノルズ分解を用いたNS方程式の時間平均処理によるレイノルズ応力の出現,
+の2点について論述する.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.7\linewidth]{2026_computational_grid_revised.pdf}
-  \caption{解析領域の概略図}
-  \label{fig:geometry}
-\end{figure}
+% -------------------------------------------------------
+\section{移流項の非線形効果による流れ場の変動生成}
+% -------------------------------------------------------
 
-\clearpage
+\subsection{移流項の数学的構造}
 
-\begin{table}[H]
-  \centering
-  \caption{Grid spacing in each region of the previous computational grid}
-  \begin{tabular}{lcccccc}
-    \toprule
-    & \multicolumn{2}{c}{Streamwise resolution}
-    & \multicolumn{2}{c}{Normal resolution}
-    & \multicolumn{2}{c}{Spanwise resolution} \\
-    \cmidrule{2-7}
-    & $\Delta x_\mathrm{min}/R$ & $\Delta x_\mathrm{max}/R$
-    & $\Delta y_\mathrm{min}/R$ & $\Delta y_\mathrm{max}/R$
-    & $\Delta z_\mathrm{min}/R$ & $\Delta z_\mathrm{max}/R$ \\
-    \midrule
-    Flow region   & 0.008 & 0.04  & 0.008 & 0.04  & 0.008 & 0.04  \\
-    Sound region  & 0.04  & 0.36  & 0.04  & 0.36  & 0.04  & 0.36  \\
-    Buffer region & 0.36  & 4.8   & 0.36  & 4.8   & 0.36  & 4.8   \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+非圧縮性ナビエ・ストークス方程式の運動量保存式は以下のように表される.
 
-\begin{table}[H]
-  \centering
-  \caption{Grid spacing in each region of the new computational grid}
-  \begin{tabular}{lcccccc}
-    \toprule
-    & \multicolumn{2}{c}{Streamwise resolution}
-    & \multicolumn{2}{c}{Normal resolution}
-    & \multicolumn{2}{c}{Spanwise resolution} \\
-    \cmidrule{2-7}
-    & $\Delta x_\mathrm{min}/R$ & $\Delta x_\mathrm{max}/R$
-    & $\Delta y_\mathrm{min}/R$ & $\Delta y_\mathrm{max}/R$
-    & $\Delta z_\mathrm{min}/R$ & $\Delta z_\mathrm{max}/R$ \\
-    \midrule
-    Flow region   & 0.004 & 0.04  & 0.004 & 0.04  & 0.004 & 0.04  \\
-    Sound region  & 0.04  & 0.36  & 0.04  & 0.36  & 0.04  & 0.36  \\
-    Buffer region & 0.36  & 14.4  & 0.36  & 14.4  & 0.36  & 14.4  \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\begin{equation}
+  \frac{\partial u_i}{\partial t}
+  + u_j \frac{\partial u_i}{\partial x_j}
+  = -\frac{1}{\rho}\frac{\partial p}{\partial x_i}
+  + \nu \frac{\partial^2 u_i}{\partial x_j^2}
+  \label{eq:NS}
+\end{equation}
 
-\section{今後の予定}
-\begin{itemize}
-  \item 5/7-5/15 今回作成した計算格子を用いてT2D2条件での計算を実施し, 従来格子による結果と比較し, 格子解像度の影響を整理する.
-  \item 5.5/11-5/29 IGA用の計算格子の作成と解析の実行
-  \item 6/1~ 月報資料の作成
-\end{itemize}
+この式の左辺第2項 $u_j \dfrac{\partial u_i}{\partial x_j}$ が移流項（対流項）であり,
+速度場 $u_j$ とその空間微分 $\dfrac{\partial u_i}{\partial x_j}$ の積として表される.
+この構造により, 移流項は本質的に\textbf{非線形項}である.
+音波の支配方程式が線形であるのとは対照的に,
+この非線形性こそが流体運動の複雑さを生み出す根源となっている.
+
+\subsection{非線形効果の具体的な導出}
+
+非線形項の効果を定量的に示すため, 速度場として単一周波数の正弦波を仮定する.
+
+\begin{equation}
+  u = a \sin(\omega x)
+  \label{eq:u_single}
+\end{equation}
+
+この速度場に対して移流項を計算すると,
+
+\begin{align}
+  u \frac{\partial u}{\partial x}
+  &= a\sin(\omega x) \cdot \frac{\partial}{\partial x}
+     \bigl(a\sin(\omega x)\bigr) \notag \\
+  &= a\sin(\omega x) \cdot a\omega\cos(\omega x) \notag \\
+  &= a^2\omega \sin(\omega x)\cos(\omega x)
+  \label{eq:convection_calc}
+\end{align}
+
+積和公式 $\sin\theta\cos\theta = \dfrac{1}{2}\sin(2\theta)$ を適用すると,
+
+\begin{equation}
+  u \frac{\partial u}{\partial x}
+  = \frac{1}{2} a^2 \omega \sin(2\omega x)
+  = b \sin(2\omega x), \qquad
+  b = \frac{1}{2}a^2\omega
+  \label{eq:convection_result}
+\end{equation}
+
+元の流れ場が角周波数 $\omega$ の単一成分のみで構成されていたにもかかわらず,
+移流項による非線形演算を経ることで
+\textbf{2倍の角周波数 $2\omega$ の新たな成分が生成}される.
+さらにこの $2\omega$ 成分が再び移流項に入力されると
+$4\omega$, $8\omega$ と, 次々に高周波成分が生成されていく.
+
+\subsection{エネルギーカスケードとの関係}
+
+上述の周波数倍増のメカニズムは, 乱流のエネルギーカスケードモデルと直接対応する.
+大スケールの渦（低周波成分）が移流項の非線形性を通じて
+小スケールの渦（高周波成分）を次々と生成し,
+エネルギーは大スケールから小スケールへと順次輸送され,
+最終的に粘性によって熱エネルギーへと散逸される.
+
+音波の場合, 支配方程式は線形の波動方程式
+
+\begin{equation}
+  \frac{1}{c^2}\frac{\partial^2 \rho}{\partial t^2}
+  - \frac{\partial^2 \rho}{\partial x_i^2} = 0
+  \label{eq:wave}
+\end{equation}
+
+であり, エネルギーは減衰するものの\textbf{周波数成分は変化しない}.
+これと対比することで, 移流項の非線形性が
+周波数成分を変化・増殖させる特異な性質を持つことが明確となる.
+空力騒音が広帯域な周波数特性を持つ原因の一端は,
+まさにこの非線形カスケード過程に求めることができる.
+
+% -------------------------------------------------------
+\section{レイノルズ分解とレイノルズ応力の導出}
+% -------------------------------------------------------
+
+\subsection{レイノルズ分解の定義}
+
+乱流場における各物理量を時間平均成分と変動成分の和として分解する操作を
+レイノルズ分解と呼ぶ. 速度および圧力に対して,
+
+\begin{equation}
+  u_i = U_i + u_i', \qquad p = P + p'
+  \label{eq:reynolds_decomp}
+\end{equation}
+
+と定義する. ここで $U_i$, $P$ はそれぞれ時間平均値であり,
+$u_i'$, $p'$ は変動成分である.
+時間平均の線形性から, 変動成分の時間平均はゼロとなる.
+
+\begin{equation}
+  \overline{u_i'} = 0, \qquad
+  \overline{p'} = 0, \qquad
+  \overline{U_i} = U_i
+  \label{eq:avg_zero}
+\end{equation}
+
+一方で, \textbf{変動成分同士の積の時間平均は一般にゼロとはならない}
+ことに注意が必要である.
+
+\begin{equation}
+  \overline{u_i' u_j'} \neq 0
+  \label{eq:nonzero_corr}
+\end{equation}
+
+\subsection{NS方程式へのレイノルズ分解の適用}
+
+非圧縮性流れの連続の式およびNS方程式を以下に示す.
+
+\begin{align}
+  &\frac{\partial u_i}{\partial x_i} = 0
+  \label{eq:continuity} \\[6pt]
+  &\frac{\partial u_i}{\partial t}
+  + u_j \frac{\partial u_i}{\partial x_j}
+  = -\frac{1}{\rho}\frac{\partial p}{\partial x_i}
+  + \nu \frac{\partial^2 u_i}{\partial x_j^2}
+  \label{eq:NS2}
+\end{align}
+
+レイノルズ分解 $u_i = U_i + u_i'$ を代入し, 移流項を展開すると,
+
+\begin{align}
+  u_j \frac{\partial u_i}{\partial x_j}
+  &= (U_j + u_j')
+     \frac{\partial(U_i + u_i')}{\partial x_j} \notag \\
+  &= U_j \frac{\partial U_i}{\partial x_j}
+   + U_j \frac{\partial u_i'}{\partial x_j}
+   + u_j' \frac{\partial U_i}{\partial x_j}
+   + u_j' \frac{\partial u_i'}{\partial x_j}
+  \label{eq:convection_expand}
+\end{align}
+
+\subsection{時間平均処理}
+
+式\eqref{eq:convection_expand}全体に時間平均操作 $\overline{(\,\cdot\,)}$ を施す.
+線形項については変動成分の平均がゼロであることから,
+
+\begin{align}
+  \overline{U_j \frac{\partial u_i'}{\partial x_j}}
+  &= U_j \frac{\partial \overline{u_i'}}{\partial x_j} = 0
+  \label{eq:avg1} \\[4pt]
+  \overline{u_j' \frac{\partial U_i}{\partial x_j}}
+  &= \frac{\partial U_i}{\partial x_j} \overline{u_j'} = 0
+  \label{eq:avg2}
+\end{align}
+
+となり消滅する. 一方, 変動成分同士の積からなる非線形項は,
+
+\begin{equation}
+  \overline{u_j' \frac{\partial u_i'}{\partial x_j}}
+  = \frac{\partial \overline{u_i' u_j'}}{\partial x_j} \neq 0
+  \label{eq:nonlinear_term}
+\end{equation}
+
+となり\textbf{有限の値として残存する}.
+以上より, Reynolds-Averaged Navier-Stokes方程式（RANS方程式）は
+次のように導出される.
+
+\begin{equation}
+  \boxed{
+  U_j \frac{\partial U_i}{\partial x_j}
+  = -\frac{1}{\rho}\frac{\partial P}{\partial x_i}
+  + \nu \frac{\partial^2 U_i}{\partial x_j^2}
+  - \frac{\partial \overline{u_i' u_j'}}{\partial x_j}
+  }
+  \label{eq:RANS}
+\end{equation}
+
+\subsection{レイノルズ応力の物理的意味}
+
+式\eqref{eq:RANS}の右辺最後の項を応力の形式に整理すると,
+
+\begin{equation}
+  \tau_{ij}^{(\mathrm{Re})} = -\rho \overline{u_i' u_j'}
+  \label{eq:reynolds_stress}
+\end{equation}
+
+これが\textbf{レイノルズ応力}（Reynolds stress）である.
+この応力テンソルは元の瞬時NS方程式には存在せず,
+時間平均操作と移流項の非線形性が相互作用することで初めて出現する
+\textbf{見かけ上の応力}である.
+
+\subsection{閉合問題と乱流予測の困難さ}
+
+RANS方程式において未知量は,
+時間平均速度 $U_i$（3成分）, 平均圧力 $P$（1成分）,
+およびレイノルズ応力 $\overline{u_i'u_j'}$（対称テンソルにより独立成分6つ）
+の合計10量となる.
+一方, 方程式は連続の式1本とRANS方程式3本の計4本しか存在しない.
+この\textbf{方程式の数と未知量の数の不一致}を閉合問題（クロージャー問題）と呼ぶ.
+方程式系を閉じるためには別途乱流モデル
+（$k$-$\varepsilon$ モデル, $k$-$\omega$ モデル等）を
+導入する必要があり,
+これが「乱流の予測が難しい原因は非線形項の影響にある」と述べられる
+根本的な理由である.
+
+% -------------------------------------------------------
+\section{まとめ}
+% -------------------------------------------------------
+
+本レポートでは以下の2点を論述した.
+第一に, 移流項の非線形性により,
+単一周波数の速度場から2倍の周波数成分が次々に生成されることを示した.
+これはエネルギーカスケードの数学的根拠であり,
+乱流および空力騒音の広帯域な周波数特性の起源となっている.
+第二に, レイノルズ分解を適用したNS方程式に時間平均処理を施すことで,
+元のNS方程式には存在しないレイノルズ応力
+$\tau_{ij}^{(\mathrm{Re})} = -\rho\overline{u_i'u_j'}$
+が新たに出現することを導出した.
+以上の両点はいずれも移流項の非線形性を本質的な原因としており,
+空力騒音の複雑さと予測困難性を理解する上で不可欠な概念である.
 
 
 
