@@ -1,0 +1,82 @@
+\section{ストローハルの実験}
+
+\begin{answerbox}
+
+ストローハルは円柱を振り回す実験において, 以下の3つの観測結果を得た.
+\hly{弦の振動によって音が発生すると仮定した場合,
+これらの結果はいずれも矛盾する.}
+したがって, ストローハルは
+\important{空力音が物体の振動によって発生しているのではない}
+と否定した.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 矛盾点①\quad 周波数の長さ依存性}\\
+弦の固有振動数は長さ $l$ に反比例するはずだが,
+実験では\hlp{周波数は円柱の長さ $l$ に無関係}であった.
+
+\vspace{4pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 矛盾点②\quad 周波数の速度依存性}\\
+弦の固有振動数は移動速度 $U$ に依存しないはずだが,
+実験では\hlp{周波数は速度 $U$ に比例}して変化した.
+
+\vspace{4pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 矛盾点③\quad 音圧レベルの速度依存性}\\
+弦振動による放射音ならば音圧レベルは速度の2乗に比例するはずだが,
+実験では\hlp{速度の2乗よりも極端に大きく}なった.
+
+\vspace{8pt}
+以上の矛盾から, 音の発生源は弦の振動ではなく,
+\hly{渦の交互放出による流体の非定常運動そのもの}であると結論づけた.
+渦放出周波数は以下の\keyword{ストローハル数}で整理される.
+
+\begin{formulabox}
+\begin{equation}
+  \boxed{St = \frac{fd}{U} \approx 0.2}
+  \label{eq:strouhal}
+\end{equation}
+\end{formulabox}
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 弦振動モデルとは何か?}\\
+当時の常識的な解釈では,「棒が空気抵抗を受けて振動し,
+その振動が音を放射する」と考えられていた.
+弦の固有振動数は以下の式で決まる.
+\begin{equation}
+  f_{\text{string}} \propto \frac{1}{l} \sqrt{\frac{T}{\mu}}
+\end{equation}
+ここで $T$ は張力, $\mu$ は線密度である.
+\hlb{この式から, 周波数は $l$ に反比例し,
+移動速度 $U$ には依存しないことがわかる.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 3つの矛盾の物理的意味}
+\begin{itemize}
+  \item \textbf{矛盾①}: 周波数が長さに無関係
+        $\to$ 音は棒の後ろに形成される渦の
+        \hly{直径 $d$ というスケールで決まる.}
+  \item \textbf{矛盾②}: 周波数が速度に比例
+        $\to$ カルマン渦放出周波数 $f \propto U/d$ に対応し,
+        \hly{流れのスケールで決まる.}
+  \item \textbf{矛盾③}: 音圧 $p \propto U^3$（双極子放射）であり,
+        \hly{弦振動の $p \propto U^2$ より急激に増加する.}
+\end{itemize}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries カルマン渦との関係}\\
+棒の後ろにはカルマン渦列が形成され, 渦が\important{交互に}放出される.
+この渦の非定常運動によって棒に作用する力が時間的に変化し,
+その反力が流体に疎密波（音波）を\important{直接}生成する.
+
+\end{explanationbox}
+

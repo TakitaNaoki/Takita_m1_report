@@ -1,0 +1,81 @@
+\section{流体力変動が音源になる理由}
+
+\begin{answerbox}
+
+低マッハ数の流れ中に物体が置かれた場合,
+物体後流にカルマン渦が周期的に形成・放出される.
+この渦の非定常運動により物体表面の圧力分布が時間的に変動し,
+物体に作用する\keyword{流体力 $F_i(t)$ が時間変化}する.
+
+\vspace{6pt}
+\hly{ニュートンの第3法則（作用・反作用）}より,
+物体が流体から力を受けるとき, 流体も物体から等しく逆向きの力を受ける.
+この反力が流体の運動量を時間的に変化させ,
+圧縮波・膨張波（音波）を発生させる.
+
+\vspace{6pt}
+Curleの理論により, 遠方場の音圧は以下のように表される.
+\begin{formulabox}
+\begin{equation}
+  \boxed{p_a \propto \frac{1}{c_0}\frac{\partial F_i}{\partial t}}
+\end{equation}
+\end{formulabox}
+
+\vspace{4pt}
+\important{音圧は流体力の時間微分に比例する.}
+定常な流体力は流体に定常な運動量変化を与えるだけで音を生成しないが,
+\hlp{非定常に変化する流体力}は流体を周期的に加速・減速させ,
+圧縮波と膨張波を交互に生成する.
+これが空力騒音として遠方まで伝播する.
+
+\vspace{6pt}
+この音源は\keyword{双極子放射}に対応し, 以下の速度6乗則に従う.
+\begin{equation}
+  p^2 \propto u^6
+\end{equation}
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries なぜ「時間微分」が重要なのか?}\\
+音波は媒質の圧縮・膨張の繰り返しであり,
+これを生み出すには流体の運動量が\important{時間的に変化}する必要がある.
+\begin{itemize}
+  \item \hlb{定常な力}:
+        $\dfrac{\partial F}{\partial t} = 0$
+        $\;\Rightarrow\;$ 音は放射されない.
+  \item \hlg{非定常な力}:
+        $F(t) = F_0\sin(\omega t)$
+        $\;\Rightarrow\;$
+        $\dfrac{\partial F}{\partial t}
+         = F_0\omega\cos(\omega t) \neq 0$
+        $\;\Rightarrow\;$ 音が放射される.
+\end{itemize}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries なぜ速度の6乗則になるのか?}\\
+流体力の大きさは $F \propto \rho_0 u^2 l^2$（動圧 $\times$ 面積）に比例する.
+時間変化の周期は $T \sim l/u$ であるため,
+\begin{equation}
+  \frac{\partial F}{\partial t}
+  \propto F \cdot \frac{u}{l}
+  \propto \rho_0 u^3 l
+\end{equation}
+遠方場では距離 $r$ で減衰するため
+$p \propto \rho_0 u^3 l\,/\,(c_0 r)$,
+したがって\hly{$p^2 \propto u^6$}となる.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries エオルス音（Aeolian tone）との関係}\\
+カルマン渦放出周波数 $f = StU/d$（$St \approx 0.2$）に対応する音が
+最も強く放射される.
+\hlb{この現象がエオルス音であり, 電線が風でうなる原因である.}
+
+\end{explanationbox}
+

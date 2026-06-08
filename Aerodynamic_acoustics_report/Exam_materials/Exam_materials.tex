@@ -1,0 +1,94 @@
+% ==== 必要事項のみ編集 ====
+\newcommand{\reportdate}{2026年06月08日}
+\newcommand{\subject}{空力音響学}
+\newcommand{\teacher}{飯田明由}
+\newcommand{\studentid}{M243160}
+\newcommand{\studentname}{滝田直輝}
+\newcommand{\reporttitle}{空力音響学\ 試験対策まとめ}
+\newcommand{\reportsubtitle}{%
+  過去問解答 + 詳細解説}
+% ==========================
+
+\input{template}
+
+%--------------------------------------------------
+% 追加パッケージ（template.tex に存在しないもの）
+%--------------------------------------------------
+\usepackage{tcolorbox}
+\usepackage{soul}
+\usepackage{colortbl}
+
+\tcbuselibrary{skins, breakable}
+
+%--------------------------------------------------
+% カラー定義
+%--------------------------------------------------
+\definecolor{myDarkBlue} {RGB}{0,  70, 140}
+\definecolor{myDarkRed}  {RGB}{150,  0,  20}
+\definecolor{myDarkGreen}{RGB}{0,  100,  50}
+\definecolor{myBoxBlue}  {RGB}{235,244,255}
+\definecolor{myBoxGreen} {RGB}{235,255,240}
+\definecolor{myBoxRed}   {RGB}{255,235,235}
+\definecolor{myBoxYellow}{RGB}{255,255,220}
+\definecolor{hlYellow}   {RGB}{255,255,  0}
+\definecolor{hlBlue}     {RGB}{173,216,230}
+\definecolor{hlGreen}    {RGB}{180,255,180}
+\definecolor{hlPink}     {RGB}{255,182,193}
+
+%--------------------------------------------------
+% ハイライト・強調コマンド（colorbox版・日本語対応）
+%--------------------------------------------------
+% soul パッケージの \hl は pLaTeX と相性が悪いため
+% \colorbox を使用する
+\newcommand{\hly}[1]{\colorbox{hlYellow}{#1}}
+\newcommand{\hlb}[1]{\colorbox{hlBlue}{#1}}
+\newcommand{\hlg}[1]{\colorbox{hlGreen}{#1}}
+\newcommand{\hlp}[1]{\colorbox{hlPink}{#1}}
+\newcommand{\important}[1]{\textcolor{myDarkRed}{\textbf{#1}}}
+\newcommand{\keyword}[1]
+  {\textcolor{myDarkBlue}{\textbf{\underline{#1}}}}
+
+%--------------------------------------------------
+% tcolorbox スタイル定義
+%--------------------------------------------------
+\newtcolorbox{answerbox}[1][]{
+  colback=myBoxBlue, colframe=myDarkBlue,
+  coltitle=white, fonttitle=\gtfamily\bfseries,
+  title={試験回答}, breakable, arc=4pt, #1}
+
+\newtcolorbox{explanationbox}[1][]{
+  colback=myBoxGreen, colframe=myDarkGreen,
+  coltitle=white, fonttitle=\gtfamily\bfseries,
+  title={詳細解説}, breakable, arc=4pt, #1}
+
+\newtcolorbox{importantbox}[1][]{
+  colback=myBoxRed, colframe=myDarkRed,
+  coltitle=white, fonttitle=\gtfamily\bfseries,
+  title={重要ポイント}, breakable, arc=4pt, #1}
+
+\newtcolorbox{formulabox}[1][]{
+  colback=myBoxYellow, colframe=myDarkRed,
+  breakable, arc=4pt, #1}
+
+%==========================================================
+\begin{document}
+%==========================================================
+\thispagestyle{empty}
+
+\begin{center}
+  {\fontsize{16pt}{19.2pt}\selectfont\gtfamily\bfseries
+    \reporttitle}\\[8pt]
+  {\fontsize{12pt}{14.4pt}\selectfont\gtfamily
+    \reportsubtitle}\\[16pt]
+  {\fontsize{10.5pt}{12.6pt}\selectfont
+    科目名: \subject\quad
+    提出日: \reportdate\\[4pt]
+    学籍番号\ \studentid\quad 氏名\ \studentname
+  }
+\end{center}
+
+\vspace{12pt}
+\input{contents/contents}
+
+\end{document}
+

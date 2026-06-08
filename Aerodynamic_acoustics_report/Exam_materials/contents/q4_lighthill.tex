@@ -1,0 +1,153 @@
+\section{Lighthill方程式の導出と音源}
+
+\begin{answerbox}
+
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 【導出】}
+
+\vspace{6pt}
+質量保存則（連続の式）とオイラーの運動方程式を出発点とする.
+\begin{align}
+  &\frac{\partial \rho}{\partial t}
+   + \frac{\partial (\rho v_i)}{\partial x_i} = 0
+  \tag{1}\\[4pt]
+  &\frac{\partial (\rho v_i)}{\partial t}
+   + \frac{\partial (\rho v_i v_j)}{\partial x_j}
+   = -\frac{\partial p}{\partial x_i}
+   + \frac{\partial \sigma_{ij}}{\partial x_j}
+  \tag{2}
+\end{align}
+
+\hly{式(1)を時間 $t$ で微分する.}
+\begin{equation}
+  \frac{\partial^2 \rho}{\partial t^2}
+  + \frac{\partial}{\partial t}
+    \frac{\partial (\rho v_i)}{\partial x_i} = 0
+  \tag{3}
+\end{equation}
+
+\hly{式(2)を空間 $x_i$ で微分する.}
+\begin{equation}
+  \frac{\partial}{\partial x_i}
+  \frac{\partial (\rho v_i)}{\partial t}
+  + \frac{\partial^2 (\rho v_i v_j)}{\partial x_i \partial x_j}
+  = -\frac{\partial^2 p}{\partial x_i^2}
+  + \frac{\partial^2 \sigma_{ij}}{\partial x_i \partial x_j}
+  \tag{4}
+\end{equation}
+
+\hlg{式(3)$-$式(4)により
+$\partial(\rho v_i)/\partial t$ の項が消去される.}
+\begin{equation}
+  \frac{\partial^2 \rho}{\partial t^2}
+  - \frac{\partial^2 p}{\partial x_i^2}
+  = \frac{\partial^2 (\rho v_i v_j)}{\partial x_i \partial x_j}
+  - \frac{\partial^2 \sigma_{ij}}{\partial x_i \partial x_j}
+  \tag{5}
+\end{equation}
+
+等エントロピー条件
+$c_0^2 = \left(\partial p / \partial \rho\right)_s$
+より
+${\partial^2 p}/{\partial x_i^2}
+ = c_0^2\,{\partial^2 \rho}/{\partial x_i^2}$
+を適用すると, \textbf{Lighthill方程式}が得られる.
+
+\begin{formulabox}
+\begin{equation}
+  \boxed{
+    \frac{\partial^2 \rho'}{\partial t^2}
+    - c_0^2\,\frac{\partial^2 \rho'}{\partial x_i^2}
+    = \frac{\partial^2 T_{ij}}{\partial x_i \partial x_j}
+  }
+  \label{eq:lighthill}
+\end{equation}
+\end{formulabox}
+
+\vspace{8pt}
+\noindent
+\textcolor{myDarkBlue}{\gtfamily\bfseries 【Lighthillテンソル $T_{ij}$】}
+
+\begin{formulabox}
+\begin{equation}
+  \boxed{
+    T_{ij}
+    = \underbrace{\rho v_i v_j}_{\text{①非線形項}}
+    - \underbrace{(p - c_0^2\rho)\,\delta_{ij}}_{\text{②圧縮性項}}
+    - \underbrace{\sigma_{ij}}_{\text{③粘性項}}
+  }
+\end{equation}
+\end{formulabox}
+
+\vspace{8pt}
+\begin{center}
+\begin{tabular}{llll}
+  \toprule
+  項 & 物理的意味 & 無視できる条件 & 対応音源 \\
+  \midrule
+  \rowcolor{hlYellow}
+  $\rho v_i v_j$
+    & レイノルズ応力・渦の非定常運動 & 無視できない & 四重極子 \\
+  $(p - c_0^2\rho)\delta_{ij}$
+    & 圧縮性効果 & 低マッハ数     & ---      \\
+  $\sigma_{ij}$
+    & 粘性応力   & 高レイノルズ数 & ---      \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{6pt}
+\begin{importantbox}
+\textbf{低マッハ数・高レイノルズ数流れ}では
+$T_{ij} \approx \rho v_i v_j$ となり,
+\textbf{レイノルズ応力の空間2階微分}が主たる音源となる.\\
+これは四重極子放射に対応し $P \propto u^8$ となる.\\
+物体が存在する場合はさらに双極子（Curle項）が加わり,
+\textbf{低速域では双極子が支配的}となる.
+\end{importantbox}
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries
+  導出の核心: なぜ時間微分と空間微分を組み合わせるのか?}\\
+音波は密度変動 $\rho'$ の伝播現象であるため,
+$\rho'$ に関する2階偏微分方程式（波動方程式）を導きたい.
+そのために
+\hlb{「連続の式を時間微分」して
+$\partial^2\rho/\partial t^2$ の項を作り},
+\hlb{「運動方程式を空間微分」して
+$\partial(\rho v_i)/\partial t$ を消去}する.
+これにより $\rho'$ のみを含む波動方程式が得られる.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 等エントロピー条件の役割}\\
+音波は非常に速い現象であり,
+熱の移動が追いつかない断熱変化とみなせる.
+断熱変化において $p \propto \rho^\gamma$ が成立し,
+これを微分することで
+\hly{音速の定義 $c_0^2 = (\partial p/\partial\rho)_s$ が得られる.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries Lighthill方程式の発展形}
+\begin{itemize}
+  \item \keyword{Curleの理論}:
+        物体表面の圧力変動を考慮（双極子音源）.
+  \item \keyword{FW-H方程式}:
+        移動・回転物体に拡張.
+  \item \keyword{Powellの渦音理論}:
+        渦度そのものを音源として記述.
+\end{itemize}
+
+\hlb{Lighthillテンソル $T_{ij}$ はあくまで「流れの結果」であり,
+真の音源（渦の構造）を直接示すものではない.
+真の音源を知るにはPowellの渦音理論が有効である.}
+
+\end{explanationbox}
+

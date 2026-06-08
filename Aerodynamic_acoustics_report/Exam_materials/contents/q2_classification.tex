@@ -1,0 +1,119 @@
+\section{空力音の3分類}
+
+\begin{answerbox}
+
+ライトヒル理論によれば, 空力音は音源の\keyword{指向性（放射特性）}により
+以下の3種類に分類される.
+
+\vspace{8pt}
+\begin{tcolorbox}[
+  colback=white, colframe=myDarkBlue,
+  fonttitle=\gtfamily\bfseries, coltitle=white,
+  title={① 単極子 (Monopole)}, arc=4pt]
+  \begin{itemize}
+    \item \textbf{音源の性質}:
+          \hly{体積の膨張・収縮による湧き出し・吸い込み.}
+          質量の時間変化が音源.
+    \item \textbf{代表例}: 拍手, 爆発
+    \item \textbf{速度依存性}:
+          $p^2 \propto u^3$,\quad $P \propto \rho_0 l^2 u^3$
+  \end{itemize}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{tcolorbox}[
+  colback=white, colframe=myDarkRed,
+  fonttitle=\gtfamily\bfseries, coltitle=white,
+  title={② 双極子 (Dipole)}, arc=4pt]
+  \begin{itemize}
+    \item \textbf{音源の性質}:
+          \hly{物体表面に作用する流体力（揚力・抗力）の時間変化.}
+          力の反力が流体に働いて音を生成.
+    \item \textbf{代表例}: パンタグラフ騒音, ファン騒音
+    \item \textbf{速度依存性}:
+          $p^2 \propto u^6$,\quad $P \propto \rho_0 l^2 u^3 M^2$
+  \end{itemize}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{tcolorbox}[
+  colback=white, colframe=myDarkGreen,
+  fonttitle=\gtfamily\bfseries, coltitle=white,
+  title={③ 四重極子 (Quadrupole)}, arc=4pt]
+  \begin{itemize}
+    \item \textbf{音源の性質}:
+          \hly{流体中のレイノルズ応力（渦度変動・運動量輸送）の空間2階微分.}
+          渦の非定常運動そのものが音源.
+    \item \textbf{代表例}: ジェットエンジン噴射音
+    \item \textbf{速度依存性}:
+          $p^2 \propto u^8$,\quad $P \propto \rho_0 l^2 u^3 M^4$
+  \end{itemize}
+\end{tcolorbox}
+
+\vspace{8pt}
+音響放射パワーの全体式は次のようにまとめられる.
+\begin{formulabox}
+\begin{equation}
+  \boxed{P \propto \rho_0 l^2 u^3 \left(1 + M^2 + M^4\right)}
+\end{equation}
+\end{formulabox}
+
+\vspace{6pt}
+\begin{importantbox}
+低マッハ数（$M \ll 1$）では $M^2 \gg M^4$ であるため,
+物体が存在する場合は\textbf{双極子が支配的}となる.\\
+例: $M = 0.08$（\SI{100}{km/h}）のとき
+$M^2 \approx 6.4\times10^{-3}$,
+$M^4 \approx 4.1\times10^{-5}$（双極子と四重極子の差は約20倍）
+\end{importantbox}
+
+\vspace{8pt}
+\noindent\textbf{まとめ表}
+\vspace{4pt}
+
+\begin{center}
+\begin{tabular}{lllcc}
+  \toprule
+  種類 & 音源 & 代表例 & $p^2 \propto$ & $P \propto$ \\
+  \midrule
+  単極子   & 体積変動       & 拍手・爆発   & $u^3$
+           & $\rho_0 l^2 u^3$ \\
+  \rowcolor{hlPink}
+  双極子   & 流体力変動     & パンタグラフ & $u^6$
+           & $\rho_0 l^2 u^3 M^2$ \\
+  四重極子 & レイノルズ応力 & ジェット音   & $u^8$
+           & $\rho_0 l^2 u^3 M^4$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{answerbox}
+
+\vspace{6pt}
+
+\begin{explanationbox}
+
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries なぜ3種類に分類できるのか?}\\
+ライトヒル方程式の解を遠方場で評価すると,
+音源の空間的な広がり方（多重極展開）によって
+音の指向性と速度依存性が決まる.
+これは電磁気学における多重極展開と同じ概念である.
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 放射効率の物理的意味}\\
+双極子は単極子に対してマッハ数 $M^2$ だけ放射効率が低い.
+四重極子はさらに $M^2$ だけ低い.
+\hlb{低速域では各音源の放射効率の差が非常に大きく,
+双極子対策が最優先課題となる.}
+
+\vspace{6pt}
+\noindent
+\textcolor{myDarkGreen}{\gtfamily\bfseries 双極子の指向性（8の字型）}\\
+物体に流体力が作用するとき, 力の方向に強く音を放射し,
+力に垂直な方向には音がほとんど出ない.
+\hly{パンタグラフでは揚力方向（上下）に音が強く放射される.}
+
+\end{explanationbox}
+

@@ -1,0 +1,27 @@
+Exam_materials.dvi: \
+	cleveref.tex\
+	contents/contents.tex\
+	contents/q1_strouhal.tex\
+	contents/q2_classification.tex\
+	contents/q3_fluid_force.tex\
+	contents/q4_lighthill.tex\
+	Exam_materials.tex\
+	Makefile\
+	siunitx.tex\
+	target.mk\
+	template.tex\
+	.files
+
+Exam_materials-draft.dvi: \
+	cleveref.tex\
+	contents/contents.tex\
+	contents/q1_strouhal.tex\
+	contents/q2_classification.tex\
+	contents/q3_fluid_force.tex\
+	contents/q4_lighthill.tex\
+	Exam_materials.tex\
+	Makefile\
+	siunitx.tex\
+	target.mk\
+	template.tex\
+	.files
