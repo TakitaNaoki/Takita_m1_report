@@ -1,0 +1,95 @@
+\clearpage
+\section{第2回：境界層方程式と積分法}
+
+\subsection{なぜ境界層を考えるのか}
+一様流 $U_\infty$ が静止平板に沿って流れると，
+壁面では粘着条件により $u=0$，壁から離れると $u\to U_\infty$ となる．
+この急激な速度変化が起こる薄い領域が\textbf{速度境界層}である．
+通常は $u=0.99U_\infty$ となる位置を厚さ $\delta$ と定義する．
+温度についても $T_w$ から $T_\infty$ へ変化する
+\textbf{温度境界層} $\delta_T$ がある．
+
+\begin{conceptbox}
+高Reynolds数でも壁面近くでは速度勾配が大きいため粘性を無視できない．
+一方，境界層の外では粘性の影響が小さい．
+「領域を分けて主要項だけ残す」ことが境界層近似の本質である．
+\end{conceptbox}
+
+\subsection{境界層近似}
+$\delta/L\ll1$ なので
+\[
+ \frac{\partial}{\partial y}\gg\frac{\partial}{\partial x},
+ \qquad v\ll u
+\]
+と評価できる．定常二次元・非圧縮流れでは
+\begin{align}
+ \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}&=0,\\
+ u\frac{\partial u}{\partial x}
+ +v\frac{\partial u}{\partial y}
+ &=-\frac{1}{\rho}\frac{\dd p_\infty}{\dd x}
+ +\nu\frac{\partial^2u}{\partial y^2},\\
+ u\frac{\partial T}{\partial x}
+ +v\frac{\partial T}{\partial y}
+ &=\alpha\frac{\partial^2T}{\partial y^2}.
+\end{align}
+平板上の一様流なら $\dd p_\infty/\dd x=0$ である．
+
+\subsection{厚さのスケーリング}
+慣性項と粘性項の大きさを比較すると
+\[
+ \frac{U_\infty^2}{x}
+ \sim\nu\frac{U_\infty}{\delta^2}
+\]
+より
+\begin{formulabox}
+\begin{equation}
+ \boxed{\frac{\delta}{x}\sim Re_x^{-1/2}},
+ \qquad Re_x=\frac{U_\infty x}{\nu}
+\end{equation}
+\end{formulabox}
+を得る．下流ほど $\delta$ は増えるが，$\delta/x$ は小さくなる．
+
+\subsection{運動量積分方程式}
+速度分布を厳密に解く代わりに，境界層全体の運動量収支を取ると
+\begin{equation}
+ \frac{\dd\theta_m}{\dd x}
+ +(2+H)\frac{\theta_m}{U_\infty}
+ \frac{\dd U_\infty}{\dd x}
+ =\frac{\tau_w}{\rho U_\infty^2}
+\end{equation}
+を得る．ここで
+\begin{align}
+ \delta^*&=\int_0^\infty
+ \left(1-\frac{u}{U_\infty}\right)\dd y,\\
+ \theta_m&=\int_0^\infty
+ \frac{u}{U_\infty}
+ \left(1-\frac{u}{U_\infty}\right)\dd y,\qquad
+ H=\frac{\delta^*}{\theta_m}.
+\end{align}
+$\delta^*$ は排除厚さ，$\theta_m$ は運動量厚さである．
+
+\begin{examplebox}
+積分法では，境界条件を満たす三次式などの近似速度分布を仮定し，
+その形を積分方程式へ代入して $\delta(x)$ を求める．
+局所分布の細部を犠牲にして，壁面せん断応力や境界層厚さを
+少ない計算で評価する方法である．
+\end{examplebox}
+
+\subsection{温度境界層とPrandtl数}
+$Pr=\nu/\alpha$ は速度場と温度場の広がりやすさを比較する．
+\begin{itemize}
+ \item $Pr>1$：熱より運動量が広がりやすく，概ね $\delta_T<\delta$．
+ \item $Pr<1$：熱が広がりやすく，概ね $\delta_T>\delta$．
+\end{itemize}
+壁面熱流束は $q''_w=-k(\partial T/\partial y)_w$，
+熱伝達率は $h=q''_w/(T_w-T_\infty)$ で定義される．
+
+\begin{paperbox}[title={Li et al. (2020)：ナノ流体によるマイクロ熱交換器冷却}]
+球状炭素ナノ粒子をアセトンに分散させたナノ流体を用い，
+マイクロ熱交換器の熱伝達係数を実験評価した研究である．
+粒子添加により有効熱伝導率や微視的混合が変化し，
+熱伝達が向上する一方，粘度上昇による圧力損失も増え得る．
+評価では $Re,Pr,Nu$ を用いて，流量・物性・伝熱性能を同じ尺度で比較する．
+重要なのは「熱伝達率だけでなく，ポンプ動力との両立を見る」ことである．
+\end{paperbox}
+

@@ -1,0 +1,132 @@
+\clearpage
+\section{関連論文を初学者向けに読む}
+
+\subsection{論文を読む共通手順}
+\begin{enumerate}
+ \item \textbf{問題}: 従来法の何が困っているか．
+ \item \textbf{発想}: どんな機構・構造で解決したか．
+ \item \textbf{輸送量}: 質量，運動量，熱，粒子，電荷のどれか．
+ \item \textbf{駆動力}: 圧力，温度差，濃度差，電場，活性力のどれか．
+ \item \textbf{証拠}: 何を測り，何と比較したか．
+ \item \textbf{限界}: どの条件で成り立つか．
+\end{enumerate}
+
+\subsection{Hou et al. (2018)：Dynamic air/liquid pockets}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+問題 & 固体流路のfouling，液液界面の耐圧不足\\
+発想 & 多孔質母材に機能性液体を部分含浸したADAPTS\\
+支配機構 & 毛管圧，濡れ性，外部圧力，液体の出入り\\
+成果 & 可逆界面，自己回復，耐汚染，高温・高圧対応\\
+\bottomrule
+\end{tabular}
+\end{center}
+毛管圧の代表値はYoung--Laplace式
+\[
+ \Delta p_c\sim\frac{2\sigma\cos\theta}{r_p}
+\]
+で決まる．孔半径 $r_p$ が小さいほど界面は高い圧力差に耐える．
+外圧が毛管圧を越えると孔の充填状態が変わり，
+圧力を戻すと機能性液体が多孔質内から供給され界面が回復する．
+
+\begin{conceptbox}[title={この論文から学ぶこと}]
+境界条件は固定とは限らない．材料内部に液体reservoirを持たせると，
+圧力に応答して「固体壁・液体壁・気体孔」の境界条件自体を切り替えられる．
+\end{conceptbox}
+
+\subsection{Li et al. (2020)：Carbon--acetone nanofluid cooling}
+ナノ粒子添加による熱伝達向上を，
+熱伝達係数 $h$，Nusselt数 $Nu$，圧力損失などで評価した研究である．
+ナノ流体では
+\[
+ k_{\rm eff}\uparrow,\qquad
+ \mu_{\rm eff}\uparrow
+\]
+が同時に起こり得る．前者は熱伝達に有利だが，後者はポンプ動力を増やす．
+したがって，単に出口温度が下がっただけでは優れた冷媒とは言えない．
+\begin{examplebox}
+比較では流量一定，Reynolds数一定，ポンプ動力一定のどれを採用するかで
+結論が変わる．「何を一定にして比較したか」を必ず確認する．
+\end{examplebox}
+
+\subsection{Miali et al. (2019)：Leaf-inspired vascular network}
+葉脈の実形状を三段階の鋳型転写でPDMS流路へ複製し，
+単純な直線流路では再現できない分岐・合流を持つ血管モデルを作った．
+Murray則
+\[
+ r_0^3\simeq r_1^3+r_2^3
+\]
+は，輸送に必要な粘性散逸と血管体積維持のコストを合わせて
+小さくする分岐関係として解釈できる．
+
+micro-PIVでは粒子画像の短時間変位から速度ベクトルを求め，
+流線，局所速度，流量を可視化する．
+内皮化した流路では，低速度・低せん断部に腫瘍細胞が付着しやすく，
+血栓形成・溶解過程も観察できた．
+
+\subsection{Arbel et al. (2025)：Mechanical cooperative transport}
+各ロボットに全体の方向を知らせなくても，
+荷物への衝突で姿勢が変化し，接触力を通じて同期が生じる．
+これは局所相互作用から巨視的秩序が現れるactive matterの例である．
+\[
+ \dot{\bm r}=v_0\hat{\bm e}+\mu\bm f+\text{noise}
+\]
+という粗視化式では，自己推進，荷物からの力，揺らぎが競合する．
+MSDと速度相関を使うことで，diffusiveな探索からballisticな協調輸送への
+遷移を定量化できる．
+
+\subsection{Chen et al. (2022)：Structured-light colloidal waves}
+光反応性Janus粒子に時空間的な光パターンを与え，
+化学反応と粒子運動を局所制御して進行波を作る．
+古典的な反応拡散波は材料固有の条件で決まるが，
+構造化光を使えば波の開始点，向き，速度，周波数を外部から変更できる．
+\begin{conceptbox}[title={反応・拡散・移流の競合}]
+\[
+ \frac{\partial c}{\partial t}
+ +\bm u\cdot\nabla c
+ =D\nabla^2c+R(c,I)
+\]
+と考えると，$R$ は光強度 $I(\bm x,t)$ で制御される反応項である．
+空間パターンは拡散で広がり，活性粒子の移動で運ばれる．
+\end{conceptbox}
+
+\subsection{Schoch et al. (2008)：Transport in nanofluidics}
+この総説は，第7回の背景を最も広く扱う．
+\begin{itemize}
+ \item EDLと電位分布：Poisson--Boltzmann理論
+ \item nanochannel伝導：bulk伝導と表面伝導
+ \item Donnan平衡：異なる領域間のイオン分配
+ \item 濃度分極：選択膜近傍での濃縮・枯渇
+ \item 分子分離：電荷，サイズ，entropy barrier
+ \item nanopore/nanowire：label-free生体分子検出
+\end{itemize}
+
+\begin{cautionbox}[title={連続体モデルの限界}]
+Poisson--Nernst--PlanckやNavier--Stokesは，
+濃度や速度を連続場として扱う．数nm以下，高濃度，強電場では，
+有限イオンサイズ，溶媒分子構造，誘電率変化などが無視できず，
+分子動力学や修正モデルが必要になる．
+\end{cautionbox}
+
+\subsection{論文6編の横断比較}
+\begin{longtable}{p{0.18\linewidth}p{0.20\linewidth}p{0.23\linewidth}p{0.28\linewidth}}
+\toprule
+論文 & 主な輸送量 & 主な駆動力 & 講義との接点\\
+\midrule
+\endhead
+Hou (2018) & 液体・気体 & 圧力差・毛管圧
+& 支配方程式，界面境界条件\\
+Li (2020) & 熱・運動量 & 温度差・圧力差
+& $Re,Pr,Nu$，熱伝達と圧損\\
+Miali (2019) & 細胞・血液 & 圧力差
+& 分岐流れ，PIV，壁面せん断\\
+Arbel (2025) & active particle・荷物 & 自己推進・接触力
+& Brown運動，MSD，集団同期\\
+Chen (2022) & コロイド・化学種 & 光・反応・拡散
+& 確率過程，反応拡散，active matter\\
+Schoch (2008) & イオン・生体分子 & 電場・濃度差
+& EDL，Debye長，ナノ流体輸送\\
+\bottomrule
+\end{longtable}
+

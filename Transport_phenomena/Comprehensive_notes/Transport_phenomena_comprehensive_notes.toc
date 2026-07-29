@@ -1,0 +1,51 @@
+\contentsline {section}{\numberline {1}第1回：輸送現象と支配方程式}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}輸送現象とは}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}微小検査体積と保存則}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}無次元化の意味}{4}{subsection.1.3}%
+\contentsline {section}{\numberline {2}第2回：境界層方程式と積分法}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}なぜ境界層を考えるのか}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}境界層近似}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}厚さのスケーリング}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}運動量積分方程式}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}温度境界層とPrandtl数}{6}{subsection.2.5}%
+\contentsline {section}{\numberline {3}第3回：自然対流と乱流輸送}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}自然対流の駆動力}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Boussinesq近似}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}乱流とReynolds分解}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}混合距離モデル}{7}{subsection.3.4}%
+\contentsline {section}{\numberline {4}第4回：ランダムウォークとBrown運動}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}離散的ランダムウォーク}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}連続極限と拡散}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Langevin方程式}{9}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}ballisticからdiffusiveへ}{9}{subsection.4.4}%
+\contentsline {section}{\numberline {5}第5回：Langevin方程式と確率過程}{11}{section.5}%
+\contentsline {subsection}{\numberline {5.1}一つの軌道から確率分布へ}{11}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Markov性}{11}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Master方程式}{11}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Kramers--Moyal展開}{11}{subsection.5.4}%
+\contentsline {section}{\numberline {6}第6回：Fokker--Planck・Smoluchowski方程式}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}確率保存則として読む}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}外力を受けるBrown粒子}{13}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}平衡分布}{13}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}電場中の粒子と全流束}{13}{subsection.6.4}%
+\contentsline {section}{\numberline {7}第7回：電気動力学現象とナノ流体輸送}{15}{section.7}%
+\contentsline {subsection}{\numberline {7.1}壁面が帯電すると何が起こるか}{15}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}電気化学ポテンシャル}{15}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Poisson--Boltzmann方程式}{15}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}ナノ流路で表面が支配的になる理由}{15}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}電気浸透とNernst--Planck流束}{16}{subsection.7.5}%
+\contentsline {section}{\numberline {8}関連論文を初学者向けに読む}{17}{section.8}%
+\contentsline {subsection}{\numberline {8.1}論文を読む共通手順}{17}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Hou et al. (2018)：Dynamic air/liquid pockets}{17}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Li et al. (2020)：Carbon--acetone nanofluid cooling}{17}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Miali et al. (2019)：Leaf-inspired vascular network}{18}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Arbel et al. (2025)：Mechanical cooperative transport}{18}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Chen et al. (2022)：Structured-light colloidal waves}{18}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Schoch et al. (2008)：Transport in nanofluidics}{18}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}論文6編の横断比較}{19}{subsection.8.8}%
+\contentsline {section}{\numberline {9}全7回をつなぐ総復習}{20}{section.9}%
+\contentsline {subsection}{\numberline {9.1}共通する数学的構造}{20}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}保存則と構成則を区別する}{20}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}尺度比較で近似を判断する}{20}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}確認問題}{21}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}最終チェック表}{21}{subsection.9.5}%

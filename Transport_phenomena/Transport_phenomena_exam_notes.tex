@@ -1,0 +1,374 @@
+\documentclass[a4paper,10pt,uplatex,dvipdfmx]{jsarticle}
+
+\usepackage[top=22mm,bottom=24mm,left=24mm,right=24mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[dvipdfmx,table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{pxjahyper}
+
+\definecolor{mainblue}{RGB}{20,75,135}
+\definecolor{maingreen}{RGB}{24,110,75}
+\definecolor{softblue}{RGB}{238,246,255}
+\definecolor{softgreen}{RGB}{239,250,244}
+\definecolor{softyellow}{RGB}{255,250,224}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=mainblue,
+  pdftitle={輸送現象学I 過去問対策ノート}
+}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=2em}
+\setlength{\parindent}{1zw}
+\renewcommand{\baselinestretch}{1.08}
+
+\newtcolorbox{keybox}[1][]{
+  breakable,colback=softyellow,colframe=orange!70!black,
+  fonttitle=\gtfamily\bfseries,title={重要公式},#1}
+\newtcolorbox{pointbox}[1][]{
+  breakable,colback=softgreen,colframe=maingreen,
+  fonttitle=\gtfamily\bfseries,title={理解のポイント},#1}
+\newtcolorbox{answerbox}[1][]{
+  breakable,colback=softblue,colframe=mainblue,
+  fonttitle=\gtfamily\bfseries,title={答案の流れ},#1}
+
+\title{\gtfamily\bfseries 輸送現象学I 過去問対策ノート}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{このノートの目的}
+このノートは，輸送現象学Iの定期試験対策として，
+第4回 ``Random Walk and Brownian Motion''，
+第5回 ``Langevin Equation and Stochastic Process''，
+第6回 ``Fokker--Planck Equation'' の内容をつなげて整理したものである．
+主な対象は
+\[
+ \text{1次元ランダムウォーク},\quad
+ \text{拡散方程式},\quad
+ \text{Fokker--Planck方程式},\quad
+ \text{平衡分布}
+\]
+である．
+
+\section{全体像}
+この単元の中心は，ミクロなランダム運動からマクロな確率分布の時間発展を導くことである．
+\begin{keybox}[title={4つの概念を一本につなぐ}]
+\[
+\boxed{
+\text{ランダムウォーク}
+\longrightarrow
+\text{拡散方程式}
+\longrightarrow
+\text{Fokker--Planck方程式}
+\longrightarrow
+\text{平衡分布}}
+\]
+\end{keybox}
+粒子を一つずつ追跡する代わりに，多数の粒子の確率密度
+$P(x,t)$ がどのように変化するかを記述する．
+
+\section{問1対策：1次元ランダムウォーク}
+\subsection{基本設定}
+粒子が1ステップごとに前方または後方へ確率 $1/2$ で移動する
+1次元ランダムウォークを考える．
+$N$ ステップ後に変位が $m$ である確率を $W(m,N)$ とする．
+
+前進回数を $N_+$，後退回数を $N_-$ とすると，
+\begin{align}
+ N&=N_+ + N_-,\\
+ m&=N_+ - N_-.
+\end{align}
+連立して
+\begin{equation}
+ N_+=\frac{N+m}{2},\qquad
+ N_-=\frac{N-m}{2}
+\end{equation}
+を得る．したがって，$N$ と $m$ は同じ偶奇でなければならない．
+
+\subsection{確率の導出}
+変位 $m$ を実現するには，$N$ 回のうち $N_+$ 回を前進に選べばよい．
+経路数は
+\begin{equation}
+ \binom{N}{N_+}=\frac{N!}{N_+!N_-!}
+\end{equation}
+であり，各経路の確率は $(1/2)^N$ である．よって
+\begin{keybox}
+\begin{align}
+ W(m,N)
+ &=\binom{N}{N_+}\left(\frac12\right)^N\\
+ &=\frac{N!}{
+ \left(\frac{N+m}{2}\right)!
+ \left(\frac{N-m}{2}\right)!}
+ \left(\frac12\right)^N .
+\end{align}
+\end{keybox}
+
+\begin{pointbox}
+変位 $m$ を直接数えるのではなく，
+\textbf{前進回数 $N_+$ を選ぶ組合せ問題}に置き換える．
+したがってランダムウォークの確率は二項分布である．
+\end{pointbox}
+
+\subsection{平均と分散}
+各ステップの変位を $X_i=\pm1$ とすると，
+$m=\sum_{i=1}^{N}X_i$ である．
+\begin{equation}
+ \langle X_i\rangle=0,\qquad
+ \langle X_i^2\rangle=1
+\end{equation}
+より
+\begin{equation}
+ \boxed{\langle m\rangle=0,\qquad \langle m^2\rangle=N}
+\end{equation}
+となる．典型的な変位は $\sqrt{\langle m^2\rangle}=\sqrt{N}$ である．
+
+\section{ランダムウォークから拡散方程式へ}
+1ステップの長さを $\ell$，時間間隔を $\Delta t$ とする．
+位置 $x$ にいる確率は
+\begin{equation}
+ P(x,t+\Delta t)
+ =\frac12P(x-\ell,t)+\frac12P(x+\ell,t)
+\end{equation}
+を満たす．両辺をTaylor展開すると
+\begin{align}
+ P(x,t)+\Delta t\frac{\partial P}{\partial t}
+ &=
+ P(x,t)+\frac{\ell^2}{2}\frac{\partial^2P}{\partial x^2}
+ +\cdots .
+\end{align}
+$\ell\to0,\ \Delta t\to0$ とし，
+$D=\ell^2/(2\Delta t)$ を有限に保つ連続極限から
+\begin{keybox}
+\begin{equation}
+ \boxed{\frac{\partial P}{\partial t}
+ =D\frac{\partial^2P}{\partial x^2}}
+\end{equation}
+\end{keybox}
+を得る．また $x=m\ell$ なので
+\begin{equation}
+ \langle x^2\rangle=\ell^2N=2Dt
+\end{equation}
+である．
+
+\section{問2(i)対策：拡散方程式のガウス解}
+\subsection{Fokker--Planck方程式との関係}
+係数が一定のFokker--Planck方程式
+\begin{equation}
+ \frac{\partial P}{\partial t}
+ =-a_1\frac{\partial P}{\partial x}
+ +\frac{a_2}{2}\frac{\partial^2P}{\partial x^2}
+\end{equation}
+において
+\begin{equation}
+ a_1=0,\qquad a_2=2D
+\end{equation}
+とすると拡散方程式になる．
+
+\subsection{基本解}
+初期条件 $P(x,0)=\delta(x)$ に対する解は
+\begin{keybox}
+\begin{equation}
+ \boxed{
+ P(x,t)=\frac{1}{\sqrt{4\pi Dt}}
+ \exp\left(-\frac{x^2}{4Dt}\right)}
+\end{equation}
+\end{keybox}
+である．平均は0，分散は $2Dt$ であり，
+分布幅は $\sqrt{t}$ に比例して広がる．
+
+\subsection{方程式への代入による検算}
+$x$ で微分すると
+\begin{align}
+ \frac{\partial P}{\partial x}
+ &=-\frac{x}{2Dt}P,\\
+ \frac{\partial^2P}{\partial x^2}
+ &=\left(-\frac{1}{2Dt}
+ +\frac{x^2}{4D^2t^2}\right)P.
+\end{align}
+したがって
+\begin{equation}
+ D\frac{\partial^2P}{\partial x^2}
+ =\left(-\frac{1}{2t}+\frac{x^2}{4Dt^2}\right)P.
+\end{equation}
+一方，前因子と指数関数の両方を $t$ で微分すると
+\begin{equation}
+ \frac{\partial P}{\partial t}
+ =\left(-\frac{1}{2t}+\frac{x^2}{4Dt^2}\right)P
+\end{equation}
+となる．よって
+\begin{equation}
+ \frac{\partial P}{\partial t}
+ =D\frac{\partial^2P}{\partial x^2}
+\end{equation}
+が成り立つ．
+
+\subsection{規格化の確認}
+\begin{equation}
+ \int_{-\infty}^{\infty}P(x,t)\,dx
+ =\frac{1}{\sqrt{4\pi Dt}}
+ \int_{-\infty}^{\infty}
+ \exp\left(-\frac{x^2}{4Dt}\right)dx=1
+\end{equation}
+であり，全確率は保存される．
+
+\begin{answerbox}
+\begin{enumerate}
+ \item $a_1=0,\ a_2=2D$ を代入して拡散方程式を示す．
+ \item $P_x$ と $P_{xx}$ を計算する．
+ \item 前因子の $t^{-1/2}$ を忘れずに $P_t$ を計算する．
+ \item $P_t=DP_{xx}$ と規格化を確認する．
+\end{enumerate}
+\end{answerbox}
+
+\section{Fokker--Planck方程式の意味}
+一般の1次元Fokker--Planck方程式は
+\begin{equation}
+ \frac{\partial P}{\partial t}
+ =-\frac{\partial}{\partial x}(a_1P)
+ +\frac12\frac{\partial^2}{\partial x^2}(a_2P)
+\end{equation}
+である．係数が一定なら前節の形に一致する．
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+項 & 名称 & 物理的意味\\
+\midrule
+$-\partial_x(a_1P)$ & ドリフト項 & 平均的な移動・外力による輸送\\
+$\frac12\partial_x^2(a_2P)$ & 拡散項 & ランダムな揺らぎによる広がり\\
+\bottomrule
+\end{tabular}
+\end{center}
+つまり，この方程式は
+「平均的に流されながら，同時に揺らぎによって広がる確率分布」
+を記述する．
+
+\section{問2(ii)対策：平衡分布}
+\subsection{平衡条件と確率流束}
+Fokker--Planck方程式を保存則
+\begin{equation}
+ \frac{\partial P}{\partial t}=-\frac{\partial J}{\partial x}
+\end{equation}
+の形で書くと，係数一定の場合の確率流束は
+\begin{equation}
+ J=a_1P-\frac{a_2}{2}\frac{dP}{dx}
+\end{equation}
+である．熱平衡かつ境界を通る流れがなければ
+\begin{equation}
+ \boxed{J=0}
+\end{equation}
+を使える．単に $\partial P/\partial t=0$ とするだけでは
+$J$ が空間的に一定であることまでしか決まらない点に注意する．
+
+\subsection{重力場での導出}
+\begin{equation}
+ a_1=-\frac{g}{\gamma},\qquad
+ a_2=2D=\frac{2k_BT}{m\gamma}
+\end{equation}
+を $J=0$ に代入すると
+\begin{equation}
+ -\frac{g}{\gamma}P
+ -\frac{k_BT}{m\gamma}\frac{dP}{dx}=0.
+\end{equation}
+整理して
+\begin{equation}
+ \frac{dP}{dx}=-\frac{mg}{k_BT}P
+\end{equation}
+となる．変数分離して積分すると
+\begin{align}
+ \frac{dP}{P}&=-\frac{mg}{k_BT}\,dx,\\
+ \ln P&=-\frac{mg}{k_BT}x+C.
+\end{align}
+したがって
+\begin{keybox}
+\begin{equation}
+ \boxed{
+ P(x)=P_0\exp\left(-\frac{mgx}{k_BT}\right)}
+\end{equation}
+\end{keybox}
+を得る．これはポテンシャルエネルギー
+$U(x)=mgx$ に対するBoltzmann分布
+$P\propto\exp[-U/(k_BT)]$ である．
+
+\begin{pointbox}
+平衡分布を求めるときは
+\[
+\text{平衡}
+\Rightarrow J=0
+\Rightarrow \text{1階微分方程式}
+\Rightarrow \text{Boltzmann分布}
+\]
+という順序で書くと，積分定数を含む余分な解を避けられる．
+\end{pointbox}
+
+\section{答案を書くときのコツ}
+\begin{itemize}
+ \item 問1では
+ ``$N=N_++N_-,\ m=N_+-N_-$ より $N_\pm$ を求める''
+ と最初に書く．
+ \item 問2(i)では
+ ``$a_1=0,\ a_2=2D$ を代入すると拡散方程式になる''
+ と宣言する．
+ \item ガウス解の検算では，指数部だけでなく
+ 前因子 $t^{-1/2}$ も微分する．
+ \item 問2(ii)では
+ ``熱平衡かつ零流束境界なので $J=0$''
+ と条件を明示する．
+ \item 最終式の後に，分布幅やBoltzmann因子の物理的意味を一文添える．
+\end{itemize}
+
+\section{試験直前チェック}
+\begin{enumerate}
+ \item
+ \[
+ N=N_++N_-,\quad m=N_+-N_-
+ \]
+ から二項分布 $W(m,N)$ を導けるか．
+
+ \item
+ \[
+ \langle m^2\rangle=N,\qquad
+ \langle x^2\rangle=2Dt
+ \]
+ を説明できるか．
+
+ \item
+ \[
+ P(x,t)=\frac{1}{\sqrt{4\pi Dt}}
+ \exp\left(-\frac{x^2}{4Dt}\right)
+ \]
+ が拡散方程式の規格化された解であることを検算できるか．
+
+ \item ドリフト項と拡散項の意味を説明できるか．
+
+ \item $J=0$ から
+ \[
+ P(x)=P_0\exp\left(-\frac{mgx}{k_BT}\right)
+ \]
+ を導けるか．
+\end{enumerate}
+
+\section{まとめ}
+最も重要なのは個々の式を孤立して覚えることではなく，
+\[
+\boxed{
+\text{ランダムウォーク}
+\rightarrow
+\text{拡散方程式}
+\rightarrow
+\text{Fokker--Planck方程式}
+\rightarrow
+\text{平衡分布}}
+\]
+という一本の流れとして理解することである．
+問1は確率の数え上げ，問2(i)は拡散のガウス解，
+問2(ii)は熱平衡でのBoltzmann分布を問うている．
+各導出の冒頭で用いる条件を明示すれば，答案の論理が明確になる．
+
+\end{document}

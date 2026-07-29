@@ -1,0 +1,80 @@
+\clearpage
+\section{第7回：電気動力学現象とナノ流体輸送}
+
+\subsection{壁面が帯電すると何が起こるか}
+水溶液中の固体表面が帯電すると，反対符号のイオンが壁近くへ集まり，
+同符号イオンが排除される．壁面電荷と液中の遮蔽イオンからなる領域を
+\textbf{電気二重層（EDL）}という．
+
+\subsection{電気化学ポテンシャル}
+希薄溶液中のイオン $i$ の電気化学ポテンシャルは
+\begin{equation}
+ \widetilde{\mu}_i
+ =\mu_i^0+k_BT\ln n_i+z_ie\psi
+\end{equation}
+である．平衡では $\nabla\widetilde{\mu}_i=0$ なので
+\begin{formulabox}
+\begin{equation}
+ \boxed{
+ n_i=n_{i,\infty}
+ \exp\left(-\frac{z_ie\psi}{k_BT}\right)}
+\end{equation}
+\end{formulabox}
+を得る．これがイオンのBoltzmann分布である．
+
+\subsection{Poisson--Boltzmann方程式}
+電位はPoisson方程式
+\[
+ \nabla^2\psi=-\frac{\rho_e}{\varepsilon},
+ \qquad
+ \rho_e=\sum_i z_ie\,n_i
+\]
+を満たす．Boltzmann分布を代入するとPoisson--Boltzmann方程式になる．
+対称1:1電解質かつ $|e\psi|\ll k_BT$ なら線形化でき，
+\[
+ \nabla^2\psi=\kappa^2\psi,\qquad
+ \psi(z)=\psi_s e^{-\kappa z}.
+\]
+
+\begin{formulabox}[title={Debye長}]
+\begin{equation}
+ \boxed{
+ \lambda_D=\kappa^{-1}
+ =\sqrt{\frac{\varepsilon k_BT}
+ {2e^2n_\infty}}}
+ \quad\text{（1:1電解質）}
+\end{equation}
+\end{formulabox}
+塩濃度が低いほど $\lambda_D$ は長くなる．
+
+\subsection{ナノ流路で表面が支配的になる理由}
+流路高さ $h$ がDebye長と同程度になると，両壁のEDLが重なる．
+流路内部の大部分が対イオン優勢になり，イオン選択性が現れる．
+\begin{itemize}
+ \item $\lambda_D\ll h$：中央部はほぼ電気的中性でbulk伝導が支配．
+ \item $\lambda_D\sim h$：EDLが重なり，表面電荷が輸送を支配．
+\end{itemize}
+したがってナノ流路では，断面積だけでなく
+\textbf{表面積／体積比}と表面電荷が重要になる．
+
+\subsection{電気浸透とNernst--Planck流束}
+イオン流束は
+\begin{equation}
+ \bm N_i=n_i\bm u
+ -D_i\nabla n_i
+ -\frac{D_iz_ie}{k_BT}n_i\nabla\psi
+\end{equation}
+である．順に移流，拡散，電気泳動を表す．
+Poisson方程式・Nernst--Planck式・Navier--Stokes式を連成したものが
+ナノ流体輸送の基本モデルである．
+
+\begin{paperbox}[title={Schoch, Han and Renaud (2008)：Nanofluidics総説}]
+少なくとも一方向が100 nm以下になると，
+高い表面積／体積比により表面電荷支配の輸送が現れる．
+総説はEDL，Debye--Hückel近似，Gouy--Chapmanモデル，
+Donnan平衡，イオン選択性，濃度分極，分子分離，
+nanopore・nanowireセンサまで体系化している．
+特に $\lambda_D$ と流路最小寸法が同程度のとき，
+対イオン選択性が最大になるという尺度比較が中心である．
+\end{paperbox}
+

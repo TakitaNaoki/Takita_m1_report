@@ -1,0 +1,73 @@
+\clearpage
+\section{第5回：Langevin方程式と確率過程}
+
+\subsection{一つの軌道から確率分布へ}
+Langevin方程式は一粒子の不規則な軌道を記述する．
+同じ実験を多数回行ったときの分布を記述するには確率過程を用いる．
+$P_n(x_n,t_n;\ldots;x_1,t_1)$ は，
+各時刻で指定された位置にいる同時確率密度である．
+
+\subsection{Markov性}
+Markov過程では，未来は現在を知れば過去の詳細に依存しない．
+\begin{equation}
+ T(x_n,t_n|x_{n-1},t_{n-1};\ldots;x_1,t_1)
+ =T(x_n,t_n|x_{n-1},t_{n-1}).
+\end{equation}
+遷移確率はChapman--Kolmogorov方程式
+\begin{formulabox}
+\begin{equation}
+ \boxed{
+ T(x_3,t_3|x_1,t_1)=
+ \int T(x_3,t_3|x_2,t_2)
+ T(x_2,t_2|x_1,t_1)\,\dd x_2}
+\end{equation}
+\end{formulabox}
+を満たす．「途中の全状態について足し合わせる」という意味である．
+
+\subsection{Master方程式}
+単位時間あたりに $x\to x'$ へ遷移する率を $W(x\to x')$ とすると
+\begin{equation}
+ \frac{\partial P(x,t)}{\partial t}
+ =\int\left[
+ W(x'\to x)P(x',t)
+ -W(x\to x')P(x,t)\right]\dd x'.
+\end{equation}
+右辺の第1項は状態 $x$ への流入，第2項は $x$ からの流出である．
+離散状態の人口，化学反応，粒子ジャンプなどにも同じ形が現れる．
+
+\subsection{Kramers--Moyal展開}
+ジャンプ幅 $r=x'-x$ が小さいとき，流入項をTaylor展開すると
+\begin{equation}
+ \frac{\partial P}{\partial t}
+ =\sum_{n=1}^{\infty}
+ \frac{(-1)^n}{n!}
+ \frac{\partial^n}{\partial x^n}
+ \left[a_n(x)P\right]
+\end{equation}
+となる．$a_n$ は短時間変位の $n$ 次モーメントである．
+2次までで打ち切ると
+\begin{formulabox}
+\begin{equation}
+ \boxed{
+ \frac{\partial P}{\partial t}
+ =-\frac{\partial}{\partial x}(a_1P)
+ +\frac12\frac{\partial^2}{\partial x^2}(a_2P)}
+\end{equation}
+\end{formulabox}
+となり，これがFokker--Planck方程式である．
+$a_1$ は平均変位率（drift），$a_2$ は分散の増加率（diffusion）である．
+
+\begin{cautionbox}
+すべてのジャンプ過程を2次で打ち切れるわけではない．
+大きなジャンプや重い裾を持つ分布では高次項が重要になる．
+連続軌道を持つ通常のBrown運動では2次までの近似が自然である．
+\end{cautionbox}
+
+\begin{paperbox}[title={Chen et al. (2022)：構造化光で制御するコロイド波}]
+AgClを含むJanus粒子は光照射下で化学反応を起こし，
+自己推進と相互作用を示す．空間・時間的に設計した光パターンにより，
+コロイドの密度波の発生位置，方向，速度，周波数をプログラムした．
+局所的な遷移率やdriftが光で変化し，粒子集団の確率的運動から
+巨視的な進行波が現れる例である．
+\end{paperbox}
+

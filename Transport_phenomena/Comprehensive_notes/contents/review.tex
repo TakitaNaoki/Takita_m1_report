@@ -1,0 +1,114 @@
+\clearpage
+\section{全7回をつなぐ総復習}
+
+\subsection{共通する数学的構造}
+多くの輸送方程式は
+\begin{formulabox}[title={移流・拡散・生成}]
+\begin{equation}
+ \boxed{
+ \frac{\partial \phi}{\partial t}
+ +\nabla\cdot(\bm u\phi)
+ =\nabla\cdot(D_\phi\nabla\phi)+S_\phi}
+\end{equation}
+\end{formulabox}
+の形を持つ．
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+$\phi$ & 拡散係数 $D_\phi$ & source $S_\phi$ & 対応する現象\\
+\midrule
+温度 $T$ & $\alpha$ & 発熱 & 熱輸送\\
+濃度 $c$ & $D$ & 化学反応 & 物質輸送\\
+確率密度 $P$ & $D$ & driftの発散 & Fokker--Planck\\
+イオン濃度 $n_i$ & $D_i$ & 電場項 & Nernst--Planck\\
+\bottomrule
+\end{tabular}
+\end{center}
+運動量方程式も，速度自身が運ばれる非線形な輸送方程式と見なせる．
+
+\subsection{保存則と構成則を区別する}
+\begin{itemize}
+ \item \textbf{保存則}：質量・運動量・エネルギー・確率は勝手に消えない．
+ \item \textbf{構成則}：勾配に対してどれだけ流束が生じるかを与える．
+\end{itemize}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+構成則 & 数式\\
+\midrule
+Fourier & $\bm q=-k\nabla T$\\
+Fick & $\bm j=-D\nabla c$\\
+Newton & $\tau_{xy}=\mu\,\partial u/\partial y$\\
+Ohm & $\bm J=\sigma\bm E$\\
+\bottomrule
+\end{tabular}
+\end{center}
+係数 $k,D,\mu,\sigma$ は，駆動力に対する応答の強さを表す．
+
+\subsection{尺度比較で近似を判断する}
+\begin{itemize}
+ \item $Re\ll1$：粘性支配，慣性を無視しやすい．
+ \item $\delta/L\ll1$：境界層近似が使える．
+ \item $t\gg1/\gamma$：慣性を消去した過減衰Brown運動．
+ \item $|e\psi|\ll k_BT$：Debye--Hückel線形化．
+ \item $\lambda_D/h\sim1$：EDL重なりとイオン選択性が重要．
+\end{itemize}
+
+\begin{conceptbox}[title={初学者が式を読む5段階}]
+\begin{enumerate}
+ \item 左辺は「何の時間変化」かを確認する．
+ \item 各項が流入，流出，生成のどれかを決める．
+ \item 単位が全項で一致するか確認する．
+ \item 極限（$D=0$, $u=0$, 定常など）を考える．
+ \item 境界条件と初期条件が何かを確認する．
+\end{enumerate}
+\end{conceptbox}
+
+\subsection{確認問題}
+\begin{enumerate}
+ \item 対流と拡散の違いを，熱輸送を例に説明せよ．
+ \item $Re$ と $Pr$ の物理的意味を述べよ．
+ \item 平板境界層で $\delta/x\sim Re_x^{-1/2}$ を尺度解析で示せ．
+ \item Boussinesq近似で密度変化を浮力項だけに残す理由を述べよ．
+ \item Reynolds応力 $-\rho\overline{u'v'}$ は何を輸送するか．
+ \item ランダムウォークから $\avg{x^2}=2Dt$ を導け．
+ \item Langevin方程式で粘性抵抗とランダム力が果たす役割を説明せよ．
+ \item Chapman--Kolmogorov方程式を言葉で説明せよ．
+ \item Fokker--Planck方程式を確率流束 $J$ を用いて書け．
+ \item 零流束条件からBoltzmann分布を導け．
+ \item 塩濃度を下げるとDebye長が増える理由を説明せよ．
+ \item ナノ流路で表面電荷がbulkより重要になる条件を述べよ．
+\end{enumerate}
+
+\subsection{最終チェック表}
+\begin{center}
+\begin{tabular}{p{0.18\linewidth}p{0.70\linewidth}}
+\toprule
+回 & 説明できるようにすること\\
+\midrule
+第1回 & 保存則から連続・運動量・エネルギー式が出る流れ\\
+第2回 & 境界層近似，$\delta$ の尺度，運動量積分法\\
+第3回 & 浮力，$Gr/Ra$，Reynolds分解と乱流流束\\
+第4回 & 二項分布，MSD，ballisticとdiffusiveの違い\\
+第5回 & Markov性，Master方程式，Kramers--Moyal展開\\
+第6回 & drift・diffusion，確率流束，平衡分布\\
+第7回 & EDL，Poisson--Boltzmann，Debye長，イオン流束\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{参照資料}
+\begin{itemize}
+ \item 輸送現象学I 授業スライド，第1回--第7回．
+ \item X. Hou et al., \textit{Nature Communications} 9, 733 (2018).
+ \item M. E. Miali et al., \textit{ACS Applied Materials \& Interfaces}
+  11, 31627--31637 (2019).
+ \item Z. X. Li et al., \textit{International Journal of Heat and Mass Transfer}
+  149, 119124 (2020).
+ \item X. Chen et al., \textit{ACS Nano} 16, 12755--12766 (2022).
+ \item E. Arbel et al., \textit{Nature Communications} (2025),
+  DOI: 10.1038/s41467-025-61896-7.
+ \item R. B. Schoch, J. Han and P. Renaud,
+  \textit{Reviews of Modern Physics} 80, 839--883 (2008).
+\end{itemize}
+

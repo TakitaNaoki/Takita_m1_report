@@ -1,0 +1,90 @@
+\clearpage
+\section{第3回：自然対流と乱流輸送}
+
+\subsection{自然対流の駆動力}
+強制対流ではポンプやファンが流れを作るが，
+自然対流では温度による密度差と重力が流れを作る．
+加熱された流体は軽くなって上昇し，冷たい流体が入れ替わる．
+
+\subsection{Boussinesq近似}
+密度変化が小さいとき
+\begin{equation}
+ \rho\simeq\rho_\infty
+ \left[1-\beta(T-T_\infty)\right],
+ \qquad
+ \beta=-\frac{1}{\rho}
+ \left(\frac{\partial\rho}{\partial T}\right)_p
+\end{equation}
+と近似する．連続式や慣性項では $\rho=\rho_\infty$ とし，
+浮力項だけに密度差を残す．鉛直方向の境界層方程式は
+\begin{equation}
+ u\frac{\partial u}{\partial x}
+ +v\frac{\partial u}{\partial y}
+ =\nu\frac{\partial^2u}{\partial y^2}
+ +g\beta(T-T_\infty)
+\end{equation}
+となる．
+
+\begin{formulabox}
+\begin{align}
+ Gr_L&=\frac{g\beta\Delta T L^3}{\nu^2}
+ &&\text{浮力／粘性力},\\
+ Ra_L&=Gr_LPr
+ =\frac{g\beta\Delta TL^3}{\nu\alpha}
+ &&\text{自然対流の強さ}.
+\end{align}
+\end{formulabox}
+Rayleigh--Bénard対流では，下面加熱による不安定化が拡散による
+平滑化を上回ると，規則的な対流セルが生じる．
+
+\subsection{乱流とReynolds分解}
+乱流では瞬時量を平均と変動に分ける．
+\[
+ u=\overline{u}+u',\quad
+ v=\overline{v}+v',\quad
+ T=\overline{T}+T',
+ \qquad \overline{u'}=0.
+\]
+Navier--Stokes方程式を平均すると，非線形項から
+$-\rho\overline{u'v'}$ が現れる．
+\begin{formulabox}
+\begin{align}
+ \tau_{\rm total}
+ &=\mu\frac{\partial\overline{u}}{\partial y}
+ -\rho\overline{u'v'},\\
+ q''_{\rm total}
+ &=-k\frac{\partial\overline{T}}{\partial y}
+ +\rho c_p\overline{v'T'}.
+\end{align}
+\end{formulabox}
+第2項は渦が運ぶ運動量・熱であり，分子輸送よりはるかに大きくなり得る．
+
+\subsection{混合距離モデル}
+Prandtlの混合距離 $l_m$ を使い，
+流体塊が $l_m$ だけ移動して周囲と混合すると考えると
+\[
+ u'\sim l_m\frac{\partial\overline{u}}{\partial y},
+ \qquad
+ -\overline{u'v'}
+ \sim l_m^2\left|
+ \frac{\partial\overline{u}}{\partial y}\right|
+ \frac{\partial\overline{u}}{\partial y}.
+\]
+これは未知の乱流相関を平均速度勾配で表す\textbf{閉じ込めモデル}である．
+
+\begin{cautionbox}
+Reynolds平均を取ると未知相関が増え，元の方程式だけでは解けなくなる．
+これを\textbf{乱流の閉合問題}という．混合距離や渦粘性は
+普遍的な物性ではなく，流れに応じたモデルである．
+\end{cautionbox}
+
+\begin{paperbox}[title={Miali et al. (2019)：葉脈模倣マイクロ血管網}]
+セイヨウキズタの葉脈をPDMSへ転写し，
+約50--400 $\mu$mの階層的流路網を作製した．
+流路分岐はMurray則に近い省エネルギー構造を持つ．
+micro-PIVで速度場を計測し，内皮細胞で壁面を被覆した上で，
+腫瘍細胞の付着と血栓溶解を調べた．
+腫瘍細胞は平均速度・壁面せん断が小さい流路に付着しやすかった．
+これは「流れ場が物質・細胞輸送を選別する」具体例である．
+\end{paperbox}
+

@@ -1,0 +1,82 @@
+\documentclass[a4paper,10pt,uplatex,dvipdfmx]{jsarticle}
+\usepackage[top=18mm,bottom=21mm,left=20mm,right=20mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[dvipdfmx,table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{pxjahyper}
+\usepackage{fancyhdr}
+
+\definecolor{navy}{RGB}{20,62,115}
+\definecolor{green}{RGB}{20,105,70}
+\definecolor{red}{RGB}{150,45,45}
+\definecolor{paleBlue}{RGB}{238,246,255}
+\definecolor{paleGreen}{RGB}{239,250,244}
+\definecolor{paleYellow}{RGB}{255,249,220}
+\definecolor{paleRed}{RGB}{255,240,240}
+
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,
+  pdftitle={輸送現象学I 初学者向け総合講義ノート}}
+\setlist{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{1zw}
+\setlength{\parskip}{1pt}
+\renewcommand{\baselinestretch}{1.04}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small 輸送現象学I 総合講義ノート}
+\rhead{\small\leftmark}
+\cfoot{\thepage}
+
+\newtcolorbox{conceptbox}[1][]{
+  breakable,colback=paleBlue,colframe=navy,
+  fonttitle=\gtfamily\bfseries,title={まず理解すること},#1}
+\newtcolorbox{formulabox}[1][]{
+  breakable,colback=paleYellow,colframe=orange!70!black,
+  fonttitle=\gtfamily\bfseries,title={重要公式},#1}
+\newtcolorbox{examplebox}[1][]{
+  breakable,colback=paleGreen,colframe=green,
+  fonttitle=\gtfamily\bfseries,title={具体例・直感},#1}
+\newtcolorbox{cautionbox}[1][]{
+  breakable,colback=paleRed,colframe=red,
+  fonttitle=\gtfamily\bfseries,title={注意},#1}
+\newtcolorbox{paperbox}[1][]{
+  breakable,colback=white,colframe=purple!70!black,
+  fonttitle=\gtfamily\bfseries,title={論文とのつながり},#1}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+
+\title{\gtfamily\bfseries 輸送現象学I\\初学者向け総合講義ノート}
+\author{}
+\date{授業スライド全7回・関連論文6編対応}
+
+\begin{document}
+\maketitle
+
+\begin{conceptbox}[title={このノートの読み方}]
+第1--3回では\textbf{流体中の質量・運動量・熱の輸送}を扱い，
+第4--6回では\textbf{粒子のランダム運動と確率分布の輸送}へ進む．
+第7回では\textbf{電荷・イオンの輸送}を扱う．
+対象は異なっても，すべて
+\[
+ \boxed{\text{保存則}+\text{構成則}+\text{境界条件}}
+\]
+で記述される点が共通している．各章は「直感 $\to$ 式 $\to$ 応用論文」
+の順に読めるよう構成した．
+\end{conceptbox}
+
+\tableofcontents
+\newpage
+
+\input{contents/lecture1}
+\input{contents/lecture2}
+\input{contents/lecture3}
+\input{contents/lecture4}
+\input{contents/lecture5}
+\input{contents/lecture6}
+\input{contents/lecture7}
+\input{contents/papers}
+\input{contents/review}
+
+\end{document}

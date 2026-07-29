@@ -1,0 +1,72 @@
+\clearpage
+\section{第6回：Fokker--Planck・Smoluchowski方程式}
+
+\subsection{確率保存則として読む}
+\begin{equation}
+ \frac{\partial P}{\partial t}
+ =-\frac{\partial J}{\partial x},\qquad
+ J=a_1P-\frac12\frac{\partial(a_2P)}{\partial x}
+\end{equation}
+と書けば，Fokker--Planck方程式は確率の連続式である．
+確率は空間内を流れるが，全体として失われない．
+
+\subsection{外力を受けるBrown粒子}
+過減衰極限で
+\[
+ \dot{x}=\mu F(x)+\text{noise},\qquad
+ \mu=\frac{1}{m\gamma},\quad D=\mu k_BT
+\]
+と書ける．対応するSmoluchowski方程式は
+\begin{formulabox}
+\begin{equation}
+ \boxed{
+ \frac{\partial P}{\partial t}
+ =-\frac{\partial}{\partial x}\left(\mu FP\right)
+ +D\frac{\partial^2P}{\partial x^2}}
+\end{equation}
+\end{formulabox}
+である．$D=\mu k_BT$ はEinstein関係である．
+
+\subsection{平衡分布}
+$F=-\dd\phi/\dd x$ とし，平衡で零流束 $J=0$ を課すと
+\[
+ \mu FP-D\frac{\dd P}{\dd x}=0.
+\]
+Einstein関係を使って積分すれば
+\begin{formulabox}
+\begin{equation}
+ \boxed{
+ P_{\rm eq}(x)=\frac{1}{Z}
+ \exp\left[-\frac{\phi(x)}{k_BT}\right]}
+\end{equation}
+\end{formulabox}
+を得る．$Z$ は規格化定数である．
+力による集積と熱拡散による平滑化が釣り合った結果がBoltzmann分布である．
+
+\subsection{電場中の粒子と全流束}
+電荷 $q=ze$ の粒子に電場 $\bm E$ が働くと，
+数密度 $n$ の流束は
+\begin{align}
+ \bm f_{\rm e}&=\mu qn\bm E,\\
+ \bm f_{\rm diff}&=-D\nabla n,\\
+ \bm f_{\rm conv}&=n\bm u.
+\end{align}
+したがって
+\begin{formulabox}
+\begin{equation}
+ \boxed{
+ \bm f=n\bm u+\mu qn\bm E-D\nabla n}
+\end{equation}
+\end{formulabox}
+である．電流密度は $\bm J=q\bm f$ となる．
+これは移流・電気泳動・拡散を一つにまとめた式である．
+
+\begin{examplebox}[title={重力下の粒子}]
+$F=-mg$，$\phi=mgx$ なら
+\[
+ P_{\rm eq}(x)\propto
+ \exp\left(-\frac{mgx}{k_BT}\right).
+\]
+温度が高いほど分布は広がり，粒子が重いほど下側へ集中する．
+\end{examplebox}
+

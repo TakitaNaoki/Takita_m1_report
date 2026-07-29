@@ -1,0 +1,89 @@
+\clearpage
+\section{第4回：ランダムウォークとBrown運動}
+
+\subsection{離散的ランダムウォーク}
+1ステップごとに右または左へ長さ $\ell$ だけ確率 $1/2$ で進む．
+前進回数 $N_+$，後退回数 $N_-$，変位のステップ数 $m$ は
+\[
+ N=N_++N_-,\qquad m=N_+-N_-.
+\]
+したがって
+\begin{formulabox}
+\begin{equation}
+ \boxed{
+ W(m,N)=
+ \frac{N!}{
+ \left(\frac{N+m}{2}\right)!
+ \left(\frac{N-m}{2}\right)!}
+ \left(\frac12\right)^N}
+\end{equation}
+\end{formulabox}
+である．各ステップの平均は0，分散は1なので
+\[
+ \avg{m}=0,\qquad \avg{m^2}=N.
+\]
+平均変位が0でも，粒子は動いていないわけではない．
+広がりを測る量は平均二乗変位（MSD）である．
+
+\subsection{連続極限と拡散}
+$x=m\ell,\ t=N\tau$ とし，
+$D=\ell^2/(2\tau)$ を一定に保って $\ell,\tau\to0$ とすると
+\begin{equation}
+ \frac{\partial P}{\partial t}
+ =D\frac{\partial^2P}{\partial x^2}
+\end{equation}
+を得る．初期位置が原点なら
+\[
+ P(x,t)=\frac{1}{\sqrt{4\pi Dt}}
+ \exp\left(-\frac{x^2}{4Dt}\right),\qquad
+ \avg{x^2}=2Dt.
+\]
+
+\subsection{Langevin方程式}
+液中の微粒子には，粘性抵抗と分子衝突によるランダム力が働く．
+\begin{formulabox}
+\begin{equation}
+ \boxed{m\frac{\dd\bm v}{\dd t}
+ =-m\gamma\bm v+\bm R(t)}
+\end{equation}
+\end{formulabox}
+$1/\gamma$ は速度が記憶を失う緩和時間である．
+ランダム力は
+\[
+ \avg{\bm R(t)}=0,\qquad
+ \avg{R_i(t)R_j(t')}
+ =2m\gamma k_BT\,\delta_{ij}\delta(t-t')
+\]
+を満たすとする．後者は\textbf{揺動散逸関係}であり，
+熱揺らぎの強さと粘性散逸が同じ温度 $T$ で釣り合うことを表す．
+
+\subsection{ballisticからdiffusiveへ}
+十分短時間では衝突前の速度を保つため
+\[
+ \avg{|\Delta\bm r|^2}\simeq
+ \frac{3k_BT}{m}t^2
+ \qquad(t\ll1/\gamma)
+\]
+となる．これはballistic運動である．長時間では
+\[
+ \avg{|\Delta\bm r|^2}\simeq6Dt,\qquad
+ D=\frac{k_BT}{m\gamma}
+ \qquad(t\gg1/\gamma)
+\]
+となり拡散運動へ移る．
+
+\begin{examplebox}
+MSDを両対数グラフに描いたとき，傾き2ならballistic，
+傾き1なら通常拡散である．傾きが1より大きければ超拡散，
+小さければ劣拡散と分類できる．
+\end{examplebox}
+
+\begin{paperbox}[title={Arbel et al. (2025)：ロボット群の協調輸送}]
+個々のロボットは単純な自己推進と衝突応答しか持たないが，
+荷物との機械的相互作用によって力の向きが自発的に同期し，
+集団で荷物を運ぶ．制御通信を用いず，衝突と形状だけで
+負の力速度応答や協調輸送が生じる点が新しい．
+MSDの $t^2$ と $t$ の比較，粗視化運動方程式，
+ノイズ下での同期という第4回の概念がそのまま使われている．
+\end{paperbox}
+
