@@ -5,6 +5,8 @@
 \usepackage{enumitem}
 \usepackage[dvipdfmx,table]{xcolor}
 \usepackage[most]{tcolorbox}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing,
+  shapes.geometric,patterns}
 \usepackage{hyperref}
 \usepackage{pxjahyper}
 \usepackage{fancyhdr}
@@ -46,6 +48,12 @@
   fonttitle=\gtfamily\bfseries,title={論文とのつながり},#1}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\tikzset{
+  flowarrow/.style={-{Stealth[length=2.2mm]},thick,navy},
+  note/.style={rounded corners=2pt,draw=navy,fill=paleBlue,
+    align=center,inner sep=5pt,font=\small},
+  particle/.style={circle,fill=navy,inner sep=1.8pt}
+}
 
 \title{\gtfamily\bfseries 輸送現象学I\\初学者向け総合講義ノート}
 \author{}

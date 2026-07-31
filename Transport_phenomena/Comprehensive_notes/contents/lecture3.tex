@@ -6,6 +6,28 @@
 自然対流では温度による密度差と重力が流れを作る．
 加熱された流体は軽くなって上昇し，冷たい流体が入れ替わる．
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+ \fill[red!18] (0,0) rectangle (3.2,.35);
+ \fill[blue!15] (0,3.2) rectangle (3.2,3.55);
+ \node[font=\small] at (1.6,.15){高温};
+ \node[font=\small] at (1.6,3.38){低温};
+ \draw[flowarrow,bend left=30] (.7,.45) to (.7,3.05);
+ \draw[flowarrow,bend left=30] (2.5,3.05) to (2.5,.45);
+ \draw[flowarrow,bend left=25] (.8,3.05) to (2.4,3.05);
+ \draw[flowarrow,bend left=25] (2.4,.45) to (.8,.45);
+ \node[font=\scriptsize,red] at (.35,1.7){軽い};
+ \node[font=\scriptsize,blue] at (2.85,1.7){重い};
+ \draw[-{Stealth},thick] (4.1,2.7)--(4.1,.8)
+  node[midway,right,font=\small]{$\bm g$};
+ \node[note] (balance) at (7.0,1.75)
+  {$Ra$が小さい：熱伝導が安定化\\
+   $Ra$が大きい：浮力が不安定化};
+\end{tikzpicture}
+\caption{下面加熱による自然対流の循環とRayleigh数の役割．}
+\end{figure}
+
 \subsection{Boussinesq近似}
 密度変化が小さいとき
 \begin{equation}
@@ -59,6 +81,22 @@ $-\rho\overline{u'v'}$ が現れる．
 \end{formulabox}
 第2項は渦が運ぶ運動量・熱であり，分子輸送よりはるかに大きくなり得る．
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+ \draw[very thick] (0,0)--(9,0);
+ \foreach \x/\y/\r in {1/1.0/.35,2/1.7/.5,3.4/.9/.3,4.4/2/.65,
+   5.8/1.2/.42,7/2.1/.58,8.2/.8/.3}
+   \draw[navy,thick,->] (\x+\r,\y) arc[start angle=0,end angle=330,radius=\r];
+ \draw[red,very thick,->] (.5,.35)
+  .. controls (2,.5) and (6,2.5) .. (8.8,2.7);
+ \node[red,font=\small] at (7.8,3.05){平均速度 $\overline u$};
+ \draw[flowarrow] (4.5,.4)--(4.5,2.6)
+  node[midway,right,font=\scriptsize]{渦が運動量・熱を交換};
+\end{tikzpicture}
+\caption{乱流では大小の渦が壁垂直方向の輸送を強める．}
+\end{figure}
+
 \subsection{混合距離モデル}
 Prandtlの混合距離 $l_m$ を使い，
 流体塊が $l_m$ だけ移動して周囲と混合すると考えると
@@ -87,4 +125,3 @@ micro-PIVで速度場を計測し，内皮細胞で壁面を被覆した上で�
 腫瘍細胞は平均速度・壁面せん断が小さい流路に付着しやすかった．
 これは「流れ場が物質・細胞輸送を選別する」具体例である．
 \end{paperbox}
-

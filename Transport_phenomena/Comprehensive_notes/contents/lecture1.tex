@@ -14,6 +14,20 @@
 \end{tabular}
 \end{center}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=13mm]
+ \node[note] (drive) {駆動力\\圧力差・温度差・濃度差};
+ \node[note,right=of drive] (flux) {流束\\質量・運動量・熱};
+ \node[note,right=of flux] (field) {場の変化\\$\rho,\bm u,T,c$};
+ \draw[flowarrow] (drive)--node[above,font=\scriptsize]{構成則}(flux);
+ \draw[flowarrow] (flux)--node[above,font=\scriptsize]{保存則}(field);
+ \draw[flowarrow,bend left=30] (field) to
+   node[below,font=\scriptsize]{勾配が次の駆動力になる}(drive);
+\end{tikzpicture}
+\caption{輸送現象を読む基本ループ．}
+\end{figure}
+
 \begin{conceptbox}
 \textbf{対流}は流体そのものが動いて量を運ぶ仕組み，
 \textbf{拡散・粘性・熱伝導}は分子運動が量を平滑化する仕組みである．
@@ -34,6 +48,27 @@
 \end{equation}
 \end{formulabox}
 を得る．これは「流体が局所的に湧いたり消えたりしない」ことを表す．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.9]
+ \fill[paleBlue] (0,0) rectangle (5,2.6);
+ \draw[thick,navy] (0,0) rectangle (5,2.6);
+ \node at (2.5,1.3) {検査体積 $\dd x\,\dd y$};
+ \draw[flowarrow] (-1,1.8)--(0,1.8)
+   node[midway,above,font=\scriptsize]{$\rho u|_x$};
+ \draw[flowarrow] (5,1.8)--(6,1.8)
+   node[midway,above,font=\scriptsize]{$\rho u|_{x+\dd x}$};
+ \draw[flowarrow] (1.3,-.8)--(1.3,0)
+   node[midway,left,font=\scriptsize]{$\rho v|_y$};
+ \draw[flowarrow] (3.7,2.6)--(3.7,3.4)
+   node[midway,right,font=\scriptsize]{$\rho v|_{y+\dd y}$};
+ \node[align=center,font=\small] at (8,1.3)
+   {流入 $-$ 流出\\$= $内部の蓄積};
+ \draw[flowarrow] (6.2,1.3)--(7.1,1.3);
+\end{tikzpicture}
+\caption{微小検査体積で保存則を立てる考え方．}
+\end{figure}
 
 Newton流体で物性一定の場合，運動量保存はNavier--Stokes方程式
 \begin{align}
@@ -100,4 +135,3 @@ Nusselt数 & $Nu=hL/k$ & 対流伝熱／熱伝導\\
 第1回との接点は，圧力差が流れを駆動し，
 界面張力と濡れ性が境界条件を決める点にある．
 \end{paperbox}
-

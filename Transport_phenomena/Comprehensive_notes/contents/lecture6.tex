@@ -43,6 +43,27 @@ Einstein関係を使って積分すれば
 を得る．$Z$ は規格化定数である．
 力による集積と熱拡散による平滑化が釣り合った結果がBoltzmann分布である．
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.9cm,y=.65cm]
+ \draw[->] (0,0)--(6.5,0) node[right,font=\small]{$x$};
+ \draw[->] (0,0)--(0,4.5) node[above,font=\small]{$\phi(x)$};
+ \draw[very thick,navy] (.4,3.8)
+  .. controls (1.5,.4) and (2.1,.4) .. (3.1,3.6)
+  .. controls (4.1,.5) and (4.8,.5) .. (6,3.8);
+ \fill[red!65] (1.75,.78) circle (2pt);
+ \fill[red!65] (4.45,.82) circle (2pt);
+ \foreach \x/\y in {1.45/1.15,1.62/.94,1.9/1.03,4.2/1.1,4.62/1.0}
+   \fill[red!40] (\x,\y) circle (1.5pt);
+ \node[font=\scriptsize,align=center] at (3.1,4.3)
+  {高いポテンシャル\\存在確率が小さい};
+ \node[font=\scriptsize] at (1.75,.25){確率大};
+ \node[font=\scriptsize] at (4.45,.25){確率大};
+\end{tikzpicture}
+\caption{$P_{\rm eq}\propto e^{-\phi/k_BT}$：
+粒子は低いポテンシャルに多く存在する．}
+\end{figure}
+
 \subsection{電場中の粒子と全流束}
 電荷 $q=ze$ の粒子に電場 $\bm E$ が働くと，
 数密度 $n$ の流束は
@@ -69,4 +90,3 @@ $F=-mg$，$\phi=mgx$ なら
 \]
 温度が高いほど分布は広がり，粒子が重いほど下側へ集中する．
 \end{examplebox}
-

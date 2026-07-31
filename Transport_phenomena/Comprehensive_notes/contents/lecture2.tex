@@ -9,6 +9,28 @@
 温度についても $T_w$ から $T_\infty$ へ変化する
 \textbf{温度境界層} $\delta_T$ がある．
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \draw[very thick] (0,0)--(10,0) node[right,font=\small]{平板};
+ \foreach \y in {1.1,1.8,2.5}
+   \draw[flowarrow] (-.2,\y)--(1.2,\y);
+ \node[font=\small] at (.3,3){$U_\infty$};
+ \draw[thick,navy]
+   plot[smooth] coordinates{(0,0)(2,.35)(4,.75)(6,1.15)(8,1.5)(10,1.8)};
+ \draw[thick,red,dashed]
+   plot[smooth] coordinates{(0,0)(2,.22)(4,.47)(6,.7)(8,.9)(10,1.08)};
+ \draw[<->] (8,0)--(8,1.5)
+   node[midway,right,font=\scriptsize]{$\delta$};
+ \draw[<->,red] (6,0)--(6,.7)
+   node[midway,left,font=\scriptsize]{$\delta_T$};
+ \node[navy,font=\scriptsize] at (9,2.05){速度境界層};
+ \node[red,font=\scriptsize] at (8.8,.85){温度境界層};
+\end{tikzpicture}
+\caption{平板に沿って発達する速度境界層と温度境界層
+（図は $Pr>1$ の例）．}
+\end{figure}
+
 \begin{conceptbox}
 高Reynolds数でも壁面近くでは速度勾配が大きいため粘性を無視できない．
 一方，境界層の外では粘性の影響が小さい．
@@ -92,4 +114,3 @@ $Pr=\nu/\alpha$ は速度場と温度場の広がりやすさを比較する．
 評価では $Re,Pr,Nu$ を用いて，流量・物性・伝熱性能を同じ尺度で比較する．
 重要なのは「熱伝達率だけでなく，ポンプ動力との両立を見る」ことである．
 \end{paperbox}
-

@@ -57,6 +57,23 @@ Markov過程では，未来は現在を知れば過去の詳細に依存しな�
 となり，これがFokker--Planck方程式である．
 $a_1$ は平均変位率（drift），$a_2$ は分散の増加率（diffusion）である．
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+ \node[note] (traj) {Langevin方程式\\一つの確率軌道};
+ \node[note,right=of traj] (trans) {遷移確率\\Markov性};
+ \node[note,right=of trans] (master) {Master方程式\\流入 $-$ 流出};
+ \node[note,right=of master] (fp) {Fokker--Planck\\分布の発展};
+ \draw[flowarrow] (traj)--(trans);
+ \draw[flowarrow] (trans)--(master);
+ \draw[flowarrow] (master)--node[above,font=\scriptsize]
+  {小ジャンプ展開}(fp);
+ \node[font=\scriptsize,align=center] at ($(master.south)!0.5!(fp.south)+(0,-.8)$)
+  {$a_1$：平均移動\\$a_2$：揺らぎの広がり};
+\end{tikzpicture}
+\caption{粒子軌道から確率分布の方程式へ進む論理．}
+\end{figure}
+
 \begin{cautionbox}
 すべてのジャンプ過程を2次で打ち切れるわけではない．
 大きなジャンプや重い裾を持つ分布では高次項が重要になる．
@@ -70,4 +87,3 @@ AgClを含むJanus粒子は光照射下で化学反応を起こし，
 局所的な遷移率やdriftが光で変化し，粒子集団の確率的運動から
 巨視的な進行波が現れる例である．
 \end{paperbox}
-

@@ -25,6 +25,23 @@
 平均変位が0でも，粒子は動いていないわけではない．
 広がりを測る量は平均二乗変位（MSD）である．
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+ \draw[->] (-.3,0)--(9.6,0) node[right,font=\small]{$x$};
+ \foreach \x in {0,...,9}
+   \draw (\x,.12)--(\x,-.12);
+ \draw[very thick,navy,-{Stealth}]
+  (0,0)--(1,.55)--(2,1.1)--(3,.55)--(4,1.1)--(5,.55)
+  --(6,0)--(7,.55)--(8,0)--(9,.55);
+ \foreach \x/\y in {0/0,1/.55,2/1.1,3/.55,4/1.1,5/.55,6/0,7/.55,8/0,9/.55}
+  \node[particle] at (\x,\y){};
+ \node[font=\scriptsize,align=center] at (4.5,1.8)
+  {各ステップは予測不能\\多数回では分布とMSDが予測可能};
+\end{tikzpicture}
+\caption{1次元ランダムウォークの一つの実現例．}
+\end{figure}
+
 \subsection{連続極限と拡散}
 $x=m\ell,\ t=N\tau$ とし，
 $D=\ell^2/(2\tau)$ を一定に保って $\ell,\tau\to0$ とすると
@@ -72,6 +89,21 @@ $1/\gamma$ は速度が記憶を失う緩和時間である．
 \]
 となり拡散運動へ移る．
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.75cm]
+ \draw[->] (0,0)--(6.4,0) node[right,font=\small]{$\log t$};
+ \draw[->] (0,0)--(0,5.2) node[above,font=\small]{$\log\avg{\Delta r^2}$};
+ \draw[very thick,red] (.4,.4)--(2.7,4.5);
+ \draw[very thick,navy] (2.7,4.5)--(5.8,5.0);
+ \node[red,font=\small,rotate=55] at (1.45,2.7){傾き2：ballistic};
+ \node[navy,font=\small] at (4.5,4.45){傾き1：diffusive};
+ \draw[dashed] (2.7,0)--(2.7,4.5);
+ \node[font=\scriptsize] at (2.7,-.35){$t\sim1/\gamma$};
+\end{tikzpicture}
+\caption{MSDの時間スケーリングと緩和時間．}
+\end{figure}
+
 \begin{examplebox}
 MSDを両対数グラフに描いたとき，傾き2ならballistic，
 傾き1なら通常拡散である．傾きが1より大きければ超拡散，
@@ -86,4 +118,3 @@ MSDを両対数グラフに描いたとき，傾き2ならballistic，
 MSDの $t^2$ と $t$ の比較，粗視化運動方程式，
 ノイズ下での同期という第4回の概念がそのまま使われている．
 \end{paperbox}
-

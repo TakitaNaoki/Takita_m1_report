@@ -47,6 +47,28 @@
 \end{formulabox}
 塩濃度が低いほど $\lambda_D$ は長くなる．
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.7cm]
+ \draw[very thick] (0,0)--(0,4);
+ \foreach \y in {.4,1.1,1.8,2.5,3.2,3.8}
+   \node[red,font=\small] at (-.25,\y){$-$};
+ \foreach \x/\y in {.45/.5,.7/1.3,.35/2.1,.8/2.8,.45/3.5,1.2/.9,1.3/2.4}
+   \node[blue,font=\scriptsize] at (\x,\y){$+$};
+ \foreach \x/\y in {1.6/.4,2/1.5,1.7/3.1,2.4/2.4,2.8/.9,3/3.5}
+   \node[red,font=\scriptsize] at (\x,\y){$-$};
+ \draw[->] (0,-.45)--(4,-.45) node[right,font=\scriptsize]{$z$};
+ \draw[very thick,navy]
+  plot[smooth] coordinates{(0,3.4)(.5,2.5)(1,1.8)(2,.9)(3,.4)(4,.15)};
+ \node[navy,font=\scriptsize] at (3.1,1.0){$\psi=\psi_s e^{-z/\lambda_D}$};
+ \draw[<->] (0,-.9)--(1.4,-.9)
+  node[midway,below,font=\scriptsize]{$\lambda_D$};
+ \node[font=\small,align=center] at (6.1,2)
+  {表面電荷\\$\Downarrow$\\対イオンが集まり\\電位を遮蔽};
+\end{tikzpicture}
+\caption{負に帯電した壁面近傍の電気二重層と電位減衰．}
+\end{figure}
+
 \subsection{ナノ流路で表面が支配的になる理由}
 流路高さ $h$ がDebye長と同程度になると，両壁のEDLが重なる．
 流路内部の大部分が対イオン優勢になり，イオン選択性が現れる．
@@ -56,6 +78,29 @@
 \end{itemize}
 したがってナノ流路では，断面積だけでなく
 \textbf{表面積／体積比}と表面電荷が重要になる．
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+ \begin{scope}
+  \draw[very thick] (0,0) rectangle (4,2.3);
+  \fill[blue!18] (0,.25) rectangle (4,.65);
+  \fill[blue!18] (0,1.65) rectangle (4,2.05);
+  \node[font=\small] at (2,1.15){bulkは中性};
+  \node[font=\scriptsize] at (2,-.35){$\lambda_D\ll h$};
+ \end{scope}
+ \begin{scope}[xshift=5.5cm]
+  \draw[very thick] (0,0) rectangle (4,2.3);
+  \fill[blue!22] (0,.2) rectangle (4,2.1);
+  \foreach \x/\y in {.5/.5,1.1/1.5,1.7/.9,2.3/1.7,2.9/.6,3.5/1.3}
+    \node[blue,font=\scriptsize] at (\x,\y){$+$};
+  \node[font=\small,align=center] at (2,1.15)
+    {EDLが重なる\\対イオン選択性};
+  \node[font=\scriptsize] at (2,-.35){$\lambda_D\sim h$};
+ \end{scope}
+\end{tikzpicture}
+\caption{流路高さとDebye長の比で輸送機構が変わる．}
+\end{figure}
 
 \subsection{電気浸透とNernst--Planck流束}
 イオン流束は
@@ -77,4 +122,3 @@ nanopore・nanowireセンサまで体系化している．
 特に $\lambda_D$ と流路最小寸法が同程度のとき，
 対イオン選択性が最大になるという尺度比較が中心である．
 \end{paperbox}
-
