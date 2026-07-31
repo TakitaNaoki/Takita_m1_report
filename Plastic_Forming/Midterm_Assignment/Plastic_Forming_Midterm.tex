@@ -1,0 +1,207 @@
+\documentclass[a4paper,10pt,uplatex,dvipdfmx]{jsarticle}
+
+\usepackage[top=15mm,bottom=16mm,left=18mm,right=18mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[dvipdfmx,table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{pxjahyper}
+\usepackage{fancyhdr}
+
+\definecolor{navy}{RGB}{20,62,115}
+\definecolor{green}{RGB}{20,105,70}
+\definecolor{red}{RGB}{150,45,45}
+\definecolor{paleBlue}{RGB}{238,246,255}
+\definecolor{paleYellow}{RGB}{255,249,220}
+\definecolor{gridgray}{RGB}{205,212,220}
+
+\hypersetup{
+  colorlinks=true,linkcolor=navy,urlcolor=navy,
+  pdftitle={有限要素解析における静的陽解法・静的陰解法・動的陽解法}
+}
+\setlength{\parindent}{1zw}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.02}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small 塑性加工学特論　中間課題}
+\rhead{\small 有限要素解析の解法比較}
+\cfoot{\thepage}
+\setlength{\headheight}{13pt}
+
+\newtcolorbox{reasonbox}{
+  colback=paleBlue,colframe=navy,boxrule=.7pt,arc=1.5pt,
+  left=1.5mm,right=1.5mm,top=.8mm,bottom=.8mm,
+  fonttitle=\gtfamily\bfseries,title={選んだ理由}}
+\newtcolorbox{cautionbox}{
+  colback=paleYellow,colframe=orange!75!black,boxrule=.7pt,arc=1.5pt,
+  left=1.5mm,right=1.5mm,top=.8mm,bottom=.8mm,
+  fonttitle=\gtfamily\bfseries,title={用語上の注意}}
+
+\title{\vspace{-10mm}\gtfamily\bfseries
+有限要素解析における三つの解法\\[-1mm]
+\large 静的陽解法・静的陰解法・動的陽解法}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-13mm}
+
+\begin{reasonbox}
+塑性加工解析では，大変形，材料非線形および金型との接触が同時に現れる．
+講義で扱われたセルフピアスリベット解析ではLS-DYNAの動的陽解法が
+用いられていた\cite{lecture}．そこで，静的な加工現象になぜ「動的」解法を
+適用できるのかに関心を持ち，三つの解法の違いと適用上の向き不向きを整理する．
+\end{reasonbox}
+
+\section{共通する支配式と「陽・陰」の意味}
+有限要素離散化後の運動方程式は
+\begin{equation}
+ \bm{M}\ddot{\bm{u}}+\bm{C}\dot{\bm{u}}
+ +\bm{f}_{\mathrm{int}}(\bm{u})
+ =\bm{f}_{\mathrm{ext}}
+ \label{eq:motion}
+\end{equation}
+である．ここで$\bm{M}$，$\bm{C}$，$\bm{f}_{\mathrm{int}}$，
+$\bm{f}_{\mathrm{ext}}$は質量行列，減衰行列，内力，外力である．
+静的解析では慣性力と減衰力を無視し，
+$\bm{f}_{\mathrm{int}}=\bm{f}_{\mathrm{ext}}$を満たす変位を求める．
+陰解法は増分$n+1$の未知量を含む平衡式を連立方程式として解く．
+陽解法は時刻$n$までの既知量から$n+1$の状態を直接更新するため，
+通常は全体系の剛性方程式を解く反復を必要としない\cite{bathe}．
+
+\section{三つの解法}
+\subsection{静的陰解法}
+荷重を増分し，各増分でNewton--Raphson法などを用いて残差
+\begin{equation}
+ \bm{r}=\bm{f}_{\mathrm{ext}}-\bm{f}_{\mathrm{int}}
+\end{equation}
+を零に近づける．各増分の計算は重いが，慣性を含まない静的平衡を直接得られ，
+安定性による厳しい時間刻み制限もない．一方，接触状態の急変，局所座屈，
+材料軟化などでは反復が収束しにくい．
+
+\subsection{動的陽解法}
+一般に中心差分法で加速度，速度，変位を順次更新する．反復が不要で，
+複雑な接触や著しい変形に強く，衝突，破壊，高速成形に適する．ただし
+条件付き安定であり，時間増分は概略
+\begin{equation}
+ \Delta t \leq \Delta t_{\mathrm{crit}}
+ \simeq \frac{L_{\min}}{c}
+ \label{eq:stable}
+\end{equation}
+を満たす必要がある．$L_{\min}$は最小要素寸法，$c$は材料中の波速である．
+したがって微細要素や高剛性材料があると計算回数が増える\cite{abaqus-dynamic}．
+
+\subsection{静的陽解法（準静的陽解法）}
+\begin{cautionbox}
+「静的陽解法」は別の支配方程式を指すというより，動的陽解法を十分遅い負荷条件で
+準静的問題に用いる運用を指すことが多い．
+\end{cautionbox}
+実時間のままでは増分数が過大となるため，加工速度を人工的に高める，または
+密度を増すマススケーリングを用いる．ただし慣性の混入を避けるため，荷重を滑らかに
+立ち上げ，運動エネルギー$E_{\mathrm{k}}$が内部エネルギー$E_{\mathrm{int}}$より
+十分小さいこと，反力や変形が大きく振動しないことを確認する必要がある
+\cite{abaqus-quasi,abaqus-mass}．
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=8.8cm,y=3.0cm,>=Stealth]
+  \draw[->,thick] (0,0) -- (1.04,0) node[below] {正規化時間 $t/T$};
+  \draw[->,thick] (0,0) -- (0,1.05) node[left,align=center] {正規化\\エネルギー};
+  \foreach \x in {0.2,0.4,0.6,0.8,1.0}
+    \draw[gridgray] (\x,0) -- (\x,1.0);
+  \foreach \y in {0.2,0.4,0.6,0.8,1.0}
+    \draw[gridgray] (0,\y) -- (1.0,\y);
+  \foreach \x/\lab in {0/0,0.2/.2,0.4/.4,0.6/.6,0.8/.8,1.0/1.0}
+    \draw (\x,0) -- ++(0,-.018) node[below,font=\scriptsize] {\lab};
+  \foreach \y/\lab in {0/0,0.2/.2,0.4/.4,0.6/.6,0.8/.8,1.0/1.0}
+    \draw (0,\y) -- ++(-.012,0) node[left,font=\scriptsize] {\lab};
+  \draw[navy,very thick]
+    plot[smooth] coordinates {(0,0)(.1,.025)(.2,.09)(.35,.23)(.5,.42)(.65,.62)(.8,.79)(1,.93)};
+  \draw[red,thick,dashed]
+    plot[smooth] coordinates {(0,0)(.08,.012)(.16,.025)(.25,.018)(.34,.034)(.45,.026)(.55,.041)(.66,.031)(.78,.045)(.9,.034)(1,.042)};
+  \draw[orange!85!black,densely dotted,thick] (0,.093) -- (1,.093);
+  \node[navy,fill=white,inner sep=1pt,font=\small] at (.77,.72) {$E_{\mathrm{int}}$};
+  \node[red,fill=white,inner sep=1pt,font=\small] at (.72,.035) {$E_{\mathrm{k}}$};
+  \node[orange!85!black,fill=white,inner sep=1pt,font=\scriptsize] at (.34,.115)
+    {目安：$E_{\mathrm{k}}\ll E_{\mathrm{int}}$};
+\end{tikzpicture}
+\caption{準静的陽解法におけるエネルギー履歴の模式図（概念図）}
+\label{fig:energy}
+\end{figure}
+
+\section{比較と塑性加工への適用}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{3.6pt}
+\small
+\noindent
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{14mm}XXX@{}}
+\toprule
+項目 & 静的陰解法 & 静的陽解法（準静的） & 動的陽解法\\
+\midrule
+求解 &
+増分ごとに平衡反復 &
+陽的時間積分で静的応答を近似 &
+陽的時間積分\\
+慣性 &
+無視 &
+数値上は含むが影響を抑制 &
+現象の一部として考慮\\
+長所 &
+静的平衡を直接評価できる &
+接触・大変形に強く，反復不要 &
+衝撃・破壊・複雑接触に強い\\
+短所 &
+強い非線形で収束困難，メモリ負荷大 &
+小時間刻み，慣性と質量増加の監視が必要 &
+小時間刻み，静的問題では計算が冗長\\
+適用例 &
+スプリングバック，金型弾性変形 &
+圧延，鍛造，板成形 &
+衝撃成形，切断，リベット締結\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\medskip
+準静的で接触が比較的単純，かつスプリングバックのように高精度な静的平衡が
+重要な場合は静的陰解法が有利である．一方，鍛造やリベット締結のように接触面が
+次々と変わり，要素が大きく歪む問題では陽解法の頑健性が有効である．講義例の
+セルフピアスリベットは，複数板とリベットの塑性変形，貫通および接触の切替えを
+伴うため，動的陽解法が適している．実加工が低速なら，図\ref{fig:energy}のように
+エネルギー履歴を監視して準静的条件を確認する．
+
+実務では単一解法に固定せず，成形工程を陽解法で計算し，その最終状態を陰解法へ
+引き継いで除荷・スプリングバックを求める方法も合理的である．したがって，
+現象の時間尺度，接触と変形の複雑さ，求める精度および計算資源を考慮して
+解法を選ぶ必要がある．
+
+\begin{thebibliography}{9}
+\small
+\bibitem{lecture}
+瀧田直樹，「01 塑性加工のシミュレーション」，塑性加工学特論 講義資料，2026．
+\bibitem{bathe}
+K. J. Bathe, \textit{Finite Element Procedures}, 2nd ed.,
+Klaus-Jürgen Bathe, 2014, pp.~768--879.
+\bibitem{abaqus-dynamic}
+Dassault Syst\`emes, ``About Dynamic Analysis Procedures,''
+\textit{Abaqus 2024 Documentation},
+\url{https://docs.software.vt.edu/abaqusv2024/English/SIMACAEANLRefMap/simaanl-c-dynamicproc.htm}
+（閲覧日：2026年7月31日）．
+\bibitem{abaqus-quasi}
+Dassault Syst\`emes, ``Quasi-Static Analysis with Abaqus/Explicit,''
+\textit{Abaqus 2025 Documentation},
+\url{https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-m-Quasi-sb.htm}
+（閲覧日：2026年7月31日）．
+\bibitem{abaqus-mass}
+Dassault Syst\`emes, ``Mass Scaling,''
+\textit{Abaqus 2024 Documentation},
+\url{https://docs.software.vt.edu/abaqusv2024/English/SIMACAEANLRefMap/simaanl-c-massscaling.htm}
+（閲覧日：2026年7月31日）．
+\end{thebibliography}
+
+\end{document}
