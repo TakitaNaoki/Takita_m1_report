@@ -1,0 +1,190 @@
+\documentclass[a4paper,10pt,uplatex,dvipdfmx]{jsarticle}
+
+\usepackage[top=16mm,bottom=17mm,left=19mm,right=19mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\usepackage{pxjahyper}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={デジタル画像相関法を用いた塑性加工有限要素解析の実験的検証}
+}
+\setlength{\parindent}{1zw}
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.02}
+\pagestyle{plain}
+
+\newcommand{\reportdate}{2026年8月4日}
+\newcommand{\subjectname}{塑性加工学特論}
+\newcommand{\studentid}{M243160}
+\newcommand{\studentname}{滝田直輝}
+
+\title{\vspace{-12mm}\gtfamily\bfseries
+デジタル画像相関法を用いた塑性加工有限要素解析の実験的検証}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-13mm}
+\begin{center}
+  科目名: \subjectname\quad 提出日: \reportdate\\[2pt]
+  学籍番号\ \studentid\quad 氏名\ \studentname
+\end{center}
+\vspace{1mm}
+\small
+
+\section{はじめにおよび選択理由}
+塑性加工の有限要素解析（FEM）では，材料の弾塑性，大変形，工具との接触・摩擦を
+モデル化し，荷重，成形形状，ひずみや応力を予測する．しかし，現実の加工現象は
+材料モデルや境界条件などの仮定によって近似されるため，計算が正常に終了しただけでは
+予測の物理的妥当性は保証されない．教科書に示された深絞り解析でも，割れやしわの
+予測結果と実加工結果との対応を確認することが工程設計に不可欠である
+\cite{textbook}．
+
+本稿では「加工・成形シミュレーションを検証する技術」をテーマとして選択し，その中でも
+デジタル画像相関法（Digital Image Correlation: DIC）によるFEMの実験的検証を取り上げる．
+本テーマを選んだ理由は三点ある．第一に，中間課題ではFEMの静的・動的解法を
+扱ったため，今回は解析方法そのものではなく，得られた計算結果が実際の変形をどの程度
+再現するかという信頼性評価を学びたいと考えたためである．第二に，私はNURBSや
+B-splineを用いるIsogeometric Analysis（IGA）による流体解析に取り組んでおり，
+修士研究を進める上でも数値解析のVerification and Validation（V\&V）を検討する必要が
+あるためである．第三に，IGAで得られる速度場を画像計測によるPIVの速度場と比較する
+場合にも，座標系，空間分解能，
+フィルタ処理を合わせる必要があり，この問題がFEMとDICによる固体変形場の比較と
+共通する点が多いためである．以上から，修士研究との関連性が高く，かつ中間課題とは
+異なる観点からシミュレーションの信頼性を考察できる本テーマを選択した．
+
+\section{Verification，ValidationとDIC}
+数値解析の信頼性評価ではVerificationとValidationを区別する必要がある．Verificationは，
+採用した支配方程式を数値的に正しく解いているかの確認であり，メッシュ細分化，時間刻み
+依存性，反復収束などを調べる．これに対しValidationは，材料則，摩擦，工具形状，境界条件を
+含むモデルが実際の物理現象を再現するかを実験と比較して評価する．DICとFEMの比較は主として
+後者に当たる．荷重や加工後形状の比較は全体的な誤差を捉えられるが，局所的に材料モデルが
+不適切でも一致する可能性がある．したがって，局所ひずみ分布も含めた検証が重要である．
+
+DICは，試験片表面に白黒のランダムなスペックルパターンを形成し，変形前後の画像中で
+小領域（subset）の相関を探索することで表面変位場を得る手法である．さらに変位場を空間微分
+してひずみ場を算出する．点計測と異なり，非接触で全視野の変位・ひずみ分布を取得できるため，
+ひずみ集中，くびれ，破断位置の観察に適している．ただし，1台のカメラによる2D-DICでは
+面外変位に起因する誤差が生じやすい．エアベンディングのような三次元変形には，2台の
+カメラを校正して三次元形状と変位を再構成するStereo-DICが適している．また，大変形では
+公称ひずみと対数ひずみ等の差が無視できない
+ため，FEMとDICで同じひずみ成分と尺度を使用しなければならない
+\cite{textbook}．
+
+\section{高強度鋼板のエアベンディングによる検証例}
+Gothivarekarらは，板厚12~mmのS690QL高強度鋼板を最大パンチ変位40.8~mmまで
+エアベンディングし，FEMを実験により検証した\cite{gothivarekar}．曲げ加工では外側に引張，
+内側に圧縮が生じ，除荷時の弾性回復によってスプリングバックが生じる
+\cite{textbook}．残留応力・残留ひずみは成形後部材の疲労寿命や構造健全性に
+影響するため，成形過程の再現精度が重要となる．論文ではABAQUS/Standardを用い，材料の
+非線形加工硬化，摩擦係数$\mu=0.05$，工具接触を考慮した三次元モデルを作成した．
+
+検証はglobal responseとlocal responseに分けられた．前者ではパンチ荷重－変位関係，
+曲げ角度，スプリングバックを比較した．最大荷重は2回の実験で99.78，99.42~kN，
+C3D8R要素のFEMで100.71~kNであり，全体応答は良好に一致した．スプリングバック角は
+実験3.162$^{\circ}$，FEM 2.945$^{\circ}$であった．この結果はモデルの概略的な妥当性を
+示すが，荷重が一致しても板表面の局所ひずみが一致するとは限らない．そこでStereo-DICにより
+曲げ外表面の最大主ひずみ場を取得し，FEMのひずみ場と比較した．最大変位時には中央部に
+強いひずみ集中が現れ，FEMとDICの局所差は6--12\%に達した．これは，全体応答だけでは
+識別しにくい加工硬化則，摩擦，局所化の誤差を全視野比較が可視化できることを示している．
+
+\section{公平な全視野比較のためのlevelling}
+FEMとDICの結果を同じ位置で単純に比較しても，比較条件を揃えたValidationにはならない．
+DICのひずみはsubset size，step size，strain window，補間および平滑化に依存する．一方，
+FEMのひずみは要素の積分点，節点への外挿，局所または全体座標系，要素形式に依存する．
+論文では，小さいstrain windowはノイズを増幅し，大きすぎるwindowはひずみ最大値を
+平滑化することが示された．また，直接比較ではソリッド要素とDICの座標・補間規約の差が
+局所誤差として現れた\cite{gothivarekar}．
+
+このため，FEM結果をDIC結果へ直接重ねず，FEM節点変位からスペックル
+画像を仮想的に変形させ，実験と同じカメラ校正，ノイズ，subset，step，strain windowで
+DIC処理するlevellingが用いられた．図\ref{fig:levelling}に処理の流れを示す．これにより
+両者のひずみ算出法と観測分解能が統一され，C3D8およびC3D8R要素の線上比較ではそれぞれ
+RMSE 0.006，0.010の対応が得られた．FEMを実験値へ合わせ込むのではなく，数値場を
+実験と同じ「観測演算子」に通し，差を評価する必要がある．
+
+\begin{figure}[tb]
+ \centering
+ \begin{tikzpicture}[
+   node distance=5mm and 5mm,
+   box/.style={draw,rounded corners=1pt,align=center,inner sep=3pt,font=\scriptsize,
+               minimum height=8mm},
+   arr/.style={-{Stealth[length=1.8mm]},thin}
+ ]
+  \node[box] (fe) {FEM節点変位場};
+  \node[box,right=of fe] (virt) {仮想スペックル画像\\を変形};
+  \node[box,right=of virt] (dic) {実験と同一条件で\\Stereo-DIC処理};
+  \node[box,right=of dic] (cmp) {変位・ひずみ場の\\同一尺度比較};
+  \draw[arr] (fe)--(virt);
+  \draw[arr] (virt)--(dic);
+  \draw[arr] (dic)--(cmp);
+  \node[font=\scriptsize,below=2mm of dic] {校正・ノイズ・subset・step・strain windowを統一};
+ \end{tikzpicture}
+ \caption{FEMとDICを公平に比較するlevellingの概念}
+ \label{fig:levelling}
+\end{figure}
+
+\section{検証条件と不確かさの管理}
+高精度なValidationには，解析結果だけでなく入力する実験条件の計測も重要である．論文の
+試験では，試験機クロスヘッドの移動量をそのままパンチ変位とせず，工具に付けたマーカを
+Stereo-DICで追跡した．クロスヘッド変位10.2~mmに対して治具・試験機系が平均約1.46~mm
+変形することが確認され，その剛性を考慮してパンチ変位を補正した\cite{gothivarekar}．
+この補正がなければ，荷重－変位曲線の差を材料モデルの誤差と誤認する可能性がある．
+すなわちValidationでは，材料定数だけでなく，実際に試験片へ加わった変位，工具の剛性，
+摩擦状態などを境界条件として測定する必要がある．
+
+DIC側にも固有の不確かさがある．論文ではスペックル寸法，カメラ校正，画像ノイズを評価し，
+性能解析からsubset sizeを29 pixel，step sizeを8 pixel，strain windowを19とした．
+subsetを大きくすると相関は安定するが空間分解能が低下し，stepを小さくするとデータ点は
+増えるが独立な情報が同じ割合で増えるわけではない．strain windowは変位を微分する領域を
+定めるため，小さすぎるとノイズが増幅され，大きすぎると曲げ中央部のひずみ集中が過度に
+平滑化される．したがって，FEMとの一致が最良になるよう恣意的に設定するのではなく，既知の
+変位場やノイズを用いた性能解析によって計測条件を先に決定すべきである．
+
+FEM側ではメッシュ収束を確認し，接触部と曲げ中央部を細分化した194,400個の8節点
+ソリッド要素が用いられた．それでも，C3D8R，C3D8，C3D20Rで最大荷重やスプリングバックが
+異なり，局所ひずみの直接抽出ではソリッド要素の全体座標系とDICの表面座標系の違いが
+比較を左右した\cite{gothivarekar}．この事例は，実験との差が必ずしも材料則の誤差だけを
+表さず，要素形式，積分法，表面への外挿，座標変換にも起因することを示す．したがって，
+まずメッシュや要素に関するVerificationを行い，その後に実験とのValidationへ進む順序が
+必要である．
+
+検証指標も一種類に限定すべきではない．荷重－変位曲線と曲げ角は工程全体の仕事量や剛性を，
+線上のひずみ分布は代表断面の局所応答を，全視野差分はひずみ集中の位置と広がりを評価する．
+平均誤差やRMSEが小さくても，破断や疲労起点となる最大ひずみを過小評価していれば，性能予測
+には不十分である．逆に一点の最大誤差だけでは画像ノイズやわずかな位置ずれに支配される．
+このため，global response，局所分布，差分場，最大値を相互に参照し，実験反復によるばらつきと
+DICの測定不確かさを併記することが，モデルの利用目的に応じた妥当性の判断につながる．
+
+\section{考察と結論}
+DICは，加工荷重や製品形状だけでなく，加工中・加工後の局所変位とひずみを全視野で測定し，
+塑性加工FEMの不十分な点を位置情報とともに示すことができる．しかし，DIC自体も撮影条件，スペックル品質，
+相関設定，平滑化に依存する測定モデルである．したがって，実験値をそのまま真値とみなすの
+ではなく，測定不確かさと処理条件を記録し，global responseとlocal responseを組み合わせて
+判断すべきである．さらに，座標変換後に同一領域で差分場やRMSEを評価し，材料パラメータ，
+摩擦係数，要素形式の感度と測定誤差を区別する必要がある．
+
+この考え方は，私が取り組んでいるIGA流体解析にも適用できる．IGAの滑らかな数値場と
+PIVの画素由来の
+速度場を直接比較するのではなく，PIVの検査領域，空間平均，時間平均，ノイズを数値場にも
+反映させれば，比較の尺度を統一できる．DICを用いた塑性加工FEMのValidationは，単なる
+「実験と計算の一致確認」ではなく，数値モデルと計測系の双方を含む比較方法の設計である．
+このような比較条件を明示することが，予測モデルの信頼性を高める上で重要であると考える．
+
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{textbook}
+川並高雄，関口秀夫，齊藤正美，廣井徹麿 編著ほか，『基礎塑性加工学』第3版，
+森北出版，2015，pp.~40--43，126--129，160--163，174--182．
+\bibitem{gothivarekar}
+S. Gothivarekar, S. Coppieters, A. Van de Velde and D. Debruyne,
+``Advanced FE model validation of cold-forming process using DIC: Air bending of high strength steel,''
+\textit{International Journal of Material Forming}, Vol.~13, 2020, pp.~409--421,
+doi:10.1007/s12289-020-01536-1.
+\end{thebibliography}
+
+\end{document}

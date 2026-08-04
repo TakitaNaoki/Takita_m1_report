@@ -1,0 +1,20 @@
+自身の修士研究と関連させて，以下からトピックを１つ選び，
+選んだ理由を示して，文献からの例を示して述べよ．
+１）加工・成形シミュレーション技術
+　（FEMの材料や摩擦のモデリング，結晶塑性有限要素法，AI活用など）
+２）加工・成形シミュレーションを検証する技術．
+　（実験中のセンシング，IT化，製品の分析など）
+３）加工と加工された製品の性能を評価する技術．
+　（成形シミュレーションと性能評価シミュレーションなど）
+・中間と異なるトピックを選ぶこと
+・A4版で２ページまで．
+・参考文献の出典を記すこと．
+・外国語の文献を１編以上含むこと．
+・課題の回答は英語でも良い．
+
+例えば，（学外からはVPNで接続）
+https://www.sciencedirect.com/journal/journal-of-materials-processing-technology
+https://www.sciencedirect.com/journal/cirp-annals
+https://www.springer.com/journal/11740
+https://www.springer.com/journal/170
+もちろん他の雑誌でも良いです．
