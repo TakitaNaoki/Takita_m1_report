@@ -1,0 +1,146 @@
+\documentclass[10.5pt,a4paper,dvipdfmx,uplatex]{article}
+\usepackage[truedimen,top=16truemm,bottom=17truemm,left=19truemm,right=19truemm]{geometry}
+\usepackage[jis2004,deluxe]{otf}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,bm}
+\usepackage{booktabs,array}
+\usepackage{titlesec}
+\usepackage{siunitx}
+
+\AtBeginDocument{\fontsize{10.5pt}{12.6pt}\selectfont}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\renewcommand{\baselinestretch}{1.02}
+\titleformat{\section}{\fontsize{12pt}{14.4pt}\selectfont\gtfamily\bfseries}{\thesection.}{0.5em}{}
+\pagestyle{plain}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  {\fontsize{16pt}{19.2pt}\selectfont\gtfamily\bfseries 塑性加工学 課題レポート}\\[4pt]
+  {\fontsize{12pt}{14.4pt}\selectfont\gtfamily 有限要素法と塑性変形仕事}\\[8pt]
+  {\fontsize{10.5pt}{12.6pt}\selectfont
+    科目名: 塑性加工学\quad 提出日: 2026年8月6日\\[4pt]
+    学籍番号 M243160\quad 氏名 滝田直輝}
+\end{center}
+
+\section{$X^{-1}$の計算}
+三角形一次要素の節点座標を $i(x_i,y_i)$，$j(x_j,y_j)$，$m(x_m,y_m)$ とし，
+\begin{equation}
+ X=\begin{pmatrix}
+ 1&x_i&y_i\\
+ 1&x_j&y_j\\
+ 1&x_m&y_m
+ \end{pmatrix}
+\end{equation}
+とおく．第1行で展開すると，行列式は
+\begin{align}
+ \det X
+ &=x_jy_m-x_my_j-x_i(y_m-y_j)+y_i(x_m-x_j)\\
+ &=x_jy_m+x_iy_j+x_my_i-x_jy_i-x_my_j-x_iy_m
+ \equiv 2A .
+\end{align}
+ここで $A$ は節点 $i,j,m$ が作る符号付き三角形面積である．各成分の余因子を並べた
+余因子行列を転置し，$X^{-1}=(\det X)^{-1}\operatorname{adj}X$ を用いると，
+\begin{equation}
+ \boxed{
+ X^{-1}=\frac{1}{2A}
+ \begin{pmatrix}
+ x_jy_m-x_my_j & x_my_i-x_iy_m & x_iy_j-x_jy_i\\
+ y_j-y_m       & y_m-y_i       & y_i-y_j\\
+ x_m-x_j       & x_i-x_m       & x_j-x_i
+ \end{pmatrix}}
+ \label{eq:inverse}
+\end{equation}
+を得る．式\eqref{eq:inverse}を $X$ に右から掛けると，対角成分は $2A/(2A)=1$，
+非対角成分は0となるため，確かに $XX^{-1}=I$ である．なお，三節点が一直線上にある場合は
+$A=0$ となり，逆行列は存在しない．
+
+\section{平面応力における構成式の導出}
+スライド17の平面応力状態では $\sigma_z=\tau_{yz}=\tau_{zx}=0$ であり，面内成分は
+\begin{equation}
+ \begin{pmatrix}\varepsilon_x\\\varepsilon_y\end{pmatrix}
+ =\frac{1}{E}
+ \begin{pmatrix}1&-\nu\\-\nu&1\end{pmatrix}
+ \begin{pmatrix}\sigma_x\\\sigma_y\end{pmatrix},
+ \qquad
+ \gamma_{xy}=\frac{\tau_{xy}}{G}.
+ \label{eq:compliance}
+\end{equation}
+式\eqref{eq:compliance}の $2\times2$ 行列の行列式は $(1-\nu^2)/E^2$ である．したがって
+逆行列を取ると，
+\begin{equation}
+ \begin{pmatrix}\sigma_x\\\sigma_y\end{pmatrix}
+ =\frac{E}{1-\nu^2}
+ \begin{pmatrix}1&\nu\\\nu&1\end{pmatrix}
+ \begin{pmatrix}\varepsilon_x\\\varepsilon_y\end{pmatrix}.
+\end{equation}
+せん断成分 $\tau_{xy}=G\gamma_{xy}$ を合わせれば，スライド18の式
+\begin{equation}
+ \boxed{
+ \begin{pmatrix}\sigma_x\\\sigma_y\\\tau_{xy}\end{pmatrix}
+ =
+ \begin{pmatrix}
+ \dfrac{E}{1-\nu^2}&\dfrac{E\nu}{1-\nu^2}&0\\[5pt]
+ \dfrac{E\nu}{1-\nu^2}&\dfrac{E}{1-\nu^2}&0\\[5pt]
+ 0&0&G
+ \end{pmatrix}
+ \begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}}
+ \label{eq:plane-stress}
+\end{equation}
+が得られる．等方弾性体では $G=E/[2(1+\nu)]$ である．また，板厚方向ひずみについては
+\begin{align}
+ \varepsilon_z
+ &=-\frac{\nu}{E}(\sigma_x+\sigma_y)\\
+ &=-\frac{\nu}{E}\frac{E(1+\nu)}{1-\nu^2}
+ (\varepsilon_x+\varepsilon_y)
+ =\boxed{-\frac{\nu}{1-\nu}(\varepsilon_x+\varepsilon_y)} .
+\end{align}
+
+\section{塑性仕事による温度上昇比}
+断熱変形を仮定すると，塑性仕事による温度上昇は
+\begin{equation}
+ \Delta T=\frac{\beta W}{\rho cV}
+\end{equation}
+で与えられる．加工エネルギー $W$，塑性仕事の熱変換率 $\beta$，体積 $V$ が同一なら，
+$\Delta T$ は体積熱容量 $\rho c$ に反比例する．したがって鋼材を基準とした材質 $k$ の
+温度上昇比 $R_k$ は
+\begin{equation}
+ R_k=\frac{\Delta T_k}{\Delta T_{\mathrm{steel}}}
+ =\frac{\rho_{\mathrm{steel}}c_{\mathrm{steel}}}{\rho_kc_k}
+ =\frac{7800\times0.11}{\rho_kc_k}
+ =\frac{858}{\rho_kc_k}
+\end{equation}
+となる．比を取るため，比熱の \si{cal.g^{-1}.K^{-1}} をSI単位へ換算する必要はない．
+
+\begin{table}[htbp]
+ \centering
+ \caption{鋼材を1.0とした温度上昇比}
+ \renewcommand{\arraystretch}{1.18}
+ \begin{tabular}{lrrr}
+  \toprule
+  材質 & 密度 $\rho$ [\si{kg.m^{-3}}] & 比熱 $c$ [\si{cal.g^{-1}.K^{-1}}] & 温度上昇比 $R_k$\\
+  \midrule
+  鋼材         & 7800 & 0.11 & 1.000\\
+  SUS304        & 7900 & 0.12 & 0.905\\
+  アルミニウム & 2700 & 0.22 & 1.444\\
+  マグネシウム & 1750 & 0.24 & 2.043\\
+  銅            & 8900 & 0.09 & 1.071\\
+  チタン        & 4500 & 0.13 & 1.467\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+例えばSUS304では $858/(7900\times0.12)=0.905$，マグネシウムでは
+$858/(1750\times0.24)=2.043$ となる．よって，同一加工エネルギーの条件では
+マグネシウムの温度上昇が最も大きく，鋼材の約2.04倍になる．一方，SUS304は鋼材より
+体積熱容量が大きいため，温度上昇は鋼材の約0.91倍にとどまる．
+
+\section*{参照資料}
+\begin{itemize}
+ \item 講義資料「テキスト p.01--09」，p.~4．
+ \item 講義資料「テキスト p.10--21」，pp.~17--18．
+ \item 講義資料「04変形抵抗（発熱他）」，「塑性発熱と温度上昇」および「例題（2）」．
+\end{itemize}
+
+\end{document}

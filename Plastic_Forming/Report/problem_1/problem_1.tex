@@ -1,0 +1,66 @@
+\input{../problem_template}
+\begin{document}
+\reportheader{$X^{-1}$の計算}{Problem 1}
+\section*{問題}
+スライド4に示された次式で，$X^{-1}$を計算せよ．
+\begin{equation*}
+ \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}
+ \begin{pmatrix}u_{xi}\\u_{xj}\\u_{xm}\end{pmatrix}
+ =\underbrace{\begin{pmatrix}1&x_i&y_i\\1&x_j&y_j\\1&x_m&y_m\end{pmatrix}}_{X}
+ \begin{pmatrix}\alpha_1\\\alpha_2\\\alpha_3\end{pmatrix}.
+\end{equation*}
+すなわち，$u_x$を求めるために必要となる，節点座標で表された $X^{-1}$を示せ．
+
+\section*{解答}
+三角形一次要素の節点座標を $i(x_i,y_i)$，$j(x_j,y_j)$，$m(x_m,y_m)$ とし，
+\begin{equation}
+ X=\begin{pmatrix}1&x_i&y_i\\1&x_j&y_j\\1&x_m&y_m\end{pmatrix}
+\end{equation}
+とおく．逆行列は余因子を用いて求める．まず第1行で行列式を展開すると，
+\begin{align}
+ \det X
+ &=x_jy_m-x_my_j-x_i(y_m-y_j)+y_i(x_m-x_j)\\
+ &=x_jy_m+x_iy_j+x_my_i-x_jy_i-x_my_j-x_iy_m\equiv 2A .
+\end{align}
+ここで $A$ は節点 $i,j,m$ が作る符号付き三角形面積である．次に，各成分の小行列式に
+符号 $(-1)^{r+s}$ を掛けると，余因子行列 $C$ は
+\begin{equation}
+ C=\begin{pmatrix}
+ x_jy_m-x_my_j & y_j-y_m & x_m-x_j\\
+ x_my_i-x_iy_m & y_m-y_i & x_i-x_m\\
+ x_iy_j-x_jy_i & y_i-y_j & x_j-x_i
+ \end{pmatrix}
+\end{equation}
+となる．例えば，$C_{12}$ と $C_{23}$ は
+\begin{align}
+ C_{12}&=-\det\begin{pmatrix}1&y_j\\1&y_m\end{pmatrix}
+ =-(y_m-y_j)=y_j-y_m,\\
+ C_{23}&=-\det\begin{pmatrix}1&x_i\\1&x_m\end{pmatrix}
+ =-(x_m-x_i)=x_i-x_m
+\end{align}
+であり，他の成分も同様に求められる．随伴行列は $\operatorname{adj}X=C^{\mathsf T}$
+であるから，$X^{-1}=(\det X)^{-1}\operatorname{adj}X$ より
+\begin{equation}
+ \boxed{X^{-1}=\frac{1}{2A}\begin{pmatrix}
+ x_jy_m-x_my_j & x_my_i-x_iy_m & x_iy_j-x_jy_i\\
+ y_j-y_m & y_m-y_i & y_i-y_j\\
+ x_m-x_j & x_i-x_m & x_j-x_i
+ \end{pmatrix}}
+\end{equation}
+を得る．検算として，$XX^{-1}$ の第1行を計算する．第1列との内積は
+\begin{align}
+ &x_jy_m-x_my_j+x_i(y_j-y_m)+y_i(x_m-x_j)\\
+ &\qquad=x_jy_m+x_iy_j+x_my_i-x_jy_i-x_my_j-x_iy_m=2A,
+\end{align}
+第2列との内積は
+\begin{align}
+ &(x_my_i-x_iy_m)+x_i(y_m-y_i)+y_i(x_i-x_m)=0,
+\end{align}
+第3列との内積も
+\begin{align}
+ &(x_iy_j-x_jy_i)+x_i(y_i-y_j)+y_i(x_j-x_i)=0
+\end{align}
+となる．したがって第1行は $(1,0,0)$ となり，他の行も同様に計算すると
+$XX^{-1}=I$ が確認できる．なお，三節点が一直線上では $A=0$ となるため，
+$X$ は正則でなく逆行列は存在しない．
+\end{document}

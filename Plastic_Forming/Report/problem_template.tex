@@ -1,0 +1,23 @@
+\documentclass[10.5pt,a4paper,dvipdfmx,uplatex]{article}
+\usepackage[truedimen,top=16truemm,bottom=17truemm,left=19truemm,right=19truemm]{geometry}
+\usepackage[jis2004,deluxe]{otf}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,bm}
+\usepackage{booktabs,array,float}
+\usepackage{titlesec}
+\usepackage{siunitx}
+\AtBeginDocument{\fontsize{10.5pt}{12.6pt}\selectfont}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\renewcommand{\baselinestretch}{1.02}
+\titleformat{\section}{\fontsize{12pt}{14.4pt}\selectfont\gtfamily\bfseries}{\thesection.}{0.5em}{}
+\pagestyle{plain}
+\newcommand{\reportheader}[2]{%
+\thispagestyle{empty}
+\begin{center}
+ {\fontsize{16pt}{19.2pt}\selectfont\gtfamily\bfseries 塑性加工学 課題レポート}\\[4pt]
+ {\fontsize{12pt}{14.4pt}\selectfont\gtfamily #1}\\[8pt]
+ {\fontsize{10.5pt}{12.6pt}\selectfont
+ 科目名: 塑性加工学\\[4pt]
+ 学籍番号 M243160\quad 氏名 滝田直輝}
+\end{center}}

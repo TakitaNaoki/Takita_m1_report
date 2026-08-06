@@ -1,0 +1,92 @@
+\input{../problem_template}
+\begin{document}
+\reportheader{平面応力における構成式の導出}{Problem 2}
+\small
+\section*{問題}
+スライド17に示された平面応力の式
+\begin{equation*}
+ \begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}
+ =\begin{pmatrix}
+ \dfrac{1}{E}&-\dfrac{\nu}{E}&0\\[4pt]
+ -\dfrac{\nu}{E}&\dfrac{1}{E}&0\\[4pt]
+ 0&0&\dfrac{1}{G}
+ \end{pmatrix}
+ \begin{pmatrix}\sigma_x\\\sigma_y\\\tau_{xy}\end{pmatrix},
+ \qquad
+ \varepsilon_z=-\frac{\nu}{E}(\sigma_x+\sigma_y)
+\end{equation*}
+から，スライド18の次式を導け．また，$\varepsilon_z$も求めよ．
+\begin{equation*}
+ \begin{pmatrix}\sigma_x\\\sigma_y\\\tau_{xy}\end{pmatrix}
+ =\begin{pmatrix}
+ \dfrac{E}{1-\nu^2}&\dfrac{E\nu}{1-\nu^2}&0\\[4pt]
+ \dfrac{E\nu}{1-\nu^2}&\dfrac{E}{1-\nu^2}&0\\[4pt]
+ 0&0&G
+ \end{pmatrix}
+ \begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}.
+\end{equation*}
+
+\newpage
+\section*{解答}
+平面応力状態では $\sigma_z=\tau_{yz}=\tau_{zx}=0$ であり，スライド17の面内成分は
+\begin{align}
+ E\varepsilon_x&=\sigma_x-\nu\sigma_y, \label{eq:px}\\
+ E\varepsilon_y&=-\nu\sigma_x+\sigma_y, \label{eq:py}\\
+ \gamma_{xy}&=\frac{\tau_{xy}}{G}. \label{eq:ps}
+\end{align}
+まず $\sigma_y$ を求める．式\eqref{eq:px}に $\nu$ を掛けて式\eqref{eq:py}を加えると，
+\begin{align}
+ E(\varepsilon_y+\nu\varepsilon_x)
+ &=(-\nu\sigma_x+\sigma_y)+(\nu\sigma_x-\nu^2\sigma_y)\\
+ &=(1-\nu^2)\sigma_y,
+\end{align}
+したがって
+\begin{equation}
+ \sigma_y=\frac{E}{1-\nu^2}(\nu\varepsilon_x+\varepsilon_y).
+ \label{eq:sy}
+\end{equation}
+同様に，式\eqref{eq:py}に $\nu$ を掛けて式\eqref{eq:px}を加えると，
+\begin{align}
+ E(\varepsilon_x+\nu\varepsilon_y)
+ &=(\sigma_x-\nu\sigma_y)+(-\nu^2\sigma_x+\nu\sigma_y)\\
+ &=(1-\nu^2)\sigma_x,
+\end{align}
+よって
+\begin{equation}
+ \sigma_x=\frac{E}{1-\nu^2}(\varepsilon_x+\nu\varepsilon_y).
+ \label{eq:sx}
+\end{equation}
+また，式\eqref{eq:ps}の両辺に $G$ を掛ければ
+$\tau_{xy}=G\gamma_{xy}$ となる．式\eqref{eq:sx}，\eqref{eq:sy}と合わせると，
+せん断成分 $\tau_{xy}=G\gamma_{xy}$ を合わせれば，スライド18の式
+\begin{equation}
+ \boxed{\begin{pmatrix}\sigma_x\\\sigma_y\\\tau_{xy}\end{pmatrix}
+ =\begin{pmatrix}
+ \dfrac{E}{1-\nu^2}&\dfrac{E\nu}{1-\nu^2}&0\\[5pt]
+ \dfrac{E\nu}{1-\nu^2}&\dfrac{E}{1-\nu^2}&0\\[5pt]
+ 0&0&G
+ \end{pmatrix}
+ \begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}}
+\end{equation}
+を得る．これは面内のコンプライアンス行列の逆行列
+\begin{equation}
+ \left[\frac{1}{E}\begin{pmatrix}1&-\nu\\-\nu&1\end{pmatrix}\right]^{-1}
+ =\frac{E}{1-\nu^2}\begin{pmatrix}1&\nu\\\nu&1\end{pmatrix}
+\end{equation}
+に一致する．等方弾性体では $G=E/[2(1+\nu)]$ である．
+
+次に板厚方向ひずみを求める．式\eqref{eq:sx}と\eqref{eq:sy}の和は
+\begin{align}
+ \sigma_x+\sigma_y
+ &=\frac{E}{1-\nu^2}\{(1+\nu)\varepsilon_x+(1+\nu)\varepsilon_y\}\\
+ &=\frac{E(1+\nu)}{(1-\nu)(1+\nu)}(\varepsilon_x+\varepsilon_y)\\
+ &=\frac{E}{1-\nu}(\varepsilon_x+\varepsilon_y).
+\end{align}
+これを $\varepsilon_z=-\nu(\sigma_x+\sigma_y)/E$ に代入すれば
+\begin{align}
+ \varepsilon_z&=-\frac{\nu}{E}(\sigma_x+\sigma_y)\\
+ &=-\frac{\nu}{E}\frac{E}{1-\nu}(\varepsilon_x+\varepsilon_y)\\
+ &=\boxed{-\frac{\nu}{1-\nu}(\varepsilon_x+\varepsilon_y)} .
+\end{align}
+平面応力では $\sigma_z=0$ であるが，ポアソン効果による $\varepsilon_z$ は一般に0ではない．
+\end{document}

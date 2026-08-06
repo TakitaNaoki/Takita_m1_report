@@ -1,0 +1,205 @@
+Anisotropy
+
+             Grain
+
+                Plastic deformation
+
+
+             Forging                                         Contraction
+
+                                                Elongation
+
+
+                                 Rolling
+
+                                      Properties in vertical direction
+                                         ≠ Properties in horizontal direction
+                                         ⇒ Anisotropy            Isotropy
+                                                       Rolling direction
+                                  Elongation                     Crack
+
+
+                           Rolling direction          Bulge test
+Cold rolled sheet
+                    Ductility : Rolling direction > Transverse direction
+Continuous casting and tandem rolling      For
+                                                 min
+                                                       g
+
+
+ Continuous casting          Hot rolling
+
+
+
+
+                                日本塑性加工学会編
+
+                      結晶粒が伸ばされ，結晶⽅位が
+                      特定の⽅向にそろう                            3
+Plastic anisotropy
+                            P
+              ℇ" ℇ
+                     ℓ          Tensile – test specimen
+                         ℇ!
+                                                                            R-value
+                                                     Plastic anisotropy R
+                                                                            Lankford value
+                                                      Width strain     ℇ!
+                                                  R=                 =
+                                                     Thickness strain ℇ"
+  ◦ Elongation : 15 – 20%
+
+  ◦ High R-value → High resistance to thinning
+
+  ◦ ℇ" of a thin sheet can not be measured accurately.
+       ℇ" = −(ℇ! + ℇℓ )
+                                  Rolling
+                                  direction              Sheet is formed by cold rolling
+                     0°
+                            45°
+
+
+
+
+                                                                       =
+                                                         Anisotropy in planar direction
+                      90°
+
+
+          R '° + 2R )*° + R +'°
+  R $%& =
+                   4
+             ,                                ,
+𝐹 σ- − σ. + 𝐺 σ. − σ/ , + 𝐻 σ/ − σ-
++2𝐿𝜏-. , + 2𝑀𝜏./ , + 2𝐿𝜏/- , = 1                  Hill（１９４８年）の降伏条件
+
+𝐹, 𝐺, 𝐻, 𝐿, 𝑀, 𝑁 ∶
+                                              1
+ 𝐿 = 𝑀 = 𝑁 = 3𝐹 = 3𝐺 = 3𝐻 ,              2𝐹 = ,
+                                             𝑌
+ Failure and fracture of materials
+
+      Failure       Fracture      Ductile
+                                  Brittle
+                                Internal or external cracking
+                    Buckling
+
+
+
+                                                                               Cracks
+
+
+
+(a) Necking and fracture (b) Buckling of      (c) Fracture of     (d) Cracking on
+of ductile materials     ductile materials    brittle materials   barreled surface of
+                                                                  ductile materials
+Failure and fracture of materials
+
+
+
+
+                (a) Brittle fracture in       (b) Shear fracture in
+                polycrystalline metals        ductile single crystals
+
+
+
+
+                (c) Ductile cup-and cone      (d) Complete ductile fracture
+                fracture in polycrystalline   in polycrystalline metals
+                metals
+      Sequence of events in necking and fracture of tensile-test specimen
+
+
+                                                   Void coalesce,
+              Before necking
+                                                   producing internal crack
+
+
+
+
+              Early stage of necking               Rest of cross-section begin to fail
+                                                   at periphery, by shearing
+
+
+
+                                                   Final fracture
+              Small voids begin                    cup and cone - fracture
+
+
+上記は丸棒の例，「05のおまけ.pptx」に板材の例があり，一方のせん断でないことが多く完全にカップアンドコーンにはならない．
+Deformation of soft and hard inclusions
+
+
+
+                      Matrix
+                               Inclusion
+
+
+                                            Void             Void
+
+
+
+
+    Soft inclusions                        Hard inclusions
+Cockcroft – Latham ductile fracture criterion
+
+    Cockcroft and Latham
+         ℇ!
+       > 𝜎max 𝑑ℇ = 𝐶1
+        '
+
+
+       𝜎max ∶ The maximum tensile stress attained in the specimen under axial loading
+            ℇ2 ∶ Fracture strain
+            𝐶1 ∶ Constant of a material
+Buckling of column
+                                               E ∶ Young’s modulus
+     P3                                        I ∶ Moment of inertia of cross section area
+          Euler load (Elastic deformation)
+                                               ℓ ∶ Effective length of column
+                     π, EI                                    Eπ, I         Eπ, I
+              P3 =                             P3 = 𝜎3 A = , → 𝜎3 =
+                      ℓ,                                       ℓ            Aℓ,
+                                               A ∶ Area of column
+                                             In plastic deformation,
+                                                     dσ           dσ , I
+                                                E→          𝜎3 =     π
+                                                     dℇ          dℇ    Aℓ,
+
+                             dσ                           4                     I
+          If 𝜎 = Kℇ4 ,          = nKℇ451      𝜎3 = K ℇ3       = nK ℇ3 451 π,
+                             dℇ                                                Aℓ,
+                                                              𝑛 , I
+                                                          1=    π
+                                                             ℇ3 Aℓ,
+                                                                   ,
+                                                                      I
+                                                          ℇ3 = 𝑛 π
+                                                                     Aℓ,
+         Euler load (Elastic deformation)
+𝑦   P
+          d, y   M −Py      ,y
+    𝑥          =  =    = −k
+          dx , EI   EI
+    𝛿                         P             Boundary condition ,   y = 0 𝑎𝑡 𝑥 = 0
+                                 = k,
+                              EI
+                                              0 = 𝐶1 sin 𝑘 [ 0 + 𝐶, [ 1 → 𝐶, = 0
+    P     d, y       ,y = 0
+               , + k                          y = 𝐶1 sin 𝑘𝑥
+          dx
+                                             dy
+          λ, + k , = 0 → λ＝ ± 𝑘                 = 𝐶1 𝑘 cos 𝑘𝑥 = 0
+                                             dx                          𝜋
+        y = 𝐶1 ,    sin 𝑘𝑥 + 𝐶, cos 𝑘𝑥                 cos 𝑘𝑥 = 0 → 𝑘𝑥 =
+                                                                         2
+                                                               ℓ
+                                             max. y 𝑎𝑡 𝑥 =
+                                                               2               ,
+                                                  ℓ     𝜋           𝜋        𝜋
+                                                𝑘 =         → 𝑘=         𝑘, = ,
+                                                  2     2           ℓ        ℓ
+                                                 P     𝜋,            EI ,
+                                              ∴     = , → P = ,𝜋
+                                                 EI    ℓ             ℓ
+

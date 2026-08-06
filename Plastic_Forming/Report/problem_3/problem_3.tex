@@ -1,0 +1,79 @@
+\input{../problem_template}
+\begin{document}
+\reportheader{塑性仕事による温度上昇比}{Problem 3}
+\section*{問題}
+ジロー君は，塑性仕事による発熱に及ぼす材質の影響を調べるために下記のように
+材料定数を調べた．引き続き，鋼材を1.0としたときの温度上昇比を計算せよ．ただし，
+加工エネルギは同一とする．
+\begin{table}[H]
+ \centering
+ \renewcommand{\arraystretch}{1.13}
+ \begin{tabular}{lrrc}
+  \toprule
+  材質 & 密度 [\si{kg.m^{-3}}] & 比熱 [\si{cal.g^{-1}.K^{-1}}] & 温度上昇比\\
+  \midrule
+  鋼材 & 7800 & 0.11 & 1.0\\
+  SUS304 & 7900 & 0.12 & \phantom{0.000}\\
+  アルミニウム & 2700 & 0.22 & \phantom{0.000}\\
+  マグネシウム & 1750 & 0.24 & \phantom{0.000}\\
+  銅 & 8900 & 0.09 & \phantom{0.000}\\
+  チタン & 4500 & 0.13 & \phantom{0.000}\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+材料を変えて（同じエネルギー，すなわち同じ変形抵抗で）加工すると，どれだけ温度が
+高くなるだろうか．例えば同じ変形抵抗（\SI{270}{MPa}）のJSC270（鋼），C1100（銅），
+A6061-T4（アルミニウム），1種チタンについて考える．
+
+\section*{解答}
+断熱変形を仮定すると，塑性仕事による温度上昇は
+\begin{equation}
+ \Delta T=\frac{\beta W}{\rho cV}
+\end{equation}
+で与えられる．加工エネルギー $W$，塑性仕事の熱変換率 $\beta$，体積 $V$ が同一なら，
+$\Delta T$ は体積熱容量 $\rho c$ に反比例する．鋼材を基準とした材質 $k$ の温度上昇比は
+\begin{equation}
+ R_k=\frac{\Delta T_k}{\Delta T_{\mathrm{steel}}}
+ =\frac{\rho_{\mathrm{steel}}c_{\mathrm{steel}}}{\rho_kc_k}
+ =\frac{7800\times0.11}{\rho_kc_k}=\frac{858}{\rho_kc_k}
+\end{equation}
+となる．密度の単位と比熱の単位は全材料で共通であり，分子と分母で相殺されるため，
+温度上昇比を求めるだけなら比熱をSI単位へ換算する必要はない．各材料について代入すると，
+\begin{align}
+ R_{\mathrm{steel}}&=\frac{858}{7800\times0.11}
+ =\frac{858}{858}=1.000,\\
+ R_{\mathrm{SUS304}}&=\frac{858}{7900\times0.12}
+ =\frac{858}{948}=0.9051\simeq0.905,\\
+ R_{\mathrm{Al}}&=\frac{858}{2700\times0.22}
+ =\frac{858}{594}=1.4444\simeq1.444,\\
+ R_{\mathrm{Mg}}&=\frac{858}{1750\times0.24}
+ =\frac{858}{420}=2.0429\simeq2.043,\\
+ R_{\mathrm{Cu}}&=\frac{858}{8900\times0.09}
+ =\frac{858}{801}=1.0712\simeq1.071,\\
+ R_{\mathrm{Ti}}&=\frac{858}{4500\times0.13}
+ =\frac{858}{585}=1.4667\simeq1.467.
+\end{align}
+以上の値を問題の表に記入すると，次のようになる．
+\begin{table}[H]
+ \centering
+ \caption{鋼材を1.0とした温度上昇比}
+ \renewcommand{\arraystretch}{1.18}
+ \begin{tabular}{lrrr}
+  \toprule
+  材質 & 密度 $\rho$ [\si{kg.m^{-3}}] & 比熱 $c$ [\si{cal.g^{-1}.K^{-1}}] & 温度上昇比 $R_k$\\
+  \midrule
+  鋼材 & 7800 & 0.11 & 1.000\\
+  SUS304 & 7900 & 0.12 & 0.905\\
+  アルミニウム & 2700 & 0.22 & 1.444\\
+  マグネシウム & 1750 & 0.24 & 2.043\\
+  銅 & 8900 & 0.09 & 1.071\\
+  チタン & 4500 & 0.13 & 1.467\\
+  \bottomrule
+ \end{tabular}
+\end{table}
+温度上昇比が1より大きい材料は，鋼材より同じ加工エネルギーで温度が上がりやすい．
+計算結果より，マグネシウムが最大で鋼材の約2.04倍，次いでチタンが約1.47倍，
+アルミニウムが約1.44倍，銅が約1.07倍となる．SUS304のみ1未満で，鋼材の約0.91倍である．
+これは温度上昇が $\rho c$ に反比例するためであり，体積当たりの熱容量 $\rho c$ が小さい
+材料ほど，同じ塑性仕事を受けたときの温度上昇が大きくなることを示している．
+\end{document}
