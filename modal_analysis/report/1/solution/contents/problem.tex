@@ -1,0 +1,41 @@
+\section*{課題文}
+\begingroup
+\small
+図のような重り・ばね・ダンパから構成される30自由度系を考える．質量とばね定数は
+\begin{align*}
+m_1\sim m_{10}&=1.4m_0, &m_{11}\sim m_{20}&=1.2m_0, &m_{21}\sim m_{30}&=1.0m_0,\\
+k_1\sim k_{10}&=1.2k_0, &k_{11}\sim k_{20}&=1.0k_0, &k_{21}\sim k_{30}&=0.8k_0
+\end{align*}
+ただし $m_0=1.0\ \mathrm{kg}$，$k_0=1.0\times10^5\ \mathrm{N/m}$ である．
+
+\begin{center}
+\includegraphics[width=.96\textwidth]{figures/assignment_model.png}\\[3pt]
+{\footnotesize 30自由度系}
+\end{center}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
+\setlength{\itemsep}{6pt}
+\item 減衰を無視した非減衰30自由度系の運動方程式を構築し，固有振動数(Hz)とモードベクトルを計算せよ．固有振動数は30次まであり，0Hz～100Hzの範囲に含まれる．そのうちの1次から6次の固有振動数（数値）とモードベクトル（数値とモード形状（図7.4参照））を記載せよ．なおモードベクトルは式(7.7)に基づいて正規化すること．
+
+\item 系全体の減衰特性を次のように仮定する．
+\begin{center}
+\begin{tabular}{ll}
+学生番号が偶数の場合 & 比例粘性減衰 $[c]=\beta_p[k]$（ただし $\beta_p=1\times10^{-4}$）\\[4pt]
+学籍番号が奇数の場合 & 比例ヒステリシス減衰 $[c]=(1/\omega)\beta_s[k]$\\
+&（ただし $\beta_s=5\times10^{-3}$）
+\end{tabular}
+\end{center}
+1次から6次のモード減衰比 $\zeta_i\ (i=1,\ldots,5)$ を求めよ．
+
+\item (2)の減衰特性の下で，30番目のおもりに $f_{30}(t)=F_{30}e^{j\omega t}$ の調和外力が作用する場合の，10番目，20番目，30番目のおもりの変位応答 $x_l(t)=X_l(j\omega)e^{j\omega t}\ (l=10,20,30)$ から周波数応答関数
+\[
+G_{10\_30}(j\omega)=\frac{X_{10}(j\omega)}{F_{30}},\qquad
+G_{20\_30}(j\omega)=\frac{X_{20}(j\omega)}{F_{30}},\qquad
+G_{30\_30}(j\omega)=\frac{X_{30}(j\omega)}{F_{30}}
+\]
+を求め，それらの大きさ（gain）をグラフで示せ（図7.8参照）．
+\end{enumerate}
+
+\endgroup
+\newpage

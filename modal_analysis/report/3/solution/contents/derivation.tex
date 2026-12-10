@@ -1,0 +1,114 @@
+\stepheading{1. 分系の運動方程式}
+質量$m_{10}$を半分ずつに分け，分系1を点1から10まで，分系2を点10から20までとする。
+各分系の質量行列は
+\begin{align}
+M^{(1)}&=\operatorname{diag}\left(m_1,m_2,\ldots,m_9,\frac{m_{10}}2\right),\\
+M^{(2)}&=\operatorname{diag}\left(\frac{m_{10}}2,m_{11},\ldots,m_{20}\right)
+\end{align}
+である。
+各分系の運動方程式は
+\begin{equation}
+M^{(s)}\ddot{\boldsymbol x}^{(s)}+K^{(s)}\boldsymbol x^{(s)}
+=\boldsymbol f^{(s)},\qquad s=1,2
+\end{equation}
+となる。時間依存性を$e^{\mathrm{i}\omega t}$とする調和振動を考えると，
+振動数領域では
+\begin{equation}
+\left(K^{(s)}-\omega^2M^{(s)}\right)\boldsymbol X^{(s)}
+=\boldsymbol F^{(s)}
+\end{equation}
+である。動剛性行列とコンプライアンス行列を
+\begin{equation}
+D^{(s)}=K^{(s)}-\omega^2M^{(s)},\qquad
+G^{(s)}=\left(D^{(s)}\right)^{-1}
+\end{equation}
+と置けば，変位振幅は
+\begin{equation}
+\boldsymbol X^{(s)}=G^{(s)}\boldsymbol F^{(s)}
+\label{eq:compliance}
+\end{equation}
+から求められる。
+
+\stepheading{2. 各分系の応答}
+分系1には点5の外力$F_5$と点10の結合力$F_r^{(1)}$が作用する。
+式\eqref{eq:compliance}から点10と点3の変位を取り出すと，
+\begin{equation}
+\begin{Bmatrix}X_{10}^{(1)}\\X_3\end{Bmatrix}
+=
+\begin{bmatrix}
+G_{10-5}^{(1)}&G_{10-10}^{(1)}\\
+G_{3-5}^{(1)}&G_{3-10}^{(1)}
+\end{bmatrix}
+\begin{Bmatrix}F_5\\F_r^{(1)}\end{Bmatrix}
+\label{eq:sub1}
+\end{equation}
+となる。分系2には点10の結合力$F_r^{(2)}$のみが作用するので，
+\begin{equation}
+X_{10}^{(2)}=G_{10-10}^{(2)}F_r^{(2)}
+\label{eq:sub2}
+\end{equation}
+である。
+
+\newpage
+\stepheading{3. 結合条件}
+点10の変位の連続条件と結合力のつり合いから，
+\begin{equation}
+X_{10}^{(1)}=X_{10}^{(2)}=X_{10},\qquad
+F_r^{(1)}=-F_r,\quad F_r^{(2)}=F_r
+\label{eq:coupling}
+\end{equation}
+とする。式\eqref{eq:sub1}，\eqref{eq:sub2}に代入し，結合力の項を左辺に移すと，
+\begin{align}
+X_{10}+G_{10-10}^{(1)}F_r&=G_{10-5}^{(1)}F_5,\label{eq:row1}\\
+X_{10}-G_{10-10}^{(2)}F_r&=0,\label{eq:row2}\\
+X_3+G_{3-10}^{(1)}F_r&=G_{3-5}^{(1)}F_5\label{eq:row3}
+\end{align}
+を得る。未知数を$X_{10}$，$X_3$，$F_r$の順に並べると，
+\begin{equation}
+\begin{bmatrix}
+1&0&G_{10-10}^{(1)}\\
+1&0&-G_{10-10}^{(2)}\\
+0&1&G_{3-10}^{(1)}
+\end{bmatrix}
+\begin{Bmatrix}X_{10}\\X_3\\F_r\end{Bmatrix}
+=
+\begin{Bmatrix}G_{10-5}^{(1)}\\0\\G_{3-5}^{(1)}\end{Bmatrix}F_5
+\end{equation}
+となる。
+
+\stepheading{4. 周波数応答関数}
+式\eqref{eq:row1}から式\eqref{eq:row2}を引いて$X_{10}$を消去する。
+\begin{align}
+\left(X_{10}+G_{10-10}^{(1)}F_r\right)
+-\left(X_{10}-G_{10-10}^{(2)}F_r\right)
+&=G_{10-5}^{(1)}F_5,\notag\\
+\left(G_{10-10}^{(1)}+G_{10-10}^{(2)}\right)F_r
+&=G_{10-5}^{(1)}F_5.
+\end{align}
+したがって，結合力は
+\begin{equation}
+F_r=\frac{G_{10-5}^{(1)}}{G_{10-10}^{(1)}+G_{10-10}^{(2)}}F_5
+\label{eq:force}
+\end{equation}
+となる。これを式\eqref{eq:row3}に代入すると，
+\begin{align}
+X_3&=G_{3-5}^{(1)}F_5-G_{3-10}^{(1)}F_r\notag\\
+&=\left(G_{3-5}^{(1)}
+-\frac{G_{3-10}^{(1)}G_{10-5}^{(1)}}{G_{10-10}^{(1)}+G_{10-10}^{(2)}}\right)F_5.
+\end{align}
+よって，求める周波数応答関数は
+\begin{equation}
+\boxed{\displaystyle
+\frac{X_3(\omega)}{F_5}
+=G_{3-5}^{(1)}
+-\frac{G_{3-10}^{(1)}G_{10-5}^{(1)}}
+{G_{10-10}^{(1)}+G_{10-10}^{(2)}}
+}
+\label{eq:answer}
+\end{equation}
+である。
+
+\medskip
+\begingroup
+\small
+\endgroup

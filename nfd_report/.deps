@@ -1,0 +1,19 @@
+nfd_report.dvi: \
+	cleveref.tex\
+	contents/contents.tex\
+	Makefile\
+	nfd_report.tex\
+	siunitx.tex\
+	target.mk\
+	template.tex\
+	.files
+
+nfd_report-draft.dvi: \
+	cleveref.tex\
+	contents/contents.tex\
+	Makefile\
+	nfd_report.tex\
+	siunitx.tex\
+	target.mk\
+	template.tex\
+	.files

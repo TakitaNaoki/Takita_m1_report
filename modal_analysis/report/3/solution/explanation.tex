@@ -1,0 +1,44 @@
+\documentclass[a4paper,11pt,uplatex,dvipdfmx]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[jis2004,deluxe]{otf}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr}
+\usepackage[dvipdfmx,unicode,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\hypersetup{pdftitle={モード解析特論 課題(3) 詳細解答},pdfauthor={M243160 滝田直輝}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small モード解析特論\quad 課題(3)\quad 詳細解答}
+\fancyhead[R]{\small M243160\quad 滝田直輝}
+\fancyfoot[C]{\thepage}
+\numberwithin{equation}{section}
+\newcommand{\G}[3]{G^{(#1)}_{#2-#3}(\omega)}
+\newcommand{\X}[1]{X_{#1}(\omega)}
+\newcommand{\Xs}[2]{X_{#1}^{(#2)}(\omega)}
+\newcommand{\F}{F_5(\omega)}
+\newcommand{\R}{F_r(\omega)}
+\newcommand{\Rs}[1]{F_r^{(#1)}(\omega)}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+\begin{center}
+{\Large モード解析特論\quad 課題(3)\quad 詳細解答}\\[5pt]
+{\large コンプライアンス合成法による$X_3(\omega)/F_5(\omega)$の導出}\\[7pt]
+学籍番号\ M243160\qquad 氏名\ 滝田直輝
+\end{center}
+\input{contents/detail_model.tex}
+\newpage
+\input{contents/detail_subsystems.tex}
+\newpage
+\input{contents/detail_compliance.tex}
+\newpage
+\input{contents/detail_coupling.tex}
+\newpage
+\input{contents/detail_elimination.tex}
+\newpage
+\input{contents/detail_checks.tex}
+\newpage
+\input{contents/detail_validity.tex}
+\newpage
+\input{contents/detail_explicit.tex}
+\end{document}

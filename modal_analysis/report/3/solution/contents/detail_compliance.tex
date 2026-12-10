@@ -1,0 +1,77 @@
+\section{コンプライアンスの定義と必要な応答の抽出}
+分系の節点集合を$\mathcal I_1=\{a\in\mathbb Z\mid1\le a\le10\}$，
+$\mathcal I_2=\{a\in\mathbb Z\mid10\le a\le20\}$とする。
+分系2の行列の添字も，全体系での番号10--20を用いる。
+分系の質量は両者とも点10だけが$m_{10}/2$であり，その他の点は$m_a$である。
+\begin{equation}
+M^{(s)}_{ab}=\begin{cases}
+m_{10}/2,&a=b=10,\\
+m_a,&a=b\ne10,\\
+0,&a\ne b
+\end{cases}\qquad(a,b\in\mathcal I_s).
+\end{equation}
+第2節の各係数から，分系の剛性行列は
+\begin{align}
+K^{(1)}_{ab}&=\begin{cases}
+k_a+k_{a+1},&a=b,\ 1\le a\le9,\\
+k_{10},&a=b=10,\\
+-k_{\max(a,b)},&|a-b|=1,\\
+0,&\text{それ以外}
+\end{cases}\quad(a,b\in\mathcal I_1),\\
+K^{(2)}_{ab}&=\begin{cases}
+k_{11},&a=b=10,\\
+k_a+k_{a+1},&a=b,\ 11\le a\le19,\\
+k_{20},&a=b=20,\\
+-k_{\max(a,b)},&|a-b|=1,\\
+0,&\text{それ以外}
+\end{cases}\quad(a,b\in\mathcal I_2)
+\end{align}
+と定まる。二階時間微分を$-\omega^2$に置き換え，動剛性とコンプライアンスを
+\begin{equation}
+D^{(s)}(\omega)=K^{(s)}-\omega^2M^{(s)},\qquad
+G^{(s)}(\omega)=\bigl[D^{(s)}(\omega)\bigr]^{-1}
+\label{eq:sub-compliance}
+\end{equation}
+で定義する。まず両分系の動剛性が可逆な周波数を考える。
+成分$\G{s}{a}{b}$は，点$b$の力に対する点$a$の変位を表す。
+
+\newpage
+\subsection*{振幅方程式から行列積，成分表示への移行}
+分系1のベクトルは点1から10，分系2のベクトルは点10から20の順に成分を並べる。
+各成分は$x_a^{(s)}(t)=\operatorname{Re}[X_a^{(s)}(\omega)e^{\mathrm{i}\omega t}]$により定義し，
+結合力にも$f_r^{(s)}(t)=\operatorname{Re}[F_r^{(s)}(\omega)e^{\mathrm{i}\omega t}]$を用いる。
+分系1の力の成分を$P_b^{(1)}=\delta_{b5}\F+\delta_{b,10}\Rs{1}$，
+分系2では$P_b^{(2)}=\delta_{b,10}\Rs{2}$と書く。
+$\boldsymbol P^{(s)}$はこれらを同じ節点順に並べた力ベクトルである。
+第2節の各式を周波数領域に移すと，
+\begin{align}
+M^{(s)}\bigl[-\omega^2\boldsymbol X^{(s)}\bigr]
++K^{(s)}\boldsymbol X^{(s)}&=\boldsymbol P^{(s)},\notag\\
+\bigl[K^{(s)}-\omega^2M^{(s)}\bigr]\boldsymbol X^{(s)}
+&=\boldsymbol P^{(s)},\notag\\
+D^{(s)}(\omega)\boldsymbol X^{(s)}&=\boldsymbol P^{(s)}
+\end{align}
+となる。左から$[D^{(s)}(\omega)]^{-1}$を掛ければ，
+\begin{align}
+[D^{(s)}(\omega)]^{-1}D^{(s)}(\omega)\boldsymbol X^{(s)}
+&=[D^{(s)}(\omega)]^{-1}\boldsymbol P^{(s)},\notag\\
+I\boldsymbol X^{(s)}&=G^{(s)}(\omega)\boldsymbol P^{(s)},\notag\\
+\boldsymbol X^{(s)}&=G^{(s)}(\omega)\boldsymbol P^{(s)}
+\end{align}
+を得る。行列積の第$a$成分は
+\begin{equation}
+X_a^{(s)}(\omega)=\sum_{b\in\mathcal I_s}\G{s}{a}{b}P_b^{(s)}
+\end{equation}
+である。力ベクトルの成分を代入し，和を分けて計算すると，
+\begin{align}
+\Xs{a}{1}
+&=\sum_{b=1}^{10}\G{1}{a}{b}
+\bigl(\delta_{b5}\F+\delta_{b,10}\Rs{1}\bigr)\notag\\
+&=\left[\sum_{b=1}^{10}\G{1}{a}{b}\delta_{b5}\right]\F
++\left[\sum_{b=1}^{10}\G{1}{a}{b}\delta_{b,10}\right]\Rs{1}\notag\\
+&=\G{1}{a}{5}\F+\G{1}{a}{10}\Rs{1},\quad 1\le a\le10,\label{eq:all-sub1}\\
+\Xs{a}{2}
+&=\sum_{b=10}^{20}\G{2}{a}{b}\delta_{b,10}\Rs{2}
+=\G{2}{a}{10}\Rs{2},\quad 10\le a\le20.\label{eq:all-sub2}
+\end{align}
+外力がゼロである項だけを消しており，振動モードや自由度の打切りは行っていない。

@@ -1,0 +1,342 @@
+\graphicspath{{contents/}}
+
+\section*{対象論文}
+Eric Robertson, Visrant Choudhury, Shanti Bhushan, David K. Walters,
+\textit{Validation of OpenFOAM numerical methods and turbulence models
+for incompressible bluff body flows},
+\textit{Computers \& Fluids}, Vol.123, pp.122--145, 2015,
+DOI\@: \href{https://doi.org/10.1016/j.compfluid.2015.09.010}
+{10.1016/j.compfluid.2015.09.010}.
+
+\section{はじめに}
+本レポートでは, Robertsonら\cite{robertson2015}の論文を対象として,
+豊橋技術科学大学「数値流体力学」講義で扱った無次元数評価, 離散化,
+格子収束性, 反復収束, 保存則, 乱流モデルの有効範囲という観点から,
+数値解の妥当性と限界を検討する.
+対象論文はOpenFOAM 2.0.0を用い, 後向きステップ流れ, 球まわり流れ,
+VFE-2デルタ翼まわり流れを解析し, 実験およびFLUENTとの比較により
+数値スキームと乱流モデルの性能を検証したものである.
+本研究は, 平均流れ場と積分量の再現性に重点を置いた工学的validationとして
+有用である一方, 非定常量や厳密なverificationには限界を残している.
+
+\section{対象流れの条件と捉えようとする現象}
+
+\subsection{対象流れの条件}
+対象とされる流れは, いずれも低マッハ数の非圧縮乱流剥離流である.
+後向きステップ流れでは $\Rey=3.2\times10^4$,
+球まわり流れでは $\Rey=1.0\times10^4$,
+デルタ翼では代表長さを翼弦長とした
+$\Rey=1.1\times10^6$ および $6.0\times10^6$ が用いられている%
+\cite{robertson2015}. ここで,
+\begin{equation}
+  \Rey=\frac{UL}{\nu}
+  \label{eq:reynolds}
+\end{equation}
+は慣性力と粘性力の比を表す無次元数である.
+これらの値はいずれも剥離, 再付着, 後流渦, 前縁渦崩壊が
+支配的になる高Re領域に属する.
+
+また, 本論文は非圧縮流れを対象としているため,
+\begin{equation}
+  \Mach=\frac{U}{a}<0.3
+  \label{eq:mach}
+\end{equation}
+が前提となる. この条件では密度変化は5\%未満とみなされ,
+非圧縮近似が成立する. したがって, 講義で扱った
+「低速外部流では非圧縮Navier-Stokes方程式が有効である」
+という判断基準と整合する.
+
+\subsection{捉えようとしている流体現象}
+後向きステップでは, ステップ端における境界層剥離,
+自由せん断層形成, 下壁への再付着が主要現象である.
+球まわり流れでは, 剥離後流の渦放出, 抗力係数,
+平均速度分布, 不安定周波数が評価対象となる.
+球後流ではストローハル数
+\begin{equation}
+  \Str=\frac{fD}{U}
+  \label{eq:strouhal}
+\end{equation}
+を用いることで, 渦放出周波数 $f$ を整理できる.
+代表値として $\Str\approx0.2$ とすると, 渦放出周期は
+\begin{equation}
+  T=\frac{1}{f}=\frac{D}{\Str\,U}
+  \label{eq:period}
+\end{equation}
+で与えられる. さらに渦の対流速度を $U_c\approx0.5U$ とすれば,
+渦間隔は
+\begin{equation}
+  \lambda_v=\frac{U_c}{f}\approx2.5D
+  \label{eq:vortex_spacing}
+\end{equation}
+と概算できる.
+
+デルタ翼では, 前縁から発生する主渦, 二次渦,
+高迎角条件でのvortex breakdownが主要対象である.
+空間スケールは $x/c=O(1)$, 時間スケールは $t_c\sim c/U$ とみなせる.
+これらの現象は, 自動車空力, 航空機安定性, 荷重変動,
+剥離流制御に直結するため, 工学的意義が大きい%
+\cite{robertson2015,chu1996}.
+
+\begin{table}[H]
+  \centering
+  \caption{解析対象流れの代表条件}
+  \label{tab:conditions}
+  \begin{tabular}{llll}
+    \toprule
+    解析対象 & 代表Reynolds数 & 主な流体現象 & 主な評価量 \\
+    \midrule
+    後向きステップ
+      & $3.2\times10^4$
+      & 剥離, 再付着, せん断層発達
+      & 再付着長, $C_p$, $C_f$ \\
+    球まわり流れ
+      & $1.0\times10^4$
+      & 後流渦放出, 抗力, 速度分布
+      & $C_d$, 平均速度, $\Str$ \\
+    VFE-2デルタ翼
+      & $1.1\times10^6,\ 6.0\times10^6$
+      & 前縁渦, 渦崩壊
+      & 圧力分布, 渦崩壊位置 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{支配方程式, 離散化, 境界条件}
+
+\subsection{支配方程式と乱流モデル}
+支配方程式は非圧縮Navier-Stokes方程式
+\begin{equation}
+  \nabla\cdot\bvec{u}=0,
+  \label{eq:continuity}
+\end{equation}
+\begin{equation}
+  \frac{\partial\bvec{u}}{\partial t}
+  +(\bvec{u}\cdot\nabla)\bvec{u}
+  =-\frac{1}{\rho}\nabla p+\nu\nabla^2\bvec{u}
+  \label{eq:ns}
+\end{equation}
+である\cite{robertson2015}.
+ただし高Re乱流を直接DNSするのではなく,
+RANSおよびHybrid RANS-LESが用いられている.
+乱流モデルとしては $k$-$\varepsilon$, $k$-$\omega$ SST,
+DDES, IDDESが比較されている\cite{robertson2015}.
+RANSは平均場の予測に有効である一方,
+瞬時渦構造の再現性には限界がある.
+Hybrid RANS-LESは非定常構造をより捉えやすいが,
+SGSモデリングや壁近傍格子に強く依存する.
+
+\subsection{離散化法}
+空間離散化には有限体積法が用いられている\cite{robertson2015}.
+有限体積法はセルごとの保存形を直接扱うため,
+質量保存や運動量保存を離散レベルでも追跡しやすい.
+対流項に対しては, RANSでは2次 linear upwind,
+HRLでは1次/2次 blended limited linearが
+有効とされている\cite{robertson2015}.
+講義で扱ったセルPeclet数
+\begin{equation}
+  Pe_{\mathrm{cell}}=\frac{u\Delta x}{\Gamma}
+  \label{eq:peclet}
+\end{equation}
+が大きい場合, 中心差分は分散誤差により振動しやすく,
+風上差分は数値拡散を増やす.
+本論文の推奨スキームは, その折衷を意図したものと解釈できる.
+
+時間積分については, RANSにSIMPLE, HRLにPIMPLEが用いられる%
+\cite{robertson2015}.
+また関連学位論文ではEuler, backward difference,
+Crank-Nicolsonの比較が行われ,
+2次 backward differenceが安定性と精度の妥協点として
+有効とされた\cite{choudhury2014}.
+一般に陽的手法では
+\begin{equation}
+  \mathrm{CFL}=\frac{u\Delta t}{\Delta x}\le 1
+  \label{eq:cfl}
+\end{equation}
+が安定条件の目安であるが,
+陰的要素を含む場合でも物理時間精度を考慮して
+$\Delta t$ を選ぶ必要がある.
+
+\subsection{境界条件と初期条件}
+境界条件としては, 入口で速度と乱流量のDirichlet条件,
+壁面でno-slip条件 $\bvec{u}=0$,
+出口で圧力基準または流出条件,
+対称面で対称条件が用いられる\cite{robertson2015,choudhury2014}.
+後向きステップでは入口境界層プロファイルが再付着長に影響し,
+デルタ翼ではwall functionと $y^+$ の整合が結果を左右する.
+初期条件は定常計算では最終解への影響は限定的だが,
+非定常計算では過渡応答や統計量の収束に影響する.
+
+
+
+\section{格子, 時間刻み, 計算精度の検証}
+論文では, 後向きステップに対して2Dで52k〜122k cells,
+3Dで約13M cells,
+球まわりで446k〜11M cellsの格子が用いられている%
+\cite{robertson2015}.
+関連学位論文では, 後向きステップ用に52,976, 101,270, 122,110 cellsなど
+複数格子が示され,
+$y^+<1$ と $y^+\approx10$ の違いも議論されている%
+\cite{choudhury2014}.
+
+講義で扱うGCI法では,
+自己相似な $h,2h,4h$ の3格子を用いて
+実効次数 $p$, リチャードソン外挿値 $\phi_{\mathrm{exact}}$,
+GCIを求める.
+しかし本論文では,
+「mostly monotonic convergence」および
+「integral quantityで平均5\%未満,
+local variableで最大10\%程度のgrid uncertainty」
+が示される一方,
+完全な3格子GCI表は提示されていない\cite{robertson2015}.
+よって, 格子収束の主張自体は妥当だが,
+strictなverificationとしてはやや不十分である.
+
+球まわり流れについて空間解像度を概算すると,
+\cref{eq:vortex_spacing}より $\lambda_v\approx2.5D$ である.
+渦1波長あたり10〜20点必要とすれば,
+$\Delta x\approx0.125D$〜$0.25D$ が目安となる.
+11M級格子は平均場と主要渦構造の把握には十分と考えられるが,
+周波数や位相の高精度予測にはなお限界がある.
+
+反復収束については,
+論文要約で $10^{-6}$ 級,
+学位論文で $10^{-8}$ 級の残差低下が示されており,
+反復未収束が主誤差要因である可能性は低い%
+\cite{robertson2015,choudhury2014}.
+一方で, dragとmean velocityは実験に対しておおむね5\%以内,
+FLUENTに対して6\%以内で一致したが,
+turbulent kinetic energyやinstability frequencyには
+より大きな誤差が残った\cite{robertson2015}.
+したがって, 平均量の予測精度は高いが,
+非定常量の位相精度までは保証されていない.
+
+
+
+\section{数値解の妥当性}
+数値解の妥当性は,
+保存則, 理論値との比較, 物理的整合性から判断できる.
+
+まず質量保存について, 非圧縮流れでは\cref{eq:continuity}
+が満たされるべきである.
+本研究では残差が $10^{-6}$〜$10^{-8}$ 級まで低下しているため,
+入口・出口の体積流量差は工学的には十分小さいと推定される%
+\cite{robertson2015,choudhury2014}.
+ただし, 流量差そのものが直接表で示されているわけではないため,
+この評価は残差ベースの間接評価である.
+
+運動量保存の観点では,
+後向きステップの $C_p$ と $C_f$ の分布が重要である.
+再循環域では $C_f<0$, 再付着点で $C_f=0$,
+下流で再び $C_f>0$ となることは物理的に自然であり,
+実験との比較でもこの傾向は概ね再現されている%
+\cite{choudhury2014,driver1985}.
+球まわり流れでは, 抗力係数 $C_d$ とストローハル数 $\Str$
+が主要評価量である.
+$C_d$ や平均速度分布は実験とよく一致する一方,
+周波数予測には誤差が残る\cite{robertson2015}.
+これは, 平均運動量輸送の再現には成功しているが,
+非定常渦輸送の位相精度は限定的であることを示す.
+
+物理的整合性の観点では,
+boundedな離散化により単調性を確保し,
+非物理的振動を抑えようとしている点は評価できる.
+しかし格子skewnessが大きい場合には
+$C_f$ や $C_p$ に振動が現れることが報告されており%
+\cite{choudhury2014},
+解の物理性が格子品質に強く依存することも明らかである.
+
+\section{解析手法の問題点, 有効範囲, 代替手法}
+本論文の第一の限界は, 乱流モデル依存性である.
+RANSは平均場しか保証せず,
+LES系手法もSGSモデルと壁近傍格子に依存する.
+このため, 平均圧力分布や抗力の予測には有効でも,
+渦放出周波数やvortex breakdownの瞬時位置には
+誤差が残りやすい\cite{robertson2015,choudhury2014}.
+
+第二に, 2次 upwindやlimited linearは安定だが数値拡散を伴い,
+小スケール渦を弱める.
+第三に, 計算領域が有限である以上,
+流出境界は完全な無反射境界ではなく,
+後流の反射や人工減衰の影響を完全には排除できない.
+よって, 本手法は平均流れ場の工学予測には有効であるが,
+非定常乱流構造の厳密再現には向かない.
+
+流体条件を変えた場合の有効範囲にも注意が必要である.
+Reynolds数をさらに増加させると,
+DNSに必要な自由度は
+\begin{equation}
+  N\propto \Rey^{9/4}
+  \label{eq:dns_cost}
+\end{equation}
+で増大するため, $\Rey$ を100倍にすると
+自由度は約 $10^{4.5}$ 倍に膨れ上がる.
+また, $\Mach>0.3$ では密度変化が無視できず,
+非圧縮方程式系は不適切となる.
+幾何形状が複雑化した場合には,
+高品質な構造格子の生成が困難になり,
+非構造格子やimmersed boundary法が必要になるが,
+その分だけ格子品質依存性は増大する.
+
+計算コストの面では, 並列化効率はアムダールの法則
+\begin{equation}
+  S=\frac{1}{(1-p)+p/n}
+  \label{eq:amdahl}
+\end{equation}
+に制約される.
+仮に $p=0.99$, $n=192$ とすると加速率は約66倍にとどまり,
+コア数増加に比例した高速化は得られない.
+より高精度を目指すなら,
+wall-resolved LES, DNS, 高次精度コンパクトスキーム,
+WENO, DG法などが候補になるが,
+その代償として計算コストと実装難易度は大幅に増加する.
+
+
+
+\section{結論}
+本論文は, OpenFOAMを用いた非圧縮bluff body流れ解析に対して,
+数値スキーム, 圧力速度連成法, 乱流モデルの組合せを
+体系的に検証した点で有用である.
+特に, 2次 linear upwindとSIMPLE,
+HRLに対するlimited linearとPIMPLEの有効性を示し,
+平均速度や抗力については実験と5\%程度で一致することを
+示した\cite{robertson2015}.
+一方で, GCI法による厳密な3格子評価,
+流量差の直接提示, 周波数予測の改善,
+壁近傍解像の系統的整理には不足が残る.
+したがって, 本研究の成果は平均流れ場予測に対しては信頼できるが,
+非定常渦構造や高次統計量に対しては
+限界を明示したうえで利用すべきである.
+
+\begin{thebibliography}{99}
+
+\bibitem{robertson2015}
+Robertson, E., Choudhury, V., Bhushan, S., Walters, D.K.,
+\textit{Validation of OpenFOAM numerical methods and turbulence models
+for incompressible bluff body flows},
+\textit{Computers \& Fluids}, 123, 122--145, 2015.
+DOI\@: \href{https://doi.org/10.1016/j.compfluid.2015.09.010}
+{10.1016/j.compfluid.2015.09.010}.
+
+\bibitem{choudhury2014}
+Choudhury, V.,
+\textit{A Validation Study of Openfoam for Hybrid Rans-Les Simulation
+of Incompressible Flow over a Backward Facing Step and Delta Wing},
+Mississippi State University, 2014.
+\url{https://scholarsjunction.msstate.edu/td/338/}
+
+\bibitem{chu1996}
+Chu, J., Luckring, J.M.,
+\textit{Experimental Surface Pressure Data Obtained on
+65$^\circ$ Delta Wing Across Reynolds Number and Mach Number Ranges},
+NASA TM 4645, 1996.
+\url{https://ntrs.nasa.gov/api/citations/19960020435/downloads/19960020435.pdf}
+
+\bibitem{driver1985}
+Driver, D.M., Seegmiller, H.L.,
+\textit{Features of a Reattaching Turbulent Shear Layer
+in Divergent Channel Flow},
+\textit{AIAA Journal}, 23(2), 163--171, 1985.
+
+\end{thebibliography}
+
+

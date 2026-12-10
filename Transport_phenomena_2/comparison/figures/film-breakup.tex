@@ -1,0 +1,78 @@
+% このフォルダで make -C .. を実行すると、図と比較用レポートのPDFを更新できる。
+\documentclass[dvipdfmx,border=1mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{wateredge}{HTML}{175B73}
+\definecolor{waterfill}{HTML}{BCE5ED}
+\definecolor{rim}{HTML}{5EA6B7}
+\definecolor{rubber}{HTML}{E3E5E6}
+\definecolor{ink}{HTML}{263438}
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\small\gtfamily,text=ink,
+  water/.style={draw=wateredge,fill=waterfill,line width=.75pt,line join=round},
+  tyre/.style={draw=ink!75,fill=rubber,line width=.75pt},
+  pointer/.style={draw=ink,line width=.45pt},
+  flow arrow/.style={-{Stealth[length=2mm]},draw=ink!72,line width=.75pt}
+]
+  % 左端は接地部の側面。上輪・下輪の表面が離れる位置に水の膜が張る。
+  \path[tyre] (0,1.52) -- (.60,1.52)
+    .. controls (1.49,1.52) and (2.21,2.02) .. (2.72,2.70)
+    -- (0,2.70) -- cycle;
+  \path[tyre] (0,1.52) -- (.60,1.52)
+    .. controls (1.49,1.52) and (2.21,1.02) .. (2.72,.34)
+    -- (0,.34) -- cycle;
+  \path[water] (.60,1.52)
+    .. controls (1.30,1.52) and (1.83,1.82) .. (2.11,2.07)
+    .. controls (1.93,1.77) and (1.94,1.34) .. (2.11,.97)
+    .. controls (1.80,1.24) and (1.26,1.52) .. cycle;
+  \node at (.99,2.36) {溝付き上輪};
+  \node at (1.00,.68) {平滑な下輪};
+  \draw[flow arrow] (.65,1.82) .. controls (1.24,1.85) and (1.49,1.96) .. (1.72,2.10);
+  \draw[pointer] (.62,1.49) -- (.28,1.19);
+  \fill[ink] (.62,1.52) circle (.035);
+  \node[anchor=west,font=\footnotesize\gtfamily] at (2.10,1.51) {液膜};
+  \draw[flow arrow] (2.94,1.52) -- (3.49,1.52);
+
+  % 液膜を面に垂直な方向から見る。穴の周囲の太い線が液体の集まった縁。
+  \path[water] (3.80,.85)
+    .. controls (4.62,.96) and (5.35,.60) .. (6.21,.65)
+    .. controls (6.76,.68) and (7.00,.60) .. (7.38,.52)
+    .. controls (7.00,.91) and (7.05,1.23) .. (7.25,1.48)
+    .. controls (6.97,1.81) and (7.07,2.08) .. (7.37,2.39)
+    .. controls (6.31,2.55) and (4.92,2.23) .. (3.80,2.17) -- cycle;
+  \foreach \x/\y/\a/\b/\rot in {
+    4.43/1.63/.12/.10/18,5.04/1.25/.21/.18/-12,
+    5.56/1.89/.32/.24/8,6.17/1.24/.46/.32/-13,6.55/1.94/.37/.27/20}{
+    \draw[rotate around={\rot:(\x,\y)},draw=rim,fill=white,line width=1.35pt]
+      (\x,\y) ellipse[x radius=\a cm,y radius=\b cm];
+  }
+  \draw[flow arrow] (7.69,1.52) -- (8.25,1.52);
+
+  % 飛散方向を横切る，くびれのある弓形の液糸。
+  \path[water] (9.07,2.60)
+    .. controls (8.85,2.54) and (9.01,2.32) .. (9.19,2.23)
+    .. controls (9.40,2.10) and (9.42,2.03) .. (9.42,1.93)
+    .. controls (9.42,1.82) and (9.32,1.76) .. (9.32,1.53)
+    .. controls (9.32,1.35) and (9.43,1.28) .. (9.42,1.17)
+    .. controls (9.40,1.03) and (9.21,.99) .. (9.09,.86)
+    .. controls (8.82,.61) and (9.03,.39) .. (9.24,.52)
+    .. controls (9.53,.71) and (9.34,.95) .. (9.47,1.14)
+    .. controls (9.55,1.23) and (9.74,1.27) .. (9.76,1.50)
+    .. controls (9.78,1.75) and (9.57,1.83) .. (9.49,1.95)
+    .. controls (9.42,2.07) and (9.48,2.29) .. (9.34,2.45)
+    .. controls (9.24,2.58) and (9.16,2.63) .. cycle;
+  \draw[pointer] (9.48,1.97) -- (9.95,2.27) -- (10.14,2.27);
+  \node[anchor=west,inner sep=1pt,font=\footnotesize\gtfamily] at (10.16,2.27) {くびれ};
+  \draw[flow arrow] (10.76,1.52) -- (11.37,1.52);
+
+  % 液糸の分裂後。同じ投影方向で独立した液滴を描く。
+  \foreach \x/\y/\r in {12.35/2.34/.245,12.78/1.55/.29,12.43/.74/.225}{
+    \draw[water] (\x,\y) circle (\r);
+  }
+  \node at (1.35,-.03) {接地部後端};
+  \node at (5.58,-.03) {液膜に開いた穴と縁};
+  \node at (9.52,-.03) {液糸};
+  \node at (12.58,-.03) {分離した液滴};
+\end{tikzpicture}
+\end{document}

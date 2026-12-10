@@ -1,0 +1,207 @@
+\documentclass[a4paper,11pt,uplatex,dvipdfmx]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[jis2004,deluxe]{otf}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr}
+\usepackage[dvipdfmx,unicode,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\hypersetup{pdftitle={モード解析特論 課題(4)},pdfauthor={滝田直輝}}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small モード解析特論\quad 課題(4)}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\newcommand{\stepheading}[1]{\par\addvspace{7pt}\noindent\textbf{#1}\par\nobreak}
+\newcommand{\problemtext}[1]{\begin{quote}\small\setlength{\parskip}{3pt}#1\end{quote}}
+\renewcommand{\tablename}{表}
+\begin{document}
+\begin{center}
+{\Large モード解析特論\quad 課題(4)}\\[4pt]
+{\large 拘束モード型モード合成法による固有振動数の計算}\\[5pt]
+学籍番号\ 243160\qquad 氏名\ 滝田直輝
+\end{center}
+
+\stepheading{(1) 問題}
+\problemtext{図(a)の運動方程式を構築し，固有振動数(Hz)を計算せよ．
+固有振動数は20次まであり，0 Hz～100 Hzの範囲に含まれる．}
+\stepheading{解答}
+図(a)の質点$j$の右向き変位を$x_j$とする．左端は固定されているので$x_0=0$とし，
+ばね$k_j$は点$j-1$と点$j$を結ぶものとする．質量$m_j$とばね定数$k_j$は
+\[
+ (m_j,k_j)=
+ \begin{cases}
+ (1.4\,\mathrm{kg},\,1.2\times10^5\,\mathrm{N/m}) & (1\leq j\leq 10),\\
+ (1.2\,\mathrm{kg},\,1.0\times10^5\,\mathrm{N/m}) & (11\leq j\leq 20)
+ \end{cases}
+\]
+である．質点1から19には左右のばねが作用し，右端の質点20には左側のばねのみが作用する．よって，
+\begin{align}
+ m_j\ddot{x}_j+k_j(x_j-x_{j-1})-k_{j+1}(x_{j+1}-x_j)&=0
+ &&(1\leq j\leq19),\\
+ m_{20}\ddot{x}_{20}+k_{20}(x_{20}-x_{19})&=0
+\end{align}
+となる．$\boldsymbol{x}=(x_1,\ldots,x_{20})^{\mathsf T}$とすると，
+\begin{equation}
+ M\ddot{\boldsymbol{x}}+K\boldsymbol{x}=\boldsymbol{0},\qquad
+ M=\operatorname{diag}(m_1,\ldots,m_{20})
+\end{equation}
+であり，$K$の非零成分は
+\[
+ K_{jj}=k_j+k_{j+1},\quad
+ K_{j,j+1}=K_{j+1,j}=-k_{j+1}\quad(1\leq j\leq19),\qquad K_{20,20}=k_{20}
+\]
+である．$\boldsymbol{x}=\boldsymbol{\phi}e^{\mathrm{i}\omega t}$を代入して
+\begin{equation}
+ K\boldsymbol{\phi}=\omega^2 M\boldsymbol{\phi},\qquad f=\frac{\omega}{2\pi}
+ \label{eq:full}
+\end{equation}
+を得る．式\eqref{eq:full}を解き，固有振動数を小さい順に並べると表\ref{tab:exact}のようになる．
+\begin{table}[h!]
+\centering\small
+\caption{全系の固有振動数}
+\label{tab:exact}
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr@{\qquad}rr}
+\toprule
+次数 & $f$ [Hz] & 次数 & $f$ [Hz] & 次数 & $f$ [Hz] & 次数 & $f$ [Hz]\\
+\midrule
+1 & 3.72634 & 6 & 37.58931 & 11 & 66.71141 & 16 & 85.52638 \\
+2 & 10.40154 & 7 & 44.30081 & 12 & 71.07224 & 17 & 88.10190 \\
+3 & 17.77066 & 8 & 50.01244 & 13 & 75.69322 & 18 & 89.87995 \\
+4 & 24.28182 & 9 & 56.16375 & 14 & 79.22076 & 19 & 91.11399 \\
+5 & 31.40210 & 10 & 61.26077 & 15 & 82.88957 & 20 & 92.38833 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+1次は$3.72634\,\mathrm{Hz}$，20次は$92.38833\,\mathrm{Hz}$であり，
+20個とも$0$～$100\,\mathrm{Hz}$に入った．
+
+\newpage
+\stepheading{(2) 問題}
+\problemtext{図(b)，(c)に示されるように全系を二つの分系に分割する．
+部分構造合成法（拘束モード型モード合成法）を用いて自由度を縮小した運動方程式に対して
+固有振動数を計算し，厳密解（(1)の結果）と比較，考察せよ．\par
+分系1（全自由度10：内部領域9自由度，結合領域1自由度）\par
+分系2（全自由度11：内部領域10自由度，結合領域1自由度）\par
+(2a) 学生番号が偶数の場合：内部領域の自由度を以下のように縮小する．\par
+パターン1（分系1：9自由度＋分系2：10自由度）\par
+パターン2（分系1：7自由度＋分系2：6自由度）\par
+パターン3（分系1：5自由度＋分系2：3自由度）}
+\stepheading{解答}
+\stepheading{1. 分系の構成}
+図(b)，(c)のように質点10で分ける．分系1はばね$k_1$～$k_{10}$，分系2はばね$k_{11}$～$k_{20}$を含む．
+質点10の質量は$0.7\,\mathrm{kg}$ずつに分ける．内部変位を
+$\boldsymbol{x}_{e1}=(x_1,\ldots,x_9)^{\mathsf T}$，
+$\boldsymbol{x}_{e2}=(x_{11},\ldots,x_{20})^{\mathsf T}$とし，
+結合変位を$x_{10}^{(1)}=x_{10}^{(2)}=x_c$とする．
+結合点に作用する力は分系間で逆向きなので，両分系の結合点の式を加えると相殺する．
+
+\stepheading{2. 拘束モードと結合点変位による変形}
+各分系の行列を内部$e$と結合点$c$に分ける．
+まず結合点を固定し，分系$s$の内部領域について
+\begin{equation}
+ K_{ee}^{(s)}\boldsymbol{\phi}^{(s)}_r
+ =\lambda^{(s)}_r M_{ee}^{(s)}\boldsymbol{\phi}^{(s)}_r\qquad(s=1,2)
+\end{equation}
+を解く．固有値の小さい順に$p_s$個を採用し，質量正規化したモードを列に並べた行列を$\Phi_s$とする．
+
+次に結合点に単位変位$x_c=1$を与える．内部の静的なつり合いは
+\begin{equation}
+ K_{ee}^{(s)}\boldsymbol{\psi}_s=-K_{ec}^{(s)}
+\end{equation}
+となる．分系1では，固定端と結合点の間の10本のばねが同じだけ伸びる．
+分系2では右端が自由で，すべての質点が結合点と同じだけ変位すればばねは伸びない．したがって，
+\[
+ \boldsymbol{\psi}_1=(0.1,0.2,\ldots,0.9)^{\mathsf T},\qquad
+ \boldsymbol{\psi}_2=(1,1,\ldots,1)^{\mathsf T}
+\]
+となる．
+
+\stepheading{3. 分系の合成と固有値計算}
+内部変位を$\boldsymbol{x}_{es}\simeq\Phi_s\boldsymbol{\eta}_s+\boldsymbol{\psi}_s x_c$と置くと，
+\begin{equation}
+ \boldsymbol{x}\simeq T\boldsymbol{q},\qquad
+ T=
+ \begin{bmatrix}
+ \Phi_1&0&\boldsymbol{\psi}_1\\
+ 0&0&1\\
+ 0&\Phi_2&\boldsymbol{\psi}_2
+ \end{bmatrix},\qquad
+ \boldsymbol{q}=
+ \begin{bmatrix}\boldsymbol{\eta}_1\\\boldsymbol{\eta}_2\\x_c\end{bmatrix}
+\end{equation}
+となる．これを全系の運動方程式に代入し，左から$T^{\mathsf T}$を掛ける．
+\begin{equation}
+ M_r\ddot{\boldsymbol{q}}+K_r\boldsymbol{q}=\boldsymbol{0},\qquad
+ M_r=T^{\mathsf T}MT,\qquad K_r=T^{\mathsf T}KT .
+ \label{eq:reduced}
+\end{equation}
+$M_r$では，モード座標と$x_c$の間の連成項を残した．
+式\eqref{eq:reduced}から$K_r\boldsymbol{v}=\omega_r^2M_r\boldsymbol{v}$を解き，
+$f_r=\omega_r/(2\pi)$を求める．
+\newpage
+\stepheading{4. 固有振動数の比較}
+学籍番号は偶数なので，採用モード数は課題(2a)を選択した.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+パターン & 分系1 $p_1$ & 分系2 $p_2$ & 合成後の自由度 $p_1+p_2+1$\\
+\midrule
+1 & 9 & 10 & 20\\
+2 & 7 & 6 & 14\\
+3 & 5 & 3 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+固有振動数を小さい順に並べ，(1)の直接解$f_j$に対する相対誤差を
+$\varepsilon_j=100(f_{r,j}-f_j)/f_j$とした．
+
+\begin{table}[h!]
+\centering\small
+\caption{全系の直接解と各パターンの固有振動数の比較．$f$はHz，$\varepsilon$は\%．}
+\label{tab:f}
+\begin{tabular}{rrrrrrrr}\toprule
+ & 直接解 & \multicolumn{2}{c}{パターン1} & \multicolumn{2}{c}{パターン2} & \multicolumn{2}{c}{パターン3}\\
+次数$j$ & $f_j$ & $f_{r,j}$ & $\varepsilon_j$ & $f_{r,j}$ & $\varepsilon_j$ & $f_{r,j}$ & $\varepsilon_j$\\
+\midrule
+1 & 3.72634 & 3.72634 & 0.0000 & 3.72635 & 0.0002 & 3.72647 & 0.0034 \\
+2 & 10.40154 & 10.40154 & 0.0000 & 10.40175 & 0.0020 & 10.40499 & 0.0332 \\
+3 & 17.77066 & 17.77066 & 0.0000 & 17.77137 & 0.0040 & 17.78303 & 0.0696 \\
+4 & 24.28182 & 24.28182 & 0.0000 & 24.28519 & 0.0139 & 24.34624 & 0.2653 \\
+5 & 31.40210 & 31.40210 & 0.0000 & 31.40541 & 0.0105 & 31.47666 & 0.2374 \\
+6 & 37.58931 & 37.58931 & 0.0000 & 37.60589 & 0.0441 & 38.14191 & 1.4701 \\
+7 & 44.30081 & 44.30081 & 0.0000 & 44.30865 & 0.0177 & 47.99022 & 8.3281 \\
+8 & 50.01244 & 50.01244 & 0.0000 & 50.06829 & 0.1117 & 58.64078 & 17.2524 \\
+9 & 56.16375 & 56.16375 & 0.0000 & 56.17700 & 0.0236 & 68.83235 & 22.5566 \\
+10 & 61.26077 & 61.26077 & 0.0000 & 61.43086 & 0.2777 & -- & -- \\
+11 & 66.71141 & 66.71141 & 0.0000 & 66.72923 & 0.0267 & -- & -- \\
+12 & 71.07224 & 71.07224 & 0.0000 & 71.84795 & 1.0914 & -- & -- \\
+13 & 75.69322 & 75.69322 & 0.0000 & 78.66306 & 3.9235 & -- & -- \\
+14 & 79.22076 & 79.22076 & 0.0000 & 84.96927 & 7.2563 & -- & -- \\
+15 & 82.88957 & 82.88957 & 0.0000 & -- & -- & -- & -- \\
+16 & 85.52638 & 85.52638 & 0.0000 & -- & -- & -- & -- \\
+17 & 88.10190 & 88.10190 & 0.0000 & -- & -- & -- & -- \\
+18 & 89.87995 & 89.87995 & 0.0000 & -- & -- & -- & -- \\
+19 & 91.11399 & 91.11399 & 0.0000 & -- & -- & -- & -- \\
+20 & 92.38833 & 92.38833 & 0.0000 & -- & -- & -- & -- \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+パターン1では全20次の振動数が丸め誤差の範囲で一致した．
+全内部モードを残すと$\Phi_1$，$\Phi_2$はいずれも正則であり，
+$x_c$を与えれば$\boldsymbol{x}_{es}-\boldsymbol{\psi}_s x_c$から
+$\boldsymbol{\eta}_s$が一意に求まる．したがって式\eqref{eq:reduced}は
+20自由度のままの座標変換であり，固有振動数は変わらない．
+
+パターン2では1～11次の誤差は$0.28\%$以下であったが，14次では$7.26\%$となった．
+パターン3では1～5次の誤差は$0.27\%$以下であったが，
+6次で$1.47\%$，9次で$22.56\%$となった．
+内部モードを減らすと，高次の全系モードの変形を表しきれなくなると考えられる．
+今回の結果では，5次までを比べるならパターン3で十分小さい誤差に収まるが，
+11次までを比べる場合は，内部モードを13個残すパターン2の方が適していると考える．
+\end{document}
+

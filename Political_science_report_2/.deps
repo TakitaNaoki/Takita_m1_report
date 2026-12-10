@@ -1,0 +1,17 @@
+Political_science_report_2.dvi: \
+	cleveref.tex\
+	Makefile\
+	Political_science_report_2.tex\
+	siunitx.tex\
+	target.mk\
+	template.tex\
+	.files
+
+Political_science_report_2-draft.dvi: \
+	cleveref.tex\
+	Makefile\
+	Political_science_report_2.tex\
+	siunitx.tex\
+	target.mk\
+	template.tex\
+	.files

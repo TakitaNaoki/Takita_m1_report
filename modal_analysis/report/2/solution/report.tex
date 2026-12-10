@@ -1,0 +1,180 @@
+\documentclass[a4paper,11pt,uplatex,dvipdfmx]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[jis2004,deluxe]{otf}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr}
+\usepackage[dvipdfmx,colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{1em}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small モード解析特論　課題(2)}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\input{data/tables.tex}
+\begin{document}
+\begin{center}
+{\LARGE モード解析特論　課題(2)}\\[6pt]
+{\large モード打切りと剰余コンプライアンスによる周波数応答の近似}\\[8pt]
+学籍番号\ M243160\quad 氏名\ 滝田直輝
+\end{center}
+\input{problem.tex}
+\section*{1. 解析対象および目的}
+本報告では，モード打切りが周波数応答関数の近似精度に及ぼす影響と，
+剰余コンプライアンスによる補正の有効性を検討する。
+解析対象は，課題(1)と同じ左端固定・右端自由の30自由度直列ばね質量系である。
+質点$i$の質量$m_i$と，節点$i-1$，$i$を結ぶばねの定数$k_i$は次の通りである。
+\begin{center}
+\begin{tabular}{crr}\toprule 節点・ばね番号 & $m_i$ [kg] & $k_i$ [N/m]\\\midrule
+1--10 & 1.4 & $1.2\times10^5$\\
+11--20 & 1.2 & $1.0\times10^5$\\
+21--30 & 1.0 & $0.8\times10^5$\\\bottomrule
+\end{tabular}
+\end{center}
+$M=\operatorname{diag}(m_i)$，$K=B^{\mathsf T}\operatorname{diag}(k_i)B$とする。
+ここで$(Bx)_1=x_1$，$(Bx)_i=x_i-x_{i-1}$である。
+減衰特性には，課題(1)と同じ比例粘性減衰を与え，運動方程式を
+\begin{equation}
+M\ddot x+C\dot x+Kx=F,\qquad C=\beta K,\quad \beta=10^{-4}\ \mathrm{s}
+\end{equation}
+とする。調和応答の時間依存性を$e^{j\omega t}$とし，質点30を加振点および観測点とする
+周波数応答関数$G_{30,30}(j\omega)=X_{30}/F_{30}$のゲインを
+$0\le f\le30$ Hzの範囲で評価した。
+
+固有値問題$K\phi_r=\omega_r^2M\phi_r$を解き，
+$\phi_r^{\mathsf T}M\phi_s=\delta_{rs}$と質量正規化した。
+モード減衰比は$\zeta_r=\beta\omega_r/2$である。
+\begin{center}
+\begin{tabular}{rrr}\toprule 次数$r$ & 固有振動数$f_r$ [Hz] & 減衰比$\zeta_r$\\\midrule
+\FrequencyRows
+\bottomrule\end{tabular}
+\end{center}
+対象帯域には1次から6次までの固有振動数が含まれる。
+以下では，全30モードを用いた解を厳密解とし，1次～6次および1次～15次を
+用いた打切り解と，それぞれに剰余コンプライアンスを加えた補正解の計4条件を比較する。
+
+\newpage
+\section*{2. 解析方法}
+全モードによる厳密解と$q$次までの打切り解は，それぞれ
+\begin{align}
+G_{\mathrm{ex}}(j\omega)&=\sum_{r=1}^{30}
+\frac{\phi_{30,r}^{\,2}}{\omega_r^2-\omega^2+j\beta\omega\omega_r^2},\\
+G_q(j\omega)&=\sum_{r=1}^{q}
+\frac{\phi_{30,r}^{\,2}}{\omega_r^2-\omega^2+j2\zeta_r\omega_r\omega}
+\end{align}
+である。講義資料の式(10.23)に従い，$\Phi_q=[\phi_1,\ldots,\phi_q]$から
+\begin{equation}
+R_q=[Z]^{-1}=K^{-1}(I-M\Phi_q\Phi_q^{\mathsf T})
+=K^{-1}-\sum_{r=1}^{q}\frac{\phi_r\phi_r^{\mathsf T}}{\omega_r^2}
+\end{equation}
+を計算する。補正する成分を$h_q=(R_q)_{30,30}$とすれば，
+\begin{equation}
+G_{q+R}(j\omega)=G_q(j\omega)+h_q,\qquad
+h_q=\sum_{r=q+1}^{30}\frac{\phi_{30,r}^{\,2}}{\omega_r^2}
+\end{equation}
+となる。数値計算では逆行列を明示的に求めず，
+$KR_q=I-M\Phi_q\Phi_q^{\mathsf T}$を解いて剰余コンプライアンス行列を求めた。
+得られた$h_q$は，式(5)の高次モード和による値と一致した。
+採用モードの応答には粘性減衰を考慮し，省略モードの寄与は実定数$h_q$で近似した。
+したがって，補正解においても省略モードの慣性および減衰に伴う周波数依存性は残存誤差となる。
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$q$ & $h_q$ [m/N] & 静的応答に占める割合[\%] & $f_{q+1}$ [Hz] & $30/f_{q+1}$\\\midrule
+\ResidualRows
+\bottomrule\end{tabular}
+\end{center}
+表の指数表記$ae-b$は$a\times10^{-b}$を意味する。
+静的コンプライアンスは直列ばねの性質から
+\begin{equation}
+G_{\mathrm{ex}}(0)=(K^{-1})_{30,30}=\sum_{i=1}^{30}\frac1{k_i}
+=3.08333333\times10^{-4}\ \mathrm{m/N}
+\end{equation}
+である。補正解はこの値を丸め誤差の範囲で再現する。
+全モード解は動剛性行列$K-\omega^2M+j\omega C$を直接解いた結果とも比較した。
+0--30 Hzの101点と6個の固有振動数における最大複素相対誤差は
+$1.58\times10^{-11}$であり，一致を確認した。
+
+周波数刻みは基本$0.0005$ Hzとし，各固有振動数の前後$0.05$ Hzを
+$0.00005$ Hz刻みで追加した。各固有振動数も含む計72,007点で評価した。
+以下の最大誤差はこの離散評価点上の値である。
+
+\newpage
+\section*{3. 周波数応答の比較}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/comparison.pdf}
+\end{center}
+\noindent 図1　各近似解と厳密解のゲイン。黒実線は全30モードによる厳密解，
+色付き破線は各条件の近似解を示す。縦軸は対数目盛である。
+
+条件(1)の1次～6次による打切り解では，帯域内の共振に対応する応答は
+概ね再現されるものの，反共振付近および帯域上端で厳密解との差が認められる。
+この差は，7次以上のモードが対象帯域内でも有限の応答成分を持つことによる。
+
+条件(2)では，剰余コンプライアンスの導入により低周波域の応答が改善される。
+一方，帯域上端には依然として差が残る。最初に省略する7次モードの
+固有振動数は30.282456 Hzであり，帯域上端に近接している。
+
+条件(3)では，7次～15次の動的寄与が加わることで，条件(1)に比べて
+帯域全体の一致が向上する。ただし，16次以上の寄与が欠落するため，
+反共振付近にはなお差が生じる。
+
+条件(4)の補正解は図示した範囲で厳密解とほぼ重なっており，
+採用モード数の増加と剰余補正の併用による精度向上が確認できる。
+
+\newpage
+\section*{4. 近似誤差の定量評価}
+各条件の精度を比較するため，ゲインの相対誤差$e(f)$と，
+帯域全体に対する二乗平均平方根誤差$e_{\mathrm{RMS}}$を
+\begin{equation}
+e(f)=100\frac{\bigl||G_{\mathrm{app}}|-|G_{\mathrm{ex}}|\bigr|}{|G_{\mathrm{ex}}|},
+\qquad e_{\mathrm{RMS}}=\sqrt{\frac1{30}\int_0^{30}e(f)^2\,df}
+\end{equation}
+で定義する。積分は非等間隔評価点に対して台形則で計算した。
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+条件 & $e(0)$ [\%] & $e(30)$ [\%] & 最大$e$ [\%] & その$f$ [Hz] & $e_{\mathrm{RMS}}$ [\%]\\\midrule
+\MetricRows
+\bottomrule\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=.96\textwidth]{figures/errors.pdf}
+\end{center}
+\noindent 図2　ゲインの相対誤差。上段は線形目盛，下段は対数目盛で示す。
+補正解の0 Hzにおける誤差は丸め誤差程度であり，対数表示では表示下限を設けた。
+
+誤差は反共振付近で増大した。反共振ではモード間の応答が相殺され，
+厳密解のゲインが小さくなるため，省略モードによるわずかな応答差も
+大きな相対誤差として現れる。したがって，最大相対誤差は共振ピークの
+再現精度のみを表す指標ではなく，反共振を含む帯域全体の評価指標として解釈する。
+
+\newpage
+\section*{5. 考察と結論}
+剰余補正を行わない条件(1)と(3)を比較すると，採用モード数を6から15へ増やすことで，
+最大ゲイン相対誤差は
+1104.80\%から92.87\%，二乗平均平方根誤差は122.73\%から7.23\%へ低下した。
+30 Hzでの誤差も70.48\%から1.15\%へ低下する。
+帯域外のモードも対象帯域の応答に寄与し，特に反共振位置とgainを左右する。
+
+条件(1)に剰余コンプライアンスを加えた条件(2)では，
+最大誤差は456.01\%，二乗平均平方根誤差は64.82\%まで低下した。
+ただし30 Hzの誤差は70.48\%から82.51\%へ増加した。
+この結果は，静的コンプライアンスの一致のみでは，帯域全体での誤差低減を
+保証できないことを示している。省略した$r$次モードの寄与は
+\begin{equation}
+\frac{\phi_{30,r}^{\,2}}{\omega_r^2}
+\frac{1}{1-(\omega/\omega_r)^2+j\beta\omega}
+\end{equation}
+である。7次では30 Hzにおいて$\omega/\omega_7=0.9907$であり，
+この分母を1とみなす静的近似は成立しにくい。実際の高次応答の
+周波数依存性が強く，剰余定数だけでは再現できない。
+また，ゲインは各モードの複素応答を加算した後の絶対値である。
+このため，実定数による補正が各周波数でゲイン誤差を単調に減少させるとは限らない。
+
+一方，15モードの場合，最初に省略する16次の固有振動数は65.647422 Hzで，
+$30/f_{16}=0.4570$となる。6モードの場合より省略モードを静的に扱いやすく，
+剰余コンプライアンスを加えると最大誤差は2.6622\%，
+二乗平均平方根誤差は0.6205\%，30 Hzの誤差は0.2246\%となった。
+補正前に対する最大誤差の低減倍率は約34.9倍である。
+
+以上より，本解析条件では，1次～15次のモードに剰余コンプライアンスを加える
+条件(4)が最も高い精度を示し，評価点上の最大ゲイン相対誤差は2.6622\%となった。
+対象帯域内のモードをすべて採用しても，帯域外に近接するモードの動的寄与を
+無視した場合には大きな誤差が生じる。一方，近接する帯域外モードを含めて
+打切り次数を十分に高くし，残る高次モードの静的寄与を剰余項で補えば，
+帯域内の応答を少数のモードで精度よく近似できることが確認された。
+\end{document}

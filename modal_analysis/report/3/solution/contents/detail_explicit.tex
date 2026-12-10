@@ -1,0 +1,123 @@
+\section{補足：質量・ばね定数による厳密表示}
+課題では$G^{(s)}$の具体形は不要とされているが，
+ここでは全体系の直接解を質量とばね定数だけで表し，合成式の意味を補う。
+全体系の動剛性の対角要素を
+\begin{equation}
+d_j(\omega)=\begin{cases}
+k_j+k_{j+1}-m_j\omega^2,&1\le j\le19,\\
+k_{20}-m_{20}\omega^2,&j=20
+\end{cases}
+\end{equation}
+とする。非対角の非零要素は$D_{j-1,j}=D_{j,j-1}=-k_j$（$2\le j\le20$）である。
+先頭から$j$点を取った主小行列の行列式を$\theta_j(\omega)$，
+末尾までの$j$--20点を取ったものを$\psi_j(\omega)$と定義する。
+空行列の行列式を1とする約束の下で，三重対角行列の端の行を展開すると
+\begin{align}
+\theta_0&=1,\qquad\theta_1=d_1,\notag\\
+\theta_j&=d_j\theta_{j-1}-(-k_j)^2\theta_{j-2}
+=d_j\theta_{j-1}-k_j^2\theta_{j-2},\quad2\le j\le20,\label{eq:theta}\\
+\psi_{21}&=1,\qquad\psi_{20}=d_{20},\notag\\
+\psi_j&=d_j\psi_{j+1}-(-k_{j+1})^2\psi_{j+2}
+=d_j\psi_{j+1}-k_{j+1}^2\psi_{j+2},\quad1\le j\le19\label{eq:psi}
+\end{align}
+を得る。ここで各$d,\theta,\psi$は同じ$\omega$の関数である。
+この漸化式は全成分を含む厳密な定義であり，$\theta_{20}=\det D$である。
+
+負号が生じる過程も確認する。先頭$j$点の主小行列を$A_j=D_{1:j,1:j}$とする。
+その最終行の非零成分は$-k_j$と$d_j$だけなので，ラプラス展開により
+\begin{align}
+\theta_j
+&=d_j\theta_{j-1}
++(-k_j)(-1)^{j+(j-1)}\det (A_j)_{\widehat j,\widehat{j-1}}\notag\\
+&=d_j\theta_{j-1}+k_j\det (A_j)_{\widehat j,\widehat{j-1}}
+\end{align}
+となる。この削除小行列の最終列には，最終行に$-k_j$だけが残る。
+再びその列で展開すれば
+\begin{equation}
+\det (A_j)_{\widehat j,\widehat{j-1}}
+=(-k_j)(-1)^{(j-1)+(j-1)}\theta_{j-2}=-k_j\theta_{j-2}
+\end{equation}
+であり，代入すると$\theta_j=d_j\theta_{j-1}-k_j^2\theta_{j-2}$となる。
+後退側の主小行列$B_j=D_{j:20,j:20}$を先頭行で展開する場合も，
+局所添字で第1行・第2列を削除した小行列の先頭列には$-k_{j+1}$だけが残る。
+\begin{align}
+\det (B_j)_{\widehat1,\widehat2}&=-k_{j+1}\psi_{j+2},\\
+\psi_j&=d_j\psi_{j+1}+(-k_{j+1})(-1)^{1+2}
+\det (B_j)_{\widehat1,\widehat2}\notag\\
+&=d_j\psi_{j+1}-k_{j+1}^2\psi_{j+2}.
+\end{align}
+これで前進・後退の両漸化式の係数と符号が確認できる。
+
+\newpage
+\subsection*{$(3,5)$成分の余因子を具体的に計算する}
+逆行列の$(3,5)$成分は，$D$の第5行・第3列を削除した小行列$D_{\widehat5,\widehat3}$を用いて
+\begin{equation}
+(D^{-1})_{3,5}
+=\frac{\operatorname{cof}_{5,3}(D)}{\det D}
+=\frac{(-1)^{5+3}\det D_{\widehat5,\widehat3}}{\theta_{20}}
+\end{equation}
+となる。残った行を$(1,2)$，$(3,4)$，$(6,\ldots,20)$，
+列を$(1,2)$，$(4,5)$，$(6,\ldots,20)$の三群に分ければ，
+\begin{equation}
+D_{\widehat5,\widehat3}=
+\begin{bmatrix}
+D_{1:2,1:2}&0&0\\
+U&\begin{matrix}-k_4&0\\d_4&-k_5\end{matrix}&0\\
+0&V&D_{6:20,6:20}
+\end{bmatrix},\qquad
+U=\begin{bmatrix}0&-k_3\\0&0\end{bmatrix}.
+\end{equation}
+$V$は15行2列で，$V_{1,2}=-k_6$，その他の成分は0である。
+ブロック下三角行列の行列式は対角ブロックの行列式の積なので，
+\begin{equation}
+\det D_{\widehat5,\widehat3}
+=\theta_2(-k_4)(-k_5)\psi_6
+=k_4k_5\theta_2\psi_6.
+\end{equation}
+したがって，$\theta_2=d_1d_2-k_2^2$を代入すると，もう一つの厳密表示は
+\begin{equation}
+\boxed{\displaystyle
+H_{3,5}(\omega)
+=\frac{k_4k_5\,[d_1(\omega)d_2(\omega)-k_2^2]\,\psi_6(\omega)}{\theta_{20}(\omega)}}.
+\label{eq:explicit-h}
+\end{equation}
+式\eqref{eq:theta}，\eqref{eq:psi}によってすべての質量・ばね定数が含まれる。
+第7節の同値性により，この式とコンプライアンス合成式\eqref{eq:detail-final}は同じ関数である。
+
+\newpage
+\section{数値による補助的な確認}
+課題では質量・ばね定数の数値が指定されていない。
+以下は導出の確認だけに使う任意の値であり，課題条件として追加するものではない。
+\begin{equation}
+m_j=0.8+\frac{0.8(j-1)}{19}\ \mathrm{kg},\qquad
+k_j=70000+\frac{60000(j-1)}{19}\ \mathrm{N/m},\quad1\le j\le20.
+\end{equation}
+周波数$f=0.7,\ 3.1,\ 8.3,\ 17.2,\ 29.4,\ 46.7,\ 81.3,\ 120.0$ Hzで，
+$\omega=2\pi f$として次の三つの方法を比較した。
+\begin{enumerate}
+\item 単位加振に対する全20自由度の動剛性方程式$D\boldsymbol X=\boldsymbol e_5$を直接解く。
+\item 二つの分系を解き，式\eqref{eq:detail-final}のコンプライアンス合成を行う。
+\item 式\eqref{eq:theta}，\eqref{eq:psi}の行列式漸化式から式\eqref{eq:explicit-h}を計算する。
+\end{enumerate}
+計算にはPythonとNumPyを使用した。
+検算プログラムは\path{verify_detail.py}，計算結果は\path{data/detail_verification.txt}に保存した。
+数値誤差は次式で評価する。
+\begin{equation}
+e_{\mathrm{rel}}(f)=\frac{|H_{\mathrm{check}}(2\pi f)-H_{\mathrm{direct}}(2\pi f)|}
+{|H_{\mathrm{direct}}(2\pi f)|}.
+\end{equation}
+\input{data/detail_metrics.tex}
+
+この数値比較は，特定の係数と周波数で実装と添字を確認するためのものである。
+一般の$m_j,k_j$に対する等価性は，第2節の再結合と第7節の行列方程式の一致によって示している。
+
+\subsection*{解答の位置づけ}
+課題の要求に対する最終解は式\eqref{eq:detail-final}である。
+その第1項は分系1単独の周波数応答関数であり，第2項は分系2との結合がもたらす寄与である。
+結合点変位の連続条件と内力のつり合いを課すことで，
+二つの分系の情報から全体系の応答が復元される。
+
+\subsection*{参照した課題資料}
+配布資料「2026年度後期1 モード解析特論 課題(3)」，1--3ページ。
+対象の指定は1ページ，分系の運動方程式は2ページ，
+結合力の符号規約と解答の進め方は3ページの例題に従った。

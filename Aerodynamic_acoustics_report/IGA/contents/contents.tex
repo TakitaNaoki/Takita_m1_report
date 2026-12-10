@@ -1,0 +1,542 @@
+\graphicspath{{contents/}}
+\section{はじめに}
+% ============================================================
+
+本レポートでは, 直径 $D = 50\ \mathrm{mm}$, 溝深さ $h = 5\ \mathrm{mm}$,
+ピッチ数 $N = 18$ の歯車状回転タイヤモデルが走行速度
+$V = 30\ \mathrm{km/h}$ に相当する速度で回転する場合を対象として,
+タイヤ表面および溝内部に形成される境界層の厚さを解析的に推定する.
+さらにその結果に基づき, 数値流体力学 (CFD) における適切な格子解像度を
+授業資料の基準に従い見積もる. 参考として, 倉石ら
+\cite{Kuraishi2022JOM, Kuraishi2022CM, Kuraishi2019CM1, Kuraishi2019CM2}
+による Space-Time Isogeometric Analysis (ST-IGA) を用いたタイヤ空力解析
+との対応についても考察する.
+
+% ============================================================
+\section{基本パラメータと物性値}
+% ============================================================
+
+対象とする系の基本パラメータおよび空気の物性値を
+表~\ref{tab:params} に示す.
+
+\begin{table}[h]
+  \centering
+  \caption{基本パラメータおよび流体物性値}
+  \label{tab:params}
+  \begin{tabular}{llll}
+    \toprule
+    パラメータ & 記号 & 値 & 単位 \\
+    \midrule
+    タイヤ直径     & $D$   & $50$                    & mm \\
+    タイヤ半径     & $R$   & $25$                    & mm \\
+    溝深さ         & $h$   & $5$                     & mm \\
+    ピッチ数       & $N$   & $18$                    & --- \\
+    走行速度       & $V$   & $30\ \mathrm{km/h} = 8.33$ & m/s \\
+    空気密度       & $\rho$& $1.205$                 & kg/m$^3$ \\
+    動粘度（20°C） & $\nu$ & $1.516 \times 10^{-5}$  & m$^2$/s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+ピッチ長さ $L_\mathrm{pitch}$ は次式で与えられる.
+
+\begin{equation}
+  L_\mathrm{pitch}
+  = \frac{\pi D}{N}
+  = \frac{\pi \times 0.05}{18}
+  \approx 8.73 \times 10^{-3}\ \mathrm{m}
+  = 8.73\ \mathrm{mm}
+  \label{eq:pitch}
+\end{equation}
+
+タイヤ外周速度と車速の一致（純転がり）を仮定すると,
+角速度 $\omega$ および回転数 $n$ は以下のとおりである.
+
+\begin{equation}
+  \omega = \frac{V}{R} = \frac{8.33}{0.025} = 333.3\ \mathrm{rad/s},
+  \qquad
+  n = \frac{\omega \times 60}{2\pi} \approx 3183\ \mathrm{rpm}
+  \label{eq:omega}
+\end{equation}
+
+% ============================================================
+\section{流れの状態判定}
+% ============================================================
+
+\subsection{Reynolds 数の計算}
+
+境界層の状態（層流・乱流）を判定するため,
+ピッチ長さおよび溝深さを代表長さとした Reynolds 数を計算する.
+
+\begin{equation}
+  Re_\mathrm{pitch}
+  = \frac{V \cdot L_\mathrm{pitch}}{\nu}
+  = \frac{8.33 \times 8.73 \times 10^{-3}}{1.516 \times 10^{-5}}
+  \approx 4800
+  \label{eq:Re_pitch}
+\end{equation}
+
+\begin{equation}
+  Re_\mathrm{groove}
+  = \frac{V \cdot h}{\nu}
+  = \frac{8.33 \times 5.0 \times 10^{-3}}{1.516 \times 10^{-5}}
+  \approx 2750
+  \label{eq:Re_groove}
+\end{equation}
+
+\subsection{流れ状態の判定}
+
+両 Reynolds 数はいずれも平板上の層流-乱流遷移 Reynolds 数
+$Re_\mathrm{cr} \approx 5 \times 10^5$ を大きく下回るため,
+\textbf{層流境界層が支配的}と判断する.
+ただし溝エッジにおける流れの剥離・再付着に伴い,
+局所的な乱流遷移が生じる可能性がある点に留意する.
+
+\subsection{代表長さ選択の考え方}
+
+境界層は固体表面に新たに流体が接触した点から発達を開始するため,
+代表長さは\textbf{境界層の発達起点からの距離}として定義することが原則である.
+本モデルでは溝のエッジごとに境界層がリセットされるため,
+タイヤ外表面にはピッチ長さ $L_\mathrm{pitch}$,
+溝内部には溝深さ $h$ を代表長さとして採用する.
+
+% ============================================================
+\section{境界層厚さの推定}
+% ============================================================
+
+\subsection{層流境界層の Blasius 解}
+
+授業資料（第 6 回, p.15）に示された
+Blasius 解に基づく層流境界層厚さの推定式を用いる.
+
+\begin{equation}
+  \delta
+  = \frac{5.0 \cdot x}{\sqrt{Re_x}}
+  = 5.0 \sqrt{\frac{\nu x}{V}}
+  \label{eq:blasius}
+\end{equation}
+
+\subsection{タイヤ外表面の境界層厚さ}
+
+代表長さ $x = L_\mathrm{pitch} = 8.73\ \mathrm{mm}$ を式 (\ref{eq:blasius}) に
+代入すると,
+
+\begin{equation}
+  \delta_\mathrm{pitch}
+  = \frac{5.0 \times 8.73 \times 10^{-3}}{\sqrt{4800}}
+  = \frac{4.365 \times 10^{-2}}{69.3}
+  \approx 6.3 \times 10^{-4}\ \mathrm{m}
+  = \boxed{0.63\ \mathrm{mm}}
+  \label{eq:delta_pitch}
+\end{equation}
+
+\subsection{溝内部の境界層厚さ}
+
+代表長さ $x = h = 5.0\ \mathrm{mm}$ を式 (\ref{eq:blasius}) に代入すると,
+
+\begin{equation}
+  \delta_\mathrm{groove}
+  = \frac{5.0 \times 5.0 \times 10^{-3}}{\sqrt{2750}}
+  = \frac{2.5 \times 10^{-2}}{52.4}
+  \approx 4.8 \times 10^{-4}\ \mathrm{m}
+  = \boxed{0.48\ \mathrm{mm}}
+  \label{eq:delta_groove}
+\end{equation}
+
+\subsection{溝内境界層の充満度}
+
+溝深さ $h$ に対する境界層厚さの比率を評価する.
+
+\begin{equation}
+  \frac{\delta_\mathrm{groove}}{h}
+  = \frac{0.48\ \mathrm{mm}}{5.0\ \mathrm{mm}}
+  \approx 0.096
+  \approx 10\%
+  \label{eq:fill_ratio}
+\end{equation}
+
+境界層は溝深さの約 10\% にとどまり,
+溝内部は境界層で充満されず\textbf{自由流れ的な核が存在}する.
+
+% ============================================================
+\section{格子解像度の見積もり}
+% ============================================================
+
+\subsection{壁面垂直方向（半径方向）の格子解像度}
+
+\subsubsection{層流 20 点基準}
+
+授業資料（第 6 回, p.15）では
+「\textbf{層流境界層に対して厚さ内に 20 点以上}（$20\ \mathrm{pts}/\delta$）」
+が必要であると示されている. 必要な最小格子幅は以下のとおりである.
+
+\begin{align}
+  \Delta y_\mathrm{surface}
+  &= \frac{\delta_\mathrm{pitch}}{20}
+   = \frac{0.63\ \mathrm{mm}}{20}
+   \approx \boxed{0.032\ \mathrm{mm}}
+  \label{eq:dy_surface} \\[6pt]
+  \Delta y_\mathrm{groove}
+  &= \frac{\delta_\mathrm{groove}}{20}
+   = \frac{0.48\ \mathrm{mm}}{20}
+   \approx \boxed{0.024\ \mathrm{mm}}
+  \label{eq:dy_groove}
+\end{align}
+
+\subsubsection{乱流直接解像基準（$y^+ \leq 1$）}
+
+溝エッジでの遷移を考慮した保守的評価として,
+授業資料（第 6 回, p.21）の乱流境界層に対する
+$\Delta y^+ \leq 1$ の条件を適用する.
+
+乱流摩擦係数 $C_f$, 壁面せん断応力 $\tau_w$,
+壁摩擦速度 $u_\tau$, 壁摩擦長 $l_\tau$ を順次計算する.
+
+\begin{align}
+  C_f
+  &= 0.037 \cdot Re_\mathrm{pitch}^{-1/5}
+   = 0.037 \times (4800)^{-0.2}
+   \approx 4.32 \times 10^{-3}
+  \label{eq:Cf} \\[4pt]
+  \tau_w
+  &= \frac{1}{2} \rho V^2 C_f
+   = \frac{1}{2} \times 1.205 \times 8.33^2 \times 4.32 \times 10^{-3}
+   \approx 0.181\ \mathrm{Pa}
+  \label{eq:tauw} \\[4pt]
+  u_\tau
+  &= \sqrt{\frac{\tau_w}{\rho}}
+   = \sqrt{\frac{0.181}{1.205}}
+   \approx 0.387\ \mathrm{m/s}
+  \label{eq:utau} \\[4pt]
+  l_\tau
+  &= \frac{\nu}{u_\tau}
+   = \frac{1.516 \times 10^{-5}}{0.387}
+   \approx 3.9 \times 10^{-5}\ \mathrm{m}
+   = 0.039\ \mathrm{mm}
+  \label{eq:ltau}
+\end{align}
+
+$\Delta y^+ = 1$ に対応する格子幅は,
+
+\begin{equation}
+  \Delta y_{y^+=1}
+  = 1 \times l_\tau
+  \approx \boxed{0.039\ \mathrm{mm}}
+  \label{eq:dy_yplus1}
+\end{equation}
+
+粘性底層厚さ（$y^+ \approx 5$）は,
+
+\begin{equation}
+  \delta_\mathrm{viscous}
+  = 5 \times l_\tau
+  \approx 0.195\ \mathrm{mm}
+  \label{eq:delta_vis}
+\end{equation}
+
+\subsection{現在の格子設定の評価}
+
+現在の格子設定は半径方向最小格子幅 $\Delta y_\mathrm{min} = 0.01\ \mathrm{mm}$,
+溝周方向格子点数 5 点である.
+
+\subsubsection{半径方向の評価}
+
+境界層内の格子点数は,
+
+\begin{equation}
+  N_\delta
+  = \frac{\delta_\mathrm{groove}}{\Delta y_\mathrm{min}}
+  = \frac{0.48\ \mathrm{mm}}{0.01\ \mathrm{mm}}
+  = 48\ \text{点}
+  \geq 20\ \text{点}
+  \qquad \checkmark\ \textbf{十分}
+  \label{eq:N_delta}
+\end{equation}
+
+無次元壁距離は,
+
+\begin{equation}
+  y^+
+  = \frac{\Delta y_\mathrm{min}}{l_\tau}
+  = \frac{0.01\ \mathrm{mm}}{0.039\ \mathrm{mm}}
+  \approx 0.26
+  \ll 1
+  \qquad \checkmark\ \textbf{乱流直接解像基準も満足}
+  \label{eq:yplus_current}
+\end{equation}
+
+半径方向最小格子幅 $\Delta y_\mathrm{min} = 0.01\ \mathrm{mm}$ は
+層流・乱流いずれの基準も満足しており, \textbf{十分な解像度}である.
+
+不等間隔格子（拡大率 $r_e = 1.2$）を採用した場合に
+溝深さ全体をカバーするのに必要な点数は,
+
+\begin{equation}
+  h = \Delta y_\mathrm{min} \cdot \frac{r_e^{N} - 1}{r_e - 1}
+  \;\Rightarrow\;
+  N = \frac{\ln\!\left(1 + h(r_e-1)/\Delta y_\mathrm{min}\right)}{\ln r_e}
+  = \frac{\ln 101}{\ln 1.2}
+  \approx 25\ \text{点}
+  \label{eq:N_stretch}
+\end{equation}
+
+等間隔（500 点）と比較して\textbf{計算コストを大幅に削減}できる.
+
+\subsubsection{周方向の評価}
+
+溝 1 ピッチの幅を $L_\mathrm{pitch}/2 \approx 4.37\ \mathrm{mm}$ と仮定すると,
+現在の 5 点での周方向格子幅は,
+
+\begin{equation}
+  \Delta x_\mathrm{circ}
+  = \frac{L_\mathrm{pitch}/2}{5}
+  \approx \frac{4.37\ \mathrm{mm}}{5}
+  \approx 0.87\ \mathrm{mm}
+  \label{eq:dx_circ_current}
+\end{equation}
+
+必要な周方向格子幅（溝内流れ構造の解像, 20 点基準）は,
+
+\begin{equation}
+  \Delta x_\mathrm{circ,req}
+  = \frac{L_\mathrm{pitch}/2}{20}
+  \approx \frac{4.37\ \mathrm{mm}}{20}
+  \approx 0.22\ \mathrm{mm}
+  \label{eq:dx_circ_req}
+\end{equation}
+
+\begin{equation}
+  \Delta x_\mathrm{circ} = 0.87\ \mathrm{mm}
+  > \Delta x_\mathrm{circ,req} = 0.22\ \mathrm{mm}
+  \qquad \times\ \textbf{不足（約 4 倍の増強が必要）}
+  \label{eq:dx_judgment}
+\end{equation}
+
+授業資料（第 6 回, p.14）の
+「渦間隔に対して 10〜20 点以上」の基準に照らすと,
+現在の 5 点は\textbf{最低限の 10 点にも満たない}.
+
+% ============================================================
+\section{支配方程式と離散化手法}
+% ============================================================
+
+倉石ら \cite{Kuraishi2022JOM} の研究との対応から,
+本問題の CFD 設定に適した支配方程式と離散化手法を整理する.
+
+\subsection{支配方程式}
+
+走行速度 $V = 8.33\ \mathrm{m/s}$ に対するマッハ数は,
+
+\begin{equation}
+  M = \frac{V}{a} = \frac{8.33}{340} \approx 0.024 \ll 0.3
+  \label{eq:mach}
+\end{equation}
+
+授業資料（第 5 回, p.9）の基準「$M < 0.3$ で非圧縮近似が妥当」より,
+\textbf{非圧縮性 Navier-Stokes 方程式}が適切である.
+
+\begin{align}
+  \nabla \cdot \mathbf{v} &= 0
+  \label{eq:continuity} \\[4pt]
+  \rho \left(
+    \frac{\partial \mathbf{v}}{\partial t}
+    + \mathbf{v} \cdot \nabla \mathbf{v}
+  \right)
+  &= -\nabla p + \mu \nabla^2 \mathbf{v}
+  \label{eq:momentum}
+\end{align}
+
+\subsection{離散化手法}
+
+倉石らの ST-IGA は授業資料の有限要素法（第 6 回）を基盤とし,
+以下の拡張が加えられている.
+
+\begin{itemize}
+  \item \textbf{形状関数}: 多項式の代わりに 2 次 NURBS を採用
+        （アイソジオメトリック解析, IGA）.
+        溝のような複雑曲面を幾何学誤差ゼロで表現できる.
+  \item \textbf{安定化}: 対流優勢問題（授業資料第 3 回の
+        セル Reynolds 数問題）に対して
+        ST-VMS (Space-Time Variational Multiscale) 法を適用.
+        SUPG/PSPG の変分マルチスケール版として機能し,
+        乱流の SGS 効果も陰的に取り込む（授業資料第 7 回の陰的 LES に対応）.
+  \item \textbf{時間積分}: 時間方向も有限要素として離散化する
+        時空間スラブ法を採用. 時間方向 1 次 NURBS により
+        実質 2 次精度の時間積分（クランク-ニコルソン法と同等）を実現.
+  \item \textbf{回転界面}: ST-SI（Slip Interface）法により
+        回転するタイヤ内側メッシュと固定外側メッシュを接続.
+\end{itemize}
+
+% ============================================================
+\section{結果のまとめ}
+% ============================================================
+
+\begin{table}[h]
+  \centering
+  \caption{境界層厚さと格子解像度の見積もり結果}
+  \label{tab:results}
+  \begin{tabular}{llll}
+    \toprule
+    評価項目 & 記号 & 値 & 評価 \\
+    \midrule
+    ピッチ基準 Reynolds 数
+      & $Re_\mathrm{pitch}$ & $\approx 4800$ & 層流域 \\
+    溝深さ基準 Reynolds 数
+      & $Re_\mathrm{groove}$ & $\approx 2750$ & 層流域 \\
+    外表面境界層厚さ
+      & $\delta_\mathrm{pitch}$ & $\approx 0.63\ \mathrm{mm}$ & --- \\
+    溝内境界層厚さ
+      & $\delta_\mathrm{groove}$ & $\approx 0.48\ \mathrm{mm}$ & --- \\
+    溝内充満度
+      & $\delta_\mathrm{groove}/h$ & $\approx 10\%$ & 核流れ存在 \\
+    \midrule
+    外表面垂直格子幅（20 pts 基準）
+      & $\Delta y_\mathrm{surface}$ & $\leq 0.032\ \mathrm{mm}$ & --- \\
+    溝内垂直格子幅（20 pts 基準）
+      & $\Delta y_\mathrm{groove}$ & $\leq 0.024\ \mathrm{mm}$ & --- \\
+    $y^+=1$ 格子幅（乱流保守基準）
+      & $\Delta y_{y^+=1}$ & $\leq 0.039\ \mathrm{mm}$ & --- \\
+    周方向格子幅（20 pts 基準）
+      & $\Delta x_\mathrm{circ}$ & $\leq 0.22\ \mathrm{mm}$ & --- \\
+    \midrule
+    現在: 半径方向最小格子幅
+      & $\Delta y_\mathrm{min}$ & $0.01\ \mathrm{mm}$
+      & \checkmark\ 十分 \\
+    現在: $y^+$
+      & $y^+$ & $\approx 0.26$
+      & \checkmark\ 満足 \\
+    現在: 境界層内点数
+      & $N_\delta$ & $48$ 点
+      & \checkmark\ 十分 \\
+    現在: 周方向点数
+      & --- & $5$ 点
+      & $\times$\ 不足 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ============================================================
+\section{考察}
+% ============================================================
+
+\subsection{半径方向解像度の評価}
+
+現在の半径方向最小格子幅 $\Delta y_\mathrm{min} = 0.01\ \mathrm{mm}$ は,
+層流基準（$\delta/20 = 0.024\ \mathrm{mm}$）および
+乱流直接解像基準（$l_\tau = 0.039\ \mathrm{mm}$）の
+いずれをも満足しており, 十分な解像度を有する.
+ただし等間隔格子で溝全体を分割すると 500 点となり計算コストが増大するため,
+拡大率 $r_e = 1.2$ の不等間隔格子（伸長格子）を採用し,
+25 点程度で溝深さをカバーすることが効率的である.
+この方針は授業資料（第 6 回, p.23）で説明されている
+「不等間隔格子のメリット」と一致する.
+
+\subsection{周方向解像度の評価と改善案}
+
+現在の周方向 5 点は溝内の流れ構造を解像するには不足している.
+授業資料（第 6 回, p.14）の基準を満たすためには,
+少なくとも 10 点, 精度を重視するならば 20 点への増加が必要であり,
+周方向格子幅を $\Delta x \leq 0.22\ \mathrm{mm}$ とすることが推奨される.
+
+倉石ら \cite{Kuraishi2022JOM} の論文では溝内周方向 2 要素（2 次 NURBS）が
+用いられているが, 2 次 NURBS の 1 要素は実質 3 制御点を有するため
+5 点相当の解像度を持つ. 本問題の現在の 5 点設定はこれと同等であるが,
+NURBS による高精度補間の恩恵がない通常の有限差分・有限体積法では
+同じ点数でも精度が劣ることに留意が必要である.
+
+\subsection{代表長さ選択の重要性}
+
+境界層厚さの推定において代表長さの選択が結果に大きく影響する.
+本問題では層流 Blasius 則 $\delta \propto \sqrt{L}$ より,
+代表長さが 4 倍変われば境界層厚さは 2 倍変化する.
+タイヤ外表面にはピッチ長さ, 溝内部には溝深さをそれぞれ代表長さとして
+採用したが, 実際の境界層の起点は溝エッジでのはく離・再付着によって
+変化するため, CFD による流れ場の可視化を通じて確認することが重要である.
+
+% ============================================================
+\section{結論}
+% ============================================================
+
+本レポートでは, 直径 50 mm・溝深さ 5 mm・ピッチ数 18 の
+歯車状回転タイヤモデルが 30 km/h で回転する場合について,
+境界層厚さと CFD 格子解像度を見積もった.
+得られた主な結論を以下に示す.
+
+\begin{enumerate}
+  \item タイヤ外表面の境界層厚さは $\delta_\mathrm{pitch} \approx 0.63\ \mathrm{mm}$,
+        溝内部では $\delta_\mathrm{groove} \approx 0.48\ \mathrm{mm}$ と推定された.
+        溝深さに対する充満度は約 10\% であり, 溝内に自由流れ的な核が存在する.
+  \item 現在の半径方向最小格子幅 $\Delta y_\mathrm{min} = 0.01\ \mathrm{mm}$ は,
+        層流 20 点基準（$\Delta y \leq 0.024\ \mathrm{mm}$）および
+        乱流 $y^+ \leq 1$ 基準（$y^+ \approx 0.26$）をともに満足しており,
+        \textbf{半径方向の解像度は十分}である.
+  \item 溝の周方向格子点数 5 点は, 流れ構造の解像に必要な
+        最低 10〜20 点の基準を満たしておらず,
+        \textbf{周方向の解像度は不足}している.
+        $\Delta x \leq 0.22\ \mathrm{mm}$（20 点相当）への増強を推奨する.
+  \item 半径方向には拡大率 $r_e \leq 1.2$ の不等間隔格子を採用することで,
+        25 点程度で溝深さ全体を効率的にカバーできる.
+\end{enumerate}
+
+% ============================================================
+% 参考文献
+% ============================================================
+\begin{thebibliography}{99}
+
+\bibitem{Kuraishi2022JOM}
+  T.~Kuraishi, T.~Terahara, K.~Takizawa, T.~E.~Tezduyar,
+  ``Computational flow analysis with boundary layer and contact representation:
+  I. Tire aerodynamics with road contact,''
+  \textit{Journal of Mechanics}, Vol.~38, pp.~77--87, 2022.
+  \texttt{doi:10.1093/jom/ufac009}
+
+\bibitem{Kuraishi2022CM}
+  T.~Kuraishi, S.~Yamasaki, K.~Takizawa, T.~E.~Tezduyar,
+  Z.~Xu, R.~Kaneko,
+  ``Space--time isogeometric analysis of car and tire aerodynamics
+  with road contact and tire deformation and rotation,''
+  \textit{Computational Mechanics}, Vol.~70, No.~1, pp.~49--72, 2022.
+  \texttt{doi:10.1007/s00466-022-02155-0}
+
+\bibitem{Kuraishi2019CM1}
+  T.~Kuraishi, K.~Takizawa, T.~E.~Tezduyar,
+  ``Tire aerodynamics with actual tire geometry, road contact
+  and tire deformation,''
+  \textit{Computational Mechanics}, Vol.~63, pp.~1165--1185, 2019.
+  \texttt{doi:10.1007/s00466-018-1642-1}
+
+\bibitem{Kuraishi2019CM2}
+  T.~Kuraishi, K.~Takizawa, T.~E.~Tezduyar,
+  ``Space--time computational analysis of tire aerodynamics
+  with actual geometry, road contact, tire deformation,
+  road roughness and fluid film,''
+  \textit{Computational Mechanics}, Vol.~64, pp.~1699--1718, 2019.
+  \texttt{doi:10.1007/s00466-019-01746-8}
+
+\bibitem{Takizawa2015}
+  K.~Takizawa, T.~E.~Tezduyar, T.~Kuraishi,
+  ``Multiscale ST methods for thermo-fluid analysis
+  of a ground vehicle and its tires,''
+  \textit{Mathematical Models and Methods in Applied Sciences},
+  Vol.~25, pp.~2227--2255, 2015.
+  \texttt{doi:10.1142/S0218202515400072}
+
+\bibitem{Takizawa2016}
+  K.~Takizawa, T.~E.~Tezduyar, T.~Kuraishi,
+  S.~Tabata, H.~Takagi,
+  ``Computational thermo-fluid analysis of a disk brake,''
+  \textit{Computational Mechanics}, Vol.~57, pp.~965--977, 2016.
+  \texttt{doi:10.1007/s00466-016-1272-4}
+
+\bibitem{Blasius1908}
+  H.~Blasius,
+  ``Grenzschichten in Fl\"{u}ssigkeiten mit kleiner Reibung,''
+  \textit{Zeitschrift f\"{u}r Mathematik und Physik},
+  Vol.~56, pp.~1--37, 1908.
+
+\bibitem{Schlichting2017}
+  H.~Schlichting, K.~Gersten,
+  \textit{Boundary-Layer Theory}, 9th ed.,
+  Springer, Berlin, 2017.
+
+\end{thebibliography}

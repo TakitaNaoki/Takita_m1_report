@@ -1,0 +1,46 @@
+\section*{課題文}
+\begingroup
+\small
+課題(1)と同じ30自由度系を考える．各自の減衰特性も課題(1)と同じである．
+
+0～30 Hzの周波数帯域の周波数応答関数
+$G_{30\_30}(j\omega)=X_{30}(j\omega)/F_{30}$の大きさ（gain）を評価する．
+この帯域には1次～6次の振動モードが存在する．
+
+以下のそれぞれの場合に対し，0～30 Hzの周波数帯域において，厳密解
+（課題(1)で計算したすべての振動モードを用いた結果）との比較をグラフで示し，定量的に評価せよ．
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
+\setlength{\itemsep}{5pt}
+\item 1次～6次の振動モードのみを用いて求める場合
+\item 1次～6次の振動モードと剰余コンプライアンス（式(10.23)）を考慮して求める場合
+\item 1次～15次の振動モードのみを用いて求める場合
+\item 1次～15次の振動モードと剰余コンプライアンス（式(10.23)）を考慮して求める場合
+\end{enumerate}
+
+\noindent\textbf{参考}
+
+（以下の式は非減衰系の式であるため，実際には自分の減衰特性を考慮して計算すること）
+
+(1)，(3)は以下の式を利用．
+\[
+G_{30\_30}(j\omega)=\sum_{r=1}^{q}
+\frac{\phi_{30\_r}\phi_{30\_r}/\omega_r^2}{1-(\omega/\omega_r)^2}
+\]
+(2)，(4)は以下の式を利用．
+\[
+G_{30\_30}(j\omega)=\sum_{r=1}^{q}
+\frac{\phi_{30\_r}\phi_{30\_r}/\omega_r^2}{1-(\omega/\omega_r)^2}+\frac1Z
+\]
+ただし$(1/Z)$は式(10.23)の剰余コンプライアンスである．
+
+\medskip
+\noindent\textbf{備考}
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item Matlab，Pythonなどを利用して計算して下さい．
+\item 計算プログラムを提出する必要はありません．またプログラムの出力結果をそのまま提出するのではなく，レポートの体裁で提出してください．
+\end{itemize}
+\endgroup
+\newpage

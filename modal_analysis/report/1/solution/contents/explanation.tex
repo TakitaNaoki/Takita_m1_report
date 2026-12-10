@@ -1,0 +1,463 @@
+\begin{center}
+{\LARGE 課題(1)の詳細解説}\\[8pt]
+{\large 30自由度系の運動方程式・固有値・減衰・周波数応答}\\[6pt]
+学籍番号が偶数の場合：$\C=\beta_p\K,\quad\beta_p=10^{-4}\ \mathrm{s}$\\[6pt]
+学籍番号\ M243160\quad 氏名\ 滝田直輝
+\end{center}
+
+\section*{1. この課題で何を求めるのか}
+30個の質点がばねとダンパでつながっている。各質点は水平方向に動く。その変位を
+\[x_1(t),\ldots,x_{30}(t)\]
+と表す。変位が30個あることが「30自由度」の意味である。
+左側の壁は動かず，右端の質点30の先にはばねがない。この境界条件が運動方程式と固有振動数を決める。
+
+\begin{center}\begin{tabular}{lll}\toprule
+設問 & 求めるもの & 計算の中心\\\midrule
+(1) & 固有振動数・モードベクトル & $\K\ph^{(r)}=\omega_r^2\M\ph^{(r)}$\\
+(2) & 各モードの減衰比 & $\zeta_r=\beta_p\omega_r/2$\\
+(3) & 30番加振に対する変位のgain & 30モードの複素応答の和\\\bottomrule
+\end{tabular}\end{center}
+
+固有振動数は系が自由振動するときの振動数，モードベクトルはそのときの各質点の変位の比を表す。
+外力を加えた応答は，それらのモードを重ね合わせて求められる。
+
+\subsection*{記号と単位}
+質点番号には $i$，モード次数には $r$，応答を観測する質点には $l$ を用いる。
+虚数単位は $j$ とする。
+\begin{center}\begin{tabular}{lll}\toprule
+記号 & 意味 & 単位\\\midrule
+$f_r,\ \omega_r$ & 固有振動数・固有角振動数 & Hz，rad/s\\
+$f,\ \omega$ & 外力の振動数・角振動数 & Hz，rad/s\\
+$\zeta_r$ & モード減衰比 & 無次元\\
+$F_{30},\ X_l$ & 外力・変位の複素振幅 & N，m\\
+$G_{l,30}=X_l/F_{30}$ & 変位／力の周波数応答関数 & m/N\\\bottomrule
+\end{tabular}\end{center}
+$\omega=2\pi f$，$\omega_r=2\pi f_r$ の換算を必ず行う。
+以下は提出用レポートを補足する学習用解説であり，式の導出とプログラムとの対応を詳しく示す。
+
+\newpage
+\section*{2. ばね力から運動方程式を作る}
+\subsection*{2.1 ばね番号と接続関係}
+右向きを正とし，壁の変位を $x_0=0$ とする。ばね $k_i$ は「質点 $i-1$ と質点 $i$ の間」にある。
+したがって，ばね $k_i$ の伸びは $x_i-x_{i-1}$ である。
+
+質点 $i$ に左のばねが及ぼす力は $-k_i(x_i-x_{i-1})$，
+右のばねが及ぼす力は $k_{i+1}(x_{i+1}-x_i)$ となる。
+ニュートンの運動方程式 $m_i\ddot x_i=\text{力の和}$ より，
+\[
+m_i\ddot x_i=-k_i(x_i-x_{i-1})+k_{i+1}(x_{i+1}-x_i).
+\]
+左辺に集めると，内側の質点について
+\[
+\boxed{m_i\ddot x_i-k_ix_{i-1}+(k_i+k_{i+1})x_i-k_{i+1}x_{i+1}=0}
+\quad(2\le i\le29).
+\]
+\subsection*{2.2 左端と右端}
+質点1では $x_0=0$ を代入すればよいので，
+\[
+m_1\ddot x_1+(k_1+k_2)x_1-k_2x_2=0.
+\]
+質点30には右のばねがない。したがって，
+\[
+\boxed{m_{30}\ddot x_{30}+k_{30}x_{30}-k_{30}x_{29}=0}.
+\]
+右端を固定端として $k_{31}$ を加えると，別の系になってしまう。
+
+\subsection*{2.3 実際の数値を入れた例}
+最初，材料領域の境界，最後の式は次のようになる。数値の単位はSI単位系とする。
+\begin{align*}
+1.4\ddot x_1+2.4\times10^5x_1-1.2\times10^5x_2&=0,\\
+1.4\ddot x_{10}-1.2\times10^5x_9+2.2\times10^5x_{10}-1.0\times10^5x_{11}&=0,\\
+1.2\ddot x_{20}-1.0\times10^5x_{19}+1.8\times10^5x_{20}-0.8\times10^5x_{21}&=0,\\
+1.0\ddot x_{30}-0.8\times10^5x_{29}+0.8\times10^5x_{30}&=0.
+\end{align*}
+特に $k_{10}$ と $k_{11}$，$k_{20}$ と $k_{21}$ は値が違う。
+境界にある質点の対角剛性を一律に $2k_i$ としてはいけない。
+
+\newpage
+\section*{3. 30本の式を行列にまとめる}
+\[
+\xx=(x_1,\ldots,x_{30})\TT,\qquad \M\ddot{\xx}+\K\xx=\boldsymbol{0}.
+\]
+質量行列は対角行列であり，対角成分を $m_i$ とする。
+\[
+\M=\operatorname{diag}(\underbrace{1.4,\ldots,1.4}_{10},
+\underbrace{1.2,\ldots,1.2}_{10},\underbrace{1.0,\ldots,1.0}_{10}).
+\]
+剛性行列の非零成分は
+\begin{align*}
+K_{ii}&=k_i+k_{i+1}\quad(1\le i\le29), &K_{30,30}&=k_{30},\\
+K_{i,i+1}&=-k_{i+1}, &K_{i+1,i}&=-k_{i+1}\quad(1\le i\le29).
+\end{align*}
+各質点は隣の質点としか直接つながらないため，$\K$ は三重対角行列になる。
+同じばね力を両側の質点が反対向きに受けることから，$\K$ は対称である。
+
+\subsection*{3.1 プログラムで用いた組み立て方}
+ばねの伸びをまとめたベクトル $\boldsymbol{\delta}$ を考えると，
+\[
+\boldsymbol{\delta}=\boldsymbol{B}\xx,\qquad
+\boldsymbol{B}=\begin{bmatrix}1&0&&0\\-1&1&&\\&\ddots&\ddots&\\0&&-1&1\end{bmatrix}.
+\]
+ばねのひずみエネルギーは
+\[
+V=\frac12\sum_{i=1}^{30}k_i(x_i-x_{i-1})^2
+ =\frac12\xx\TT\boldsymbol{B}\TT\operatorname{diag}(k_i)\boldsymbol{B}\xx.
+\]
+$V=\xx\TT\K\xx/2$ と比較して，
+\[\boxed{\K=\boldsymbol{B}\TT\operatorname{diag}(k_i)\boldsymbol{B}}\]
+が得られる。これは，先ほどの力のつり合いと同じ行列を与える。
+\begin{lstlisting}
+m = np.repeat([1.4, 1.2, 1.0], 10)
+k = np.repeat([1.2e5, 1.0e5, 0.8e5], 10)
+M = np.diag(m)
+B = np.eye(30) - np.eye(30, k=-1)
+K = B.T @ np.diag(k) @ B
+\end{lstlisting}
+\texttt{np.eye(30, k=-1)} の \texttt{k=-1} は行列の下側の対角線を指定する引数であり，ばね定数の変数 \texttt{k} とは別の意味である。
+壁に接続するばね $k_1>0$ があるため，剛体並進はできず，0 Hzのモードは生じない。
+
+\newpage
+\section*{4. 固有振動数を求める手順}
+\subsection*{4.1 自由振動の形を仮定する}
+減衰と外力がないとき，すべての質点が同じ角振動数で振動する解を
+\[
+\xx(t)=\boldsymbol{v}e^{j\omega t},\qquad
+\ddot{\xx}(t)=-\omega^2\boldsymbol{v}e^{j\omega t}
+\]
+と仮定する。運動方程式へ代入して $e^{j\omega t}$ を除くと，
+\[
+(\K-\omega^2\M)\boldsymbol{v}=\boldsymbol{0}.
+\]
+$\boldsymbol{v}\ne\boldsymbol{0}$ となる条件は $\det(\K-\omega^2\M)=0$ である。
+これを $\lambda=\omega^2$ と置いて解くのが一般化固有値問題である。
+
+\subsection*{4.2 数値計算とHzへの変換}
+\begin{lstlisting}
+lam, phi = eigh(K, M)
+phi *= np.where(phi[0] < 0, -1, 1)
+wn = np.sqrt(lam)
+fn = wn / (2*np.pi)
+\end{lstlisting}
+\texttt{scipy.linalg.eigh(K, M)} は対称行列に対する一般化固有値問題を解く。
+返る \texttt{lam[r]} は固有角振動数そのものではなく，その二乗である。
+固有値は昇順で，\texttt{phi[:, r]} が対応するモードベクトルとなる。
+今回は $\M$ が正定値であり，この関数は $\Ph\TT\M\Ph=\boldsymbol{I}$ を満たすベクトルを返す。
+
+\begin{center}\begin{tabular}{rrrr}\toprule
+次数 & $f_r$ [Hz] & $\omega_r$ [rad/s] & $\zeta_r$\\\midrule
+\FrequencyRows\bottomrule
+\end{tabular}\end{center}
+表の減衰比の計算は第7節で導出する。1次については
+\[
+\omega_1=16.32989627\ \mathrm{rad/s},\qquad
+f_1=16.32989627/(2\pi)=2.598983711\ \mathrm{Hz}.
+\]
+30次の固有振動数は $92.388993916$ Hzであり，全30次が指定範囲に入る。
+
+\subsection*{4.3 なぜ $\M^{-1}\K$ をそのまま使わないのか}
+$\M^{-1}\K$ の固有値でも同じ $\omega_r^2$ は得られるが，通常のユークリッド内積に関しては対称でない。
+一般化問題を直接解けば，対称性を利用でき，質量正規化も自然に扱える。
+理論的には，対称行列 $\M^{-1/2}\K\M^{-1/2}$ を固有値解析して戻す方法とも等価である。
+
+\newpage
+\section*{5. モードベクトルの正規化と数値}
+\subsection*{5.1 固有ベクトルの大きさは自由である}
+$\K\boldsymbol{v}=\omega_r^2\M\boldsymbol{v}$ を満たすなら，定数 $a\ne0$ を掛けた
+$a\boldsymbol{v}$ も同じ式を満たす。固有値問題だけで決まるのは変位の比であり，絶対的な大きさではない。
+本課題は講義資料の式(7.7)により，
+\[
+\boxed{\ph^{(r)}=\frac{\boldsymbol{v}^{(r)}}{
+\sqrt{(\boldsymbol{v}^{(r)})\TT\M\boldsymbol{v}^{(r)}}}},\qquad
+(\ph^{(r)})\TT\M\ph^{(r)}=1
+\]
+とする。成分で書けば $\sum_{i=1}^{30}m_i(\phi_i^{(r)})^2=1$ である。
+単純な $\sum_i(\phi_i^{(r)})^2=1$ とは異なる。
+
+次表は単位 $\mathrm{kg}^{-1/2}$，小数点以下6桁で表示した。丸め前の数値で正規化を行っている。
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{r*{6}{r}}\toprule
+$i$ & $\phi_i^{(1)}$ & $\phi_i^{(2)}$ & $\phi_i^{(3)}$ & $\phi_i^{(4)}$ & $\phi_i^{(5)}$ & $\phi_i^{(6)}$\\\midrule
+\ModeRows\bottomrule\end{tabular}\end{center}
+符号は第1成分を正にそろえた。全成分を同時に反転させても物理的なモード形状は変わらない。
+
+\newpage
+\section*{6. モード形状と直交性をどう読むか}
+\begin{center}\includegraphics[width=.95\textwidth,height=.65\textheight,keepaspectratio]{figures/modes.pdf}\end{center}
+\noindent 図1：横軸は質点番号，縦軸は質量正規化したモード成分。節点0は固定壁である。
+
+1次ではすべての質点が同符号で動く。2次では符号が途中で反転し，さらに高次になるほど反転が増える。
+正負は同じ時刻での動く向きの違いを表す。この図は振動の一瞬の相対形状であり，実際の振幅はモード座標によって決まる。
+
+異なる固有値に対しては $\K$ と $\M$ の対称性から
+\[
+(\omega_r^2-\omega_s^2)(\ph^{(s)})\TT\M\ph^{(r)}=0
+\]
+となり，$r\ne s$ なら質量を重みとする内積が0になる。正規化と合わせると
+\[
+\boxed{\Ph\TT\M\Ph=\boldsymbol{I},\qquad
+\Ph\TT\K\Ph=\boldsymbol{\Lambda}},\quad
+\boldsymbol{\Lambda}=\operatorname{diag}(\omega_1^2,\ldots,\omega_{30}^2).
+\]
+ここで $\Ph=[\ph^{(1)}\ \cdots\ \ph^{(30)}]$ である。この2つの関係が連成した式をモードごとの式に分ける鍵となる。
+
+\newpage
+\section*{7. 偶数の場合のモード減衰比を導く}
+減衰と外力を含む運動方程式は
+\[
+\M\ddot{\xx}+\C\dot{\xx}+\K\xx=\boldsymbol{f}(t),\qquad
+\C=\beta_p\K,\quad\beta_p=10^{-4}\ \mathrm{s}.
+\]
+物理座標をモード座標 $\boldsymbol{\eta}$ により $\xx=\Ph\boldsymbol{\eta}$ と展開し，
+左から $\Ph\TT$ を掛けると，
+\[
+\ddot{\boldsymbol{\eta}}+(\Ph\TT\C\Ph)\dot{\boldsymbol{\eta}}
++\boldsymbol{\Lambda}\boldsymbol{\eta}=\Ph\TT\boldsymbol{f}(t).
+\]
+今回は比例減衰なので，
+\[
+\Ph\TT\C\Ph=\beta_p\Ph\TT\K\Ph=\beta_p\boldsymbol{\Lambda}
+\]
+も対角になる。したがって $r$ 次だけを取り出すと
+\[
+\ddot\eta_r+\beta_p\omega_r^2\dot\eta_r+\omega_r^2\eta_r=N_r(t),
+\quad N_r(t)=(\ph^{(r)})\TT\boldsymbol{f}(t).
+\]
+1自由度振動の標準形
+\[
+\ddot\eta_r+2\zeta_r\omega_r\dot\eta_r+\omega_r^2\eta_r=N_r(t)
+\]
+と速度の係数を比較すると，
+\[
+2\zeta_r\omega_r=\beta_p\omega_r^2
+\quad\Longrightarrow\quad
+\boxed{\zeta_r=\frac{\beta_p\omega_r}{2}=\pi\beta_pf_r}.
+\]
+よって，講義資料の式(7.44)と一致する。$\beta_p\omega_r$ の単位は無次元である。
+
+1次では $\zeta_1=10^{-4}\times16.32989627/2=0.0008164948$。
+百分率では $100\zeta_1=0.08164948\%$ となる。
+6次では $\zeta_6=0.0079566244$，すなわち $0.79566244\%$ である。
+同じ $\beta_p$ でも，高次ほど減衰比は大きい。
+
+\subsection*{注意する点}
+式の $\omega_r$ にHzの数値をそのまま入れると，減衰比が $2\pi$ 倍ずれる。
+また，減衰比を全モードで0.0025とする条件は奇数の場合であり，今回には使わない。
+設問(2)の「1次から6次」と括弧内の $i=1,\ldots,5$ が一致しないため，6次まで計算した。
+
+固有振動数 $f_r$ は非減衰系の値である。減衰自由振動の角振動数
+$\omega_{d,r}=\omega_r\sqrt{1-\zeta_r^2}$ や，応答のピーク位置とは区別する。
+
+\newpage
+\section*{8. 周波数応答関数を式から導く}
+\subsection*{8.1 時間微分を複素数の掛け算に置き換える}
+外力と変位を
+\[
+\boldsymbol{f}(t)=\FF e^{j\omega t},\quad
+\FF=\boldsymbol{e}_{30}F_{30},\quad
+\xx(t)=\XX(j\omega)e^{j\omega t}
+\]
+とする。$\boldsymbol{e}_{30}$ は30番成分だけが1の単位ベクトルである。
+微分は $\dot{\xx}=j\omega\XX e^{j\omega t}$，
+$\ddot{\xx}=-\omega^2\XX e^{j\omega t}$ となるため，
+\[
+\underbrace{(\K-\omega^2\M+j\omega\C)}_{\boldsymbol{D}(\omega)}\XX
+=\boldsymbol{e}_{30}F_{30}.
+\]
+$\boldsymbol{D}$ は動剛性行列である。力と変位の関係を各周波数で解けばよい。
+
+\subsection*{8.2 モード座標へ変換する}
+$\XX=\Ph\boldsymbol{q}$ と置き，左から $\Ph\TT$ を掛けると，
+\[
+(\boldsymbol{\Lambda}-\omega^2\boldsymbol{I}+j\omega\beta_p\boldsymbol{\Lambda})\boldsymbol{q}
+=\Ph\TT\boldsymbol{e}_{30}F_{30}.
+\]
+対角行列の式なので，各モードについて
+\[
+(\omega_r^2-\omega^2+j\beta_p\omega\omega_r^2)q_r
+=\phi_{30}^{(r)}F_{30},\qquad
+q_r=\frac{\phi_{30}^{(r)}F_{30}}{\omega_r^2-\omega^2+j\beta_p\omega\omega_r^2}.
+\]
+観測点 $l$ の変位は $X_l=\sum_r\phi_l^{(r)}q_r$ なので，
+\[
+\boxed{G_{l,30}(j\omega)=\frac{X_l}{F_{30}}
+=\sum_{r=1}^{30}\frac{\phi_l^{(r)}\phi_{30}^{(r)}}
+{\omega_r^2-\omega^2+j\beta_p\omega\omega_r^2}},\quad l=10,20,30.
+\]
+各項の分母・分子を $\omega_r^2$ で割れば，講義資料の式(7.34)の $\alpha_p=0$ の形
+\[
+G_{l,30}(j\omega)=\sum_{r=1}^{30}
+\frac{\phi_l^{(r)}\phi_{30}^{(r)}/\omega_r^2}
+{1-(\omega/\omega_r)^2+j\beta_p\omega}
+\]
+になる。減衰比を使うなら虚部は $j2\zeta_r\omega_r\omega$ と書いても同じである。
+
+\newpage
+\section*{9. 式とプログラムを対応させる}
+\subsection*{9.1 配列の行・列を取り違えない}
+Pythonの添字は0から始まる。そのため質点10，20，30は添字9，19，29であり，
+1次モードは列0である。\texttt{phi[i, r]} は数学の $\phi_{i+1}^{(r+1)}$ に当たる。
+\begin{lstlisting}
+w = 2*np.pi*f
+numerator = phi[[9,19,29],:] * phi[29,:]
+damping = 1j * 1e-4 * w[:,None] * lam
+den = lam[None,:] - w[:,None]**2 + damping
+G = (1/den) @ numerator.T
+gain = np.abs(G)
+\end{lstlisting}
+この抜粋は \texttt{solve.py} の偶数の場合の計算を表す。
+周波数の個数を $N_f$ とすると，\texttt{numerator} は $3\times30$，
+\texttt{den} は $N_f\times30$，\texttt{G} は $N_f\times3$ である。
+\texttt{[:,None]} は列方向を追加し，全周波数と全モードの組合せを同時に計算する指定である。
+
+\texttt{numerator} の各行は，それぞれ $\phi_l^{(r)}\phi_{30}^{(r)}$ を並べたもの。
+\texttt{lam} は $\omega_r^2$ なので，分母も第8節の式に一致する。
+行列積の \texttt{@} により30個のモードの寄与を足している。
+
+\subsection*{9.2 gainは「複素数を足してから絶対値」}
+\[
+\left|\sum_r G_{l,30}^{(r)}\right|
+\quad\text{と}\quad\sum_r|G_{l,30}^{(r)}|
+\]
+は一般に異なる。前者が正しいgainである。各モードの位相が違うので，足し合わせたときに強め合うことも打ち消し合うこともある。
+\texttt{abs(G)} を最後に計算するのはこのためである。
+横軸はHz，分母の計算にはrad/sを使い，縦軸は \texttt{semilogy} で表示する。
+縦軸の対数表示はdBへの変換ではなく，数値そのものの単位はm/Nである。
+
+\subsection*{9.3 なぜ30モード全部を使うのか}
+設問(1)でレポートに記載するモードは6次までだが，設問(3)では0--100 Hzを扱う。
+6次より高いモードを捨てると，高周波域の共振だけでなく低周波域の残留寄与も失われる。
+今回は全30次を用いるので，この離散モデルに対するモード打切り誤差はない。
+外力振幅は指定されていなくても，線形系では $X_l/F_{30}$ が外力振幅に依存しないため求められる。
+
+\newpage
+\section*{10. 周波数応答グラフとその読み方}
+\begin{center}\includegraphics[width=\textwidth,height=.70\textheight,keepaspectratio]{figures/frf_even.pdf}\end{center}
+\noindent 図2：偶数条件の応答。左は全域，右は0--30 Hzの拡大。点線は非減衰固有振動数。
+
+固有振動数付近では分母の実部 $\omega_r^2-\omega^2$ が小さくなり，共振が現れる。
+減衰による虚部があるので，応答は有限に保たれる。分子が小さいモードは，加振点または観測点の動きが小さいため，ピークも弱くなる。
+複数モードの応答が相殺する周波数では，反共振による谷が現れる。
+各パネルの縦軸範囲は異なるので，振幅の大小は目盛の数値で比較する。
+
+\newpage
+\section*{11. 共振・反共振をもう一歩詳しく理解する}
+\subsection*{11.1 モードの寄与は2つの成分の積で決まる}
+周波数応答の分子 $R_{l,r}=\phi_l^{(r)}\phi_{30}^{(r)}$ を数値で示す。
+\begin{center}\begin{tabular}{rrrr}\toprule
+次数 & $R_{10,r}$ & $R_{20,r}$ & $R_{30,r}$\\\midrule
+\ResidueRows\bottomrule\end{tabular}\end{center}
+質点30を加振するとき，$\phi_{30}^{(r)}$ がモードへの力の入りやすさ，
+$\phi_l^{(r)}$ がそのモードの動きを観測しやすいかを表す。
+質点30で観測する場合は分子が $(\phi_{30}^{(r)})^2\ge0$ だが，
+質点10や20への伝達応答では正負が変わる。
+
+\subsection*{11.2 1次共振付近の大きさを概算する}
+$\omega=\omega_r$ で単一モードの項を評価すると，
+\[
+G_{l,30}^{(r)}(j\omega_r)=\frac{R_{l,r}}{j\beta_p\omega_r^3},\qquad
+|G_{l,30}^{(r)}(j\omega_r)|=\frac{|R_{l,r}|}{\beta_p\omega_r^3}.
+\]
+たとえば1次の30番応答では，$\phi_{30}^{(1)}\simeq0.253477$ から
+\[
+|G_{30,30}^{(1)}(j\omega_1)|\simeq
+\frac{(0.253477)^2}{10^{-4}(16.329896)^3}
+\simeq 1.48\times10^{-1}\ \mathrm{m/N}.
+\]
+これは1次モードだけの概算であり，全応答では他の29モードも加える。
+また，実際の最大値の周波数は非減衰固有振動数と厳密には一致しない。
+
+\subsection*{11.3 ピークを取り逃がさない周波数刻み}
+軽減衰でモードが十分離れていると，半値幅の近似は $\Delta f\simeq2\zeta_rf_r$。
+1次では約 $0.00424$ Hzしかないため，粗い刻みではピークを見落とす。
+保存したプログラムは全域を0.002 Hz刻みにし，各 $f_r$ の前後0.12 Hzを0.00015 Hz刻みで追加し，
+$f_r$ そのものも評価する。これは表示を滑らかにするための細密サンプリングであり，応答値の補間ではない。
+
+\newpage
+\section*{12. 計算が正しいか確認する}
+\subsection*{12.1 正規化・固有値問題・直接解の照合}
+丸め前の数値での確認結果は次の通りである。
+\begin{align*}
+\max_{r,s}|(\Ph\TT\M\Ph-\boldsymbol{I})_{rs}|&=1.67\times10^{-15},\\
+\frac{\|\K\Ph-\M\Ph\boldsymbol{\Lambda}\|_F}{\|\K\Ph\|_F}&=5.92\times10^{-16}.
+\end{align*}
+さらに，モード和による3観測点の応答を，動剛性行列の直接解
+\begin{lstlisting}
+e30 = np.eye(30)[:,29]
+D = K - w0**2*M + 1j*1e-4*w0*K
+direct = np.linalg.solve(D, e30)[[9,19,29]]
+\end{lstlisting}
+と比較した。$w_0$ は確認する周波数の角振動数である。
+0，0.1，$f_1$，$f_6$，37.123，90，100 Hzにおける相対誤差の最大値は
+$8.06\times10^{-12}$ 未満だった。これは抽出した3成分のベクトルのノルムで比較した値である。
+
+\subsection*{12.2 静的変位でも確認できる}
+$\omega=0$ では慣性力と減衰力がなくなるので $\K\XX=\FF$ となる。
+質点30に単位力を加えると，すべてのばねに1 Nの力が伝わる。
+ばね $i$ の伸びは $1/k_i$ だから，質点 $l$ の変位は
+\[
+G_{l,30}(0)=\sum_{i=1}^{l}\frac{1}{k_i}.
+\]
+したがって，
+\begin{align*}
+G_{10,30}(0)&=\frac{10}{1.2\times10^5}=8.333333\times10^{-5}\ \mathrm{m/N},\\
+G_{20,30}(0)&=\frac{10}{1.2\times10^5}+\frac{10}{1.0\times10^5}
+=1.833333\times10^{-4}\ \mathrm{m/N},\\
+G_{30,30}(0)&=\frac{10}{1.2\times10^5}+\frac{10}{1.0\times10^5}+\frac{10}{0.8\times10^5}
+=3.083333\times10^{-4}\ \mathrm{m/N}.
+\end{align*}
+グラフの左端の値と一致する。さらに $\omega\to\infty$ では
+$\boldsymbol{G}\simeq-\M^{-1}/\omega^2$ となるため，直接加振点の応答はおおむね $1/\omega^2$ で小さくなる。
+
+\subsection*{よくある間違い}
+右端に余分なばねを足す，境界の対角剛性を $2k_i$ とする，Hzとrad/sを混同する，
+ユークリッド長だけで正規化する，6モードだけで100 Hzまで描く，モードごとの絶対値を足す，
+という誤りは上記の確認によって検出しやすい。
+
+\newpage
+\section*{13. プログラムと出力ファイルの使い方}
+課題を解くために使用したプログラムは \texttt{solve.py} として保存してある。
+このプログラムは質量・剛性行列の作成，固有値解析，減衰比，周波数応答，数値照合，
+図・CSV・数値表の生成までを実行する。以前作成した偶数・奇数の両条件を再現できる。
+今回読むべき結果は \texttt{even} と付くファイルである。
+
+\subsection*{13.1 計算を再実行する}
+ターミナルで \texttt{report/1/solution/} に移動し，Pythonの仮想環境を作って実行する。
+\begin{lstlisting}[language=bash]
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python solve.py
+\end{lstlisting}
+計算にはPythonと \texttt{numpy}，\texttt{scipy}，\texttt{matplotlib} が必要である。
+再実行すると保存済みの数値データ・図・数値表は再生成される。
+他のレポートと同様に，PDFはupLaTeXとdvipdfmxで生成する。Makefileにより，本文と数値表を分けて管理する。
+\begin{lstlisting}[language=bash]
+make
+make report
+make explanation
+make calculate
+make clean
+\end{lstlisting}
+\texttt{make\_detail\_tables.py} は保存済みCSVから本解説の表を生成する補助プログラムである。
+課題の物理計算本体は \texttt{solve.py} に残してある。
+
+\texttt{make} は提出用と解説の両PDF，\texttt{make report} と\texttt{make explanation} はそれぞれ一方を生成する。\texttt{make calculate} は数値計算をやり直す。\texttt{make clean} はLaTeXの中間ファイルだけを整理し，PDF・プログラム・データを残す。
+
+\subsection*{13.2 主な出力の内容}
+\begin{center}\small\begin{tabular}{ll}\toprule
+ファイル & 内容\\\midrule
+\texttt{report\_even.pdf} & 偶数条件の提出用レポート\\
+\texttt{explanation\_even.pdf} & 本解説\\
+\texttt{data/frequencies\_damping.csv} & 30次までの振動数と減衰比\\
+\texttt{data/modes.csv} & 行が質点，列がモードの全成分\\
+\texttt{data/frf\_even.csv} & 周波数と3観測点のgain\\
+\texttt{data/modal\_data.npz} & $\M,\K,\Ph,\omega_r,f_r$ の保存データ\\
+\texttt{data/verification.txt} & 数値照合の誤差\\\bottomrule
+\end{tabular}\end{center}
+\texttt{modes.csv} の先頭列は質点番号であり，その後にモード1～30が並ぶ。
+\texttt{frf\_even.csv} の列は周波数[Hz]，$|G_{10,30}|$，$|G_{20,30}|$，$|G_{30,30}|$ [m/N]の順である。
+
+\subsection*{参照した授業資料}
+課題文「2026年度後期1 モード解析特論 課題(1)」および
+「第07章 多自由度減衰系の強制振動」の式(7.2)--(7.7)，(7.15)--(7.17)，(7.30)--(7.34)，(7.44)。
+本解説の計算条件は課題文，正規化とモード展開はこれらの講義式に基づく。

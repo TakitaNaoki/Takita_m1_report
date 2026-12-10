@@ -1,0 +1,202 @@
+\section{全体系の直接解との同値性と成立条件}
+\subsection*{合成が全体系の式を厳密に満たすこと}
+二つの分系の変位を縦に並べた21次元ベクトルを
+$\boldsymbol q=(\boldsymbol X^{(1)\mathsf T},\boldsymbol X^{(2)\mathsf T})^{\mathsf T}$とする。
+全体系の20次元ベクトル$\boldsymbol X$から，点10を二度取り出す行列$T$を
+\begin{equation}
+(T\boldsymbol X)_a=X_a\ (1\le a\le10),\qquad
+(T\boldsymbol X)_{a+1}=X_a\ (10\le a\le20)
+\end{equation}
+で定義する。変位の連続条件を満たす$\boldsymbol q$は一意に
+$\boldsymbol q=T\boldsymbol X$と書ける。
+分系$s$の点$a$に対応する成分だけが1の単位ベクトルを$\boldsymbol e_a^{(s)}$とする。
+分系2の$\boldsymbol e_{10}^{(2)}$は，11次元ベクトルの第1成分が1となる。
+\begin{equation}
+D_0=\begin{bmatrix}D^{(1)}&0\\0&D^{(2)}\end{bmatrix},\qquad
+\boldsymbol c=\begin{bmatrix}\boldsymbol e_{10}^{(1)}\\-\boldsymbol e_{10}^{(2)}\end{bmatrix},\qquad
+\boldsymbol p=\begin{bmatrix}\boldsymbol e_5^{(1)}\F\\\boldsymbol0_{11}\end{bmatrix}
+\end{equation}
+とする。ここで$D^{(s)}=D^{(s)}(\omega)$である。
+分系の式と連続条件は
+\begin{equation}
+D_0\boldsymbol q=\boldsymbol p-\boldsymbol c\R,\qquad
+\boldsymbol c^{\mathsf T}\boldsymbol q=0
+\label{eq:stacked-system}
+\end{equation}
+となる。第2節で確認した質量と剛性の再結合から
+\begin{equation}
+T^{\mathsf T}D_0T=D(\omega),\qquad
+T^{\mathsf T}\boldsymbol c=\boldsymbol0,\qquad
+T^{\mathsf T}\boldsymbol p=\boldsymbol e_5\F
+\end{equation}
+が成り立つ。式\eqref{eq:stacked-system}に$\boldsymbol q=T\boldsymbol X$を代入し，
+左から$T^{\mathsf T}$を掛けると，
+\begin{align}
+T^{\mathsf T}D_0T\boldsymbol X
+&=T^{\mathsf T}\boldsymbol p-T^{\mathsf T}\boldsymbol c\R,\\
+D(\omega)\boldsymbol X&=\boldsymbol e_5\F
+\end{align}
+となる。これは式\eqref{eq:whole-dynamic}そのものであり，
+全体系が正則であれば解の一意性から合成解と直接解は一致する。
+
+\subsection*{全体系の解から結合力を復元できること}
+逆に，全体系の式を満たす任意の$\boldsymbol X$から$\boldsymbol q=T\boldsymbol X$を作る。
+$T$は点1--20の値をすべて含むため階数20であり，$T^{\mathsf T}$の核の次元は
+$21-20=1$である。非零ベクトル$\boldsymbol c$は$T^{\mathsf T}\boldsymbol c=0$を満たすので，
+$\ker T^{\mathsf T}=\operatorname{span}\{\boldsymbol c\}$となる。
+分系方程式の残差を$\boldsymbol r=\boldsymbol p-D_0T\boldsymbol X$と置けば，
+\begin{equation}
+T^{\mathsf T}\boldsymbol r
+=\boldsymbol e_5\F-D(\omega)\boldsymbol X=\boldsymbol0.
+\end{equation}
+したがって，ある一意の$\R$に対して$\boldsymbol r=\boldsymbol c\R$と書ける。
+さらに$\boldsymbol c^{\mathsf T}\boldsymbol c=2$より
+\begin{equation}
+\R=\frac12\boldsymbol c^{\mathsf T}\boldsymbol r,
+\qquad D_0\boldsymbol q=\boldsymbol p-\boldsymbol c\R
+\end{equation}
+が得られ，分系の式と変位の連続条件がともに復元される。
+ここでの$1/2$は$\boldsymbol c$の長さから生じ，合成式に質量分割の係数を付ける意味ではない。
+
+\newpage
+\subsection*{逆行列と除算が可能な条件}
+以上の計算を通常の逆行列として実行する条件は
+\begin{equation}
+\det D^{(1)}(\omega)\ne0,\qquad
+\det D^{(2)}(\omega)\ne0,\qquad
+S(\omega):=\G{1}{10}{10}+\G{2}{10}{10}\ne0
+\label{eq:regularity}
+\end{equation}
+である。$D_0$が可逆な場合，式\eqref{eq:stacked-system}から
+\begin{align}
+\boldsymbol q&=D_0^{-1}\boldsymbol p-D_0^{-1}\boldsymbol c\R,\\
+0&=\boldsymbol c^{\mathsf T}D_0^{-1}\boldsymbol p
+-\boldsymbol c^{\mathsf T}D_0^{-1}\boldsymbol c\R
+=\G{1}{10}{5}\F-S(\omega)\R
+\end{align}
+と再び式\eqref{eq:detailed-force}が得られる。
+$S\ne0$なら$\R$が一意に定まり，続いて$\boldsymbol q$も一意に定まる。
+全体系の正則性との関係も，同次方程式から確認できる。
+\begin{itemize}
+\item $S\ne0$の場合，無加振$\boldsymbol p=\boldsymbol0$では
+$0=-S\R$より$\R=0$，したがって$\boldsymbol q=\boldsymbol0$となる。
+上で示した逆向きの対応により，全体系の同次解も$\boldsymbol X=\boldsymbol0$だけである。
+ゆえに正方行列$D(\omega)$は正則である。
+\item $S=0$の場合，$\R\ne0$を選び，
+$\boldsymbol q=-D_0^{-1}\boldsymbol c\R$と置く。
+$D_0$は可逆かつ$\boldsymbol c\ne0$なので$\boldsymbol q\ne\boldsymbol0$であり，
+$\boldsymbol c^{\mathsf T}\boldsymbol q=-S\R=0$も満たす。
+そこで$\boldsymbol q=T\boldsymbol X$と書けば$\boldsymbol X\ne\boldsymbol0$であり，
+$D(\omega)\boldsymbol X=\boldsymbol0$となるため，全体系は特異である。
+\end{itemize}
+したがって，両分系が正則な範囲では，$S\ne0$と全体系の正則性は同値である。
+
+\newpage
+\section{特異な周波数の扱いと静的極限}
+\subsection*{分系の共振と全体系の共振は区別する}
+分系の固有振動数では$D^{(s)}$が特異となり，その逆行列としての$G^{(s)}$は存在しない。
+ただし，その周波数が全体系の固有振動数でもあるとは限らない。
+逆行列の各成分は余因子を行列式で割ったものであるため，
+各$G^{(s)}$と全体系の$D^{-1}$の成分は$\omega^2$の有理関数である。
+第7節で共通の正則領域における一致を示したので，分母を払えば多項式恒等式となる。
+よって，合成式と直接解は有理関数として同一である。
+全体系の$D(\omega_0)$が可逆なら$D^{-1}$は$\omega_0$で連続であり，
+式\eqref{eq:detail-final}の見掛けの特異性は除去可能である。
+整理した有理関数の値，または近傍からの極限は，有限な直接解\eqref{eq:direct-h}と一致する。
+各分系の発散する値を個別に数値代入する方法は用いない。
+
+全体系の固有振動数では$D^{-1}$自体が存在せず，一般には共振が生じる。
+ただし，特定の入出力成分ではモードの節によって分子と分母が同時にゼロとなり，
+スカラー関数の極が相殺される場合がある。
+この場合の有限な極限値と，特異な振幅方程式に対する解の存在・一意性は区別する。
+
+\subsection*{$\omega=0$で分系2の逆行列を直接使えない理由}
+分系2は両端が自由なため，一様変位を与えてもばねは伸びない。
+分系2の任意の実変位ベクトル$\boldsymbol z$に対して
+\begin{equation}
+\boldsymbol z^{\mathsf T}K^{(2)}\boldsymbol z
+=\sum_{j=11}^{20}k_j(z_j-z_{j-1})^2\ge0
+\end{equation}
+であり，$k_j>0$なので等号が成立するのは$z_{10}=z_{11}=\cdots=z_{20}$の場合だけである。
+したがって，$\ker K^{(2)}=\operatorname{span}\{\boldsymbol1\}$であり，
+零固有値は1個，残る10個の一般化固有値は正となる。
+全質量を
+\begin{equation}
+M_{2,\mathrm{tot}}=\frac{m_{10}}2+\sum_{j=11}^{20}m_j
+\end{equation}
+とすれば，質量正規化した剛体モードは
+\begin{equation}
+\boldsymbol\phi_0=\frac{\boldsymbol1}{\sqrt{M_{2,\mathrm{tot}}}},\qquad
+\boldsymbol\phi_0^{\mathsf T}M^{(2)}\boldsymbol\phi_0=1.
+\end{equation}
+弾性モードも$\boldsymbol\phi_p^{\mathsf T}M^{(2)}\boldsymbol\phi_q=\delta_{pq}$
+（$0\le p,q\le10$）を満たすように質量正規化する。
+その弾性モードを$\boldsymbol\phi_q$，固有角振動数を$\Omega_q>0$とする。
+$M^{(2)}$は正定値なので，
+$(M^{(2)})^{-1/2}K^{(2)}(M^{(2)})^{-1/2}$は実対称行列であり，
+11個の固有ベクトルを完全な直交基底に選べる。
+これを$(M^{(2)})^{-1/2}$で戻すと，上の質量正規化した完全モード基底が得られる。
+
+\newpage
+\subsection*{完全モード基底から逆行列を導く}
+$\Phi=[\boldsymbol\phi_0,\boldsymbol\phi_1,\ldots,\boldsymbol\phi_{10}]$，
+$\Lambda=\operatorname{diag}(0,\Omega_1^2,\ldots,\Omega_{10}^2)$と置くと，
+\begin{equation}
+K^{(2)}\Phi=M^{(2)}\Phi\Lambda,\qquad
+\Phi^{\mathsf T}M^{(2)}\Phi=I.
+\end{equation}
+$\Phi$は正則なので，第2式より$\Phi^{-1}=\Phi^{\mathsf T}M^{(2)}$，
+したがって$\Phi\Phi^{\mathsf T}=(M^{(2)})^{-1}$である。
+固有方程式から
+\begin{align}
+D^{(2)}(\omega)\Phi
+&=(K^{(2)}-\omega^2M^{(2)})\Phi\notag\\
+&=M^{(2)}\Phi(\Lambda-\omega^2I),\\
+D^{(2)}(\omega)\Phi(\Lambda-\omega^2I)^{-1}\Phi^{\mathsf T}
+&=M^{(2)}\Phi\Phi^{\mathsf T}=I
+\end{align}
+となる。よって，分系2の固有振動数を除けば
+\begin{align}
+G^{(2)}(\omega)
+&=\Phi(\Lambda-\omega^2I)^{-1}\Phi^{\mathsf T}\notag\\
+&=-\frac{\boldsymbol\phi_0\boldsymbol\phi_0^{\mathsf T}}{\omega^2}
++\sum_{q=1}^{10}\frac{\boldsymbol\phi_q\boldsymbol\phi_q^{\mathsf T}}{\Omega_q^2-\omega^2}
+\end{align}
+となる。全11モードを含むため，この式にはモード打切りの近似はない。
+弾性モードの和は$\omega=0$の近傍で有限なので，
+\begin{equation}
+\G{2}{10}{10}
+=-\frac1{\omega^2M_{2,\mathrm{tot}}}+O(1).
+\end{equation}
+分系1でも実変位ベクトル$\boldsymbol z$を考え，$z_0=0$とすると，
+$\boldsymbol z^{\mathsf T}K^{(1)}\boldsymbol z=\sum_{j=1}^{10}k_j(z_j-z_{j-1})^2>0$
+（$\boldsymbol z\ne\boldsymbol0$）となるため，$K^{(1)}$は正定値である。
+したがって，そのコンプライアンスは$\omega=0$で有限である。
+$S(\omega)=-1/(\omega^2M_{2,\mathrm{tot}})+c(\omega)$とし，有限な残りの項を$c(\omega)=O(1)$と書くと，
+\begin{equation}
+\frac1{S(\omega)}
+=\frac{-\omega^2M_{2,\mathrm{tot}}}{1-\omega^2M_{2,\mathrm{tot}}c(\omega)}
+=-\omega^2M_{2,\mathrm{tot}}+O(\omega^4).
+\end{equation}
+これを式\eqref{eq:detailed-force}と式\eqref{eq:detail-final}に代入すれば，
+\begin{align}
+\frac{\R}{\F}&=O(\omega^2),\\
+\lim_{\omega\to0}H_{3,5}(\omega)&=G^{(1)}_{3-5}(0).
+\end{align}
+静的なばね力を$N_j=k_j[X_j(0)-X_{j-1}(0)]$（$1\le j\le20$）とし，
+右端に外部ばねがないことを$N_{21}=0$で表す。
+各質点の静的つり合いは
+\begin{equation}
+N_j-N_{j+1}=\delta_{j5}F_5(0),\qquad1\le j\le20
+\end{equation}
+である。点$j$から20まで足すと中間のばね力が相殺され，
+\begin{equation}
+N_j-N_{21}=\sum_{a=j}^{20}\delta_{a5}F_5(0),\qquad
+N_j=\begin{cases}F_5(0),&1\le j\le5,\\0,&6\le j\le20.\end{cases}
+\end{equation}
+したがって，点3の変位は$x_0=0$からばね1--3の伸びを足したものとなる。
+\begin{equation}
+X_3(0)=\frac{F_5(0)}{k_1}+\frac{F_5(0)}{k_2}+\frac{F_5(0)}{k_3},\qquad
+\boxed{H_{3,5}(0)=\sum_{j=1}^{3}\frac1{k_j}}.
+\end{equation}
+このように，分系2の逆行列が存在しない0 Hzでも，全体系の静的応答は定まる。

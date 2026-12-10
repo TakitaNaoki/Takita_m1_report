@@ -1,0 +1,149 @@
+\documentclass[a4paper,11pt,uplatex,dvipdfmx]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[jis2004,deluxe]{otf}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr}
+\usepackage[dvipdfmx,unicode,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small モード解析特論\quad 課題(4)}\fancyfoot[C]{\thepage}
+\begin{document}
+\begin{center}
+{\Large モード解析特論\quad 課題(4)}\\[5pt]
+20自由度系の固有振動数と拘束モード型部分構造合成\\[5pt]
+学籍番号\ 243160\qquad 氏名\ 滝田直輝
+\end{center}
+\section*{(1) 全系の運動方程式と固有振動数}
+各質点の右向き変位を $x_j(t)$ とする。左端は固定され、右端は自由である。
+質量およびばね定数は
+\[
+m_j=\begin{cases}1.4&1\le j\le10\\1.2&11\le j\le20\end{cases}\!\mathrm{kg},\qquad
+k_j=\begin{cases}1.2\times10^5&1\le j\le10\\1.0\times10^5&11\le j\le20\end{cases}\!\mathrm{N/m}
+\]
+である。ばね $k_j$ は質点 $j-1$ と $j$ の間にあり、$x_0=0$ とする。各質点の運動方程式は
+\begin{align}
+m_1\ddot x_1+(k_1+k_2)x_1-k_2x_2&=0,\\
+m_j\ddot x_j-k_jx_{j-1}+(k_j+k_{j+1})x_j-k_{j+1}x_{j+1}&=0\quad(2\le j\le19),\\
+m_{20}\ddot x_{20}-k_{20}x_{19}+k_{20}x_{20}&=0.
+\end{align}
+したがって $\boldsymbol{x}=(x_1,\ldots,x_{20})^T$ に対して
+\begin{equation}
+ M\ddot{\boldsymbol{x}}+K\boldsymbol{x}=\boldsymbol{0},\qquad M=\operatorname{diag}(m_1,\ldots,m_{20})
+\end{equation}
+となる。$K$ の非零成分は
+\[
+ K_{jj}=k_j+k_{j+1}\ (j=1,\ldots,19),\quad K_{20,20}=k_{20},\quad
+ K_{j,j+1}=K_{j+1,j}=-k_{j+1}
+\]
+である。調和振動 $\boldsymbol{x}=\boldsymbol{\phi}e^{\mathrm{i}\omega t}$ を代入すると
+\begin{equation}
+ K\boldsymbol{\phi}=\omega^2M\boldsymbol{\phi},\qquad f=\frac{\omega}{2\pi}
+\end{equation}
+を得る。一般化対称固有値問題を解き、小さい順に並べた結果を3ページの表に示す。
+全20個の固有振動数は $3.72634$--$92.38833\,\mathrm{Hz}$ であり、指定された範囲に収まる。
+\section*{(2) 拘束モード型モード合成法}
+\subsection*{分系の構成}
+結合点を質点10とし、その質量を各分系に $m_{10}/2=0.7\,\mathrm{kg}$ ずつ配分する。
+分系1の内部変位は $\boldsymbol{x}_{e1}=(x_1,\ldots,x_9)^T$、分系2の内部変位は
+$\boldsymbol{x}_{e2}=(x_{11},\ldots,x_{20})^T$ とする。共通の結合変位を $x_c=x_{10}$ とする。
+分系1はばね $k_1,\ldots,k_{10}$、分系2は $k_{11},\ldots,k_{20}$ を含む。
+分系単独の結合点剛性は、それぞれ $k_{10}$ および $k_{11}$ である。
+結合時には質量・剛性を加算するため、結合点の質量は $m_{10}$、剛性対角成分は
+$k_{10}+k_{11}$ に戻る。
+\newpage
+\subsection*{内部拘束モードと静的拘束変形}
+各分系を内部 $e$、結合点 $c$ の順に並べ、質量・剛性をブロック分割する。
+結合点を固定して
+\begin{equation}
+ K_{ee}^{(s)}\boldsymbol{\phi}^{(s)}_r
+ =\lambda^{(s)}_rM_{ee}^{(s)}\boldsymbol{\phi}^{(s)}_r,\qquad
+ (\Phi_s)^TM_{ee}^{(s)}\Phi_s=I\quad(s=1,2)
+\end{equation}
+を解く。小さい固有値から $p_s$ 個のモードを採用して $\Phi_s$ を構成する。
+一方、結合点に単位変位を与えた静的変形は
+\begin{equation}
+ \boldsymbol{\psi}_s=-(K_{ee}^{(s)})^{-1}K_{ec}^{(s)}
+\end{equation}
+である。分系1では左固定端と結合点間のばねが等しいため、変位は直線的に増加する。
+分系2は右自由端なので、内部質点が結合点と同じだけ移動し、ばねは変形しない。従って
+\[
+ \boldsymbol{\psi}_1=(0.1,0.2,\ldots,0.9)^T,\qquad
+ \boldsymbol{\psi}_2=(1,1,\ldots,1)^T.
+\]
+内部変位を $\boldsymbol{x}_{es}\simeq\Phi_s\boldsymbol{\eta}_s+\boldsymbol{\psi}_sx_c$
+と表し、結合条件 $x_{10}^{(1)}=x_{10}^{(2)}=x_c$ を課す。
+全系の物理座標の順序を $(\boldsymbol{x}_{e1},x_c,\boldsymbol{x}_{e2})$ とすると
+\begin{equation}
+ \boldsymbol{x}\simeq T\boldsymbol{q},\qquad
+ T=\begin{bmatrix}\Phi_1&0&\boldsymbol{\psi}_1\\0&0&1\\0&\Phi_2&\boldsymbol{\psi}_2\end{bmatrix},\qquad
+ \boldsymbol{q}=\begin{bmatrix}\boldsymbol{\eta}_1\\\boldsymbol{\eta}_2\\x_c\end{bmatrix}.
+\end{equation}
+これを全系の運動方程式に代入し、左から $T^T$ を掛けると、縮小系は
+\begin{equation}
+ M_r\ddot{\boldsymbol{q}}+K_r\boldsymbol{q}=0,\qquad M_r=T^TMT,\quad K_r=T^TKT
+\end{equation}
+となる。分系を変換して結合点で加算しても同じ行列を得る。
+質量行列のモード座標と結合変位の間の非対角項も省略せず保持する。
+例えば結合点成分は
+\[
+(M_r)_{cc}=m_{10}+\boldsymbol{\psi}_1^TM_{ee}^{(1)}\boldsymbol{\psi}_1
++\boldsymbol{\psi}_2^TM_{ee}^{(2)}\boldsymbol{\psi}_2=17.39\,\mathrm{kg},\qquad
+(K_r)_{cc}=1.2\times10^4\,\mathrm{N/m}.
+\]
+$K_r\boldsymbol{v}=\omega_r^2M_r\boldsymbol{v}$ を解いて縮小系の固有振動数を求める。
+学籍番号は偶数なので、採用する内部モード数と結合後の自由度は次の通りである。
+\begin{center}\begin{tabular}{cccc}\toprule
+パターン&$p_1$&$p_2$&全自由度 $p_1+p_2+1$\\\midrule
+1&9&10&20\\2&7&6&14\\3&5&3&9\\\bottomrule
+\end{tabular}\end{center}
+\newpage
+\subsection*{計算結果と比較}
+比較の基準を全系の直接解 $f_j$ とし、相対誤差を $\varepsilon_j=100(f_{r,j}-f_j)/f_j$ と定義する。
+表中の振動数の単位は Hz、誤差の単位は \% である。各縮小系の固有値は小さい順に対応させた。
+存在しない高次固有値は「--」とした。
+\begin{center}\scriptsize
+\begin{tabular}{rrrrrrrr}\toprule
+&厳密解&\multicolumn{2}{c}{パターン1}&\multicolumn{2}{c}{パターン2}&\multicolumn{2}{c}{パターン3}\\
+次数&$f_j$&$f_{r,j}$&$\varepsilon_j$&$f_{r,j}$&$\varepsilon_j$&$f_{r,j}$&$\varepsilon_j$\\\midrule
+1 & 3.72634 & 3.72634 & 0.0000 & 3.72635 & 0.0002 & 3.72647 & 0.0034 \\
+2 & 10.40154 & 10.40154 & 0.0000 & 10.40175 & 0.0020 & 10.40499 & 0.0332 \\
+3 & 17.77066 & 17.77066 & 0.0000 & 17.77137 & 0.0040 & 17.78303 & 0.0696 \\
+4 & 24.28182 & 24.28182 & 0.0000 & 24.28519 & 0.0139 & 24.34624 & 0.2653 \\
+5 & 31.40210 & 31.40210 & 0.0000 & 31.40541 & 0.0105 & 31.47666 & 0.2374 \\
+6 & 37.58931 & 37.58931 & 0.0000 & 37.60589 & 0.0441 & 38.14191 & 1.4701 \\
+7 & 44.30081 & 44.30081 & 0.0000 & 44.30865 & 0.0177 & 47.99022 & 8.3281 \\
+8 & 50.01244 & 50.01244 & 0.0000 & 50.06829 & 0.1117 & 58.64078 & 17.2524 \\
+9 & 56.16375 & 56.16375 & 0.0000 & 56.17700 & 0.0236 & 68.83235 & 22.5566 \\
+10 & 61.26077 & 61.26077 & 0.0000 & 61.43086 & 0.2777 & -- & -- \\
+11 & 66.71141 & 66.71141 & 0.0000 & 66.72923 & 0.0267 & -- & -- \\
+12 & 71.07224 & 71.07224 & 0.0000 & 71.84795 & 1.0914 & -- & -- \\
+13 & 75.69322 & 75.69322 & 0.0000 & 78.66306 & 3.9235 & -- & -- \\
+14 & 79.22076 & 79.22076 & 0.0000 & 84.96927 & 7.2563 & -- & -- \\
+15 & 82.88957 & 82.88957 & 0.0000 & -- & -- & -- & -- \\
+16 & 85.52638 & 85.52638 & 0.0000 & -- & -- & -- & -- \\
+17 & 88.10190 & 88.10190 & 0.0000 & -- & -- & -- & -- \\
+18 & 89.87995 & 89.87995 & 0.0000 & -- & -- & -- & -- \\
+19 & 91.11399 & 91.11399 & 0.0000 & -- & -- & -- & -- \\
+20 & 92.38833 & 92.38833 & 0.0000 & -- & -- & -- & -- \\
+
+\bottomrule\end{tabular}\end{center}
+\subsection*{考察}
+パターン1では内部の全モードを保持するため、変換行列 $T$ は正方かつ正則である。
+この場合、$\boldsymbol{x}=T\boldsymbol{q}$ は座標変換であり、近似による自由度削減はない。
+従って固有振動数は全系の直接解と一致する。計算でも最大絶対差は
+$9.73\times10^{-14}\,\mathrm{Hz}$ であり、浮動小数点演算の丸め誤差の範囲であった。
+
+パターン2は自由度を20から14へ削減する。1--11次では最大誤差が約 $0.278\%$ であり、
+低次から中程度の次数まで良好な精度を維持する。一方、12次以降の誤差は増え、14次では約
+$7.26\%$ となる。パターン3は9自由度まで削減できるが、1--5次の最大誤差が約 $0.265\%$
+であるのに対し、6次で約 $1.47\%$、9次で約 $22.56\%$ となる。
+
+低周波数では、低次拘束モードと結合点変位に伴う静的変形で全系の変形をよく表せる。
+高周波数では省略した内部モードの寄与が無視できなくなり、誤差が大きくなる。
+ただし誤差は次数に対して必ずしも単調ではなく、各モードの変形が採用空間でどの程度表現できるかに依存する。
+本計算では、丸め誤差を除き縮小解は厳密解以上である。
+これは正定値の質量・剛性行列に対する Ritz 近似で許される変位空間を制限することと整合する。
+
+以上より、必要とする周波数帯域に応じて内部モード数を選択する必要がある。
+例えば本条件で5次までを対象とするならパターン3でも誤差は約 $0.27\%$ 以下だが、
+より高次まで同程度の精度が必要な場合はパターン2以上のモード数が望ましい。
+\end{document}

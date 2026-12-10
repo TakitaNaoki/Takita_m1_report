@@ -1,0 +1,167 @@
+\documentclass[10.5pt,a4paper,dvipdfmx,uplatex]{article}
+
+%% ============================================================
+%% レイアウト
+%% ============================================================
+\usepackage[truedimen,margin=25truemm]{geometry}
+
+%% ============================================================
+%% 日本語・フォント
+%% ============================================================
+\usepackage[jis2004,deluxe]{otf}
+\usepackage{newtxtext,newtxmath}
+
+%% ============================================================
+%% 数式・グラフィクス
+%% ============================================================
+\usepackage{graphicx,xcolor}
+\usepackage{amsmath,bm}
+
+%% ============================================================
+%% リスト・見出し・キャプション
+%% ============================================================
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+
+%% ============================================================
+%% 表・記号・配置
+%% ============================================================
+\usepackage{booktabs}
+\usepackage{pifont}
+\usepackage{float}
+
+%% ============================================================
+%% URL・参考文献
+%% ============================================================
+\usepackage{url}
+\usepackage{natbib}
+
+%% ============================================================
+%% ハイパーリンク
+%% ============================================================
+\usepackage[dvipdfmx,
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+]{hyperref}
+
+%% ============================================================
+%% cleveref・siunitx
+%% ============================================================
+\input{cleveref}
+\input{siunitx}
+
+%% ============================================================
+%% フォントサイズ
+%% ============================================================
+\AtBeginDocument{\fontsize{10.5pt}{12.6pt}\selectfont}
+
+%% ============================================================
+%% 段落
+%% ============================================================
+\setlength{\parindent}{1em}
+\setlength{\parskip}{4pt}
+
+%% ============================================================
+%% リスト余白
+%% ============================================================
+\setlist[itemize]{leftmargin=2.4em,labelsep=0.6em}
+\setlist[enumerate]{leftmargin=2.8em,labelsep=0.6em}
+
+%% ============================================================
+%% キャプション
+%% ============================================================
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Table}
+\captionsetup{font=footnotesize,labelsep=period}
+\captionsetup[table]{position=top}
+
+%% ============================================================
+%% 見出しフォーマット
+%% ============================================================
+\titleformat{\section}
+  {\fontsize{12pt}{14.4pt}\selectfont\gtfamily\bfseries}
+  {\thesection.}{0.5em}{}
+
+\titleformat{\subsection}
+  {\fontsize{10.5pt}{12.6pt}\selectfont\gtfamily\bfseries}
+  {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\fontsize{10.5pt}{12.6pt}\selectfont\gtfamily}
+  {\thesubsubsection}{0.5em}{}
+
+\titleformat{\paragraph}
+  {\fontsize{10.5pt}{12.6pt}\selectfont\gtfamily}
+  {\theparagraph}{0.5em}{}
+
+\titleformat{\subparagraph}
+  {\fontsize{10.5pt}{12.6pt}\selectfont\gtfamily}
+  {\thesubparagraph}{0.5em}{}
+
+\setcounter{secnumdepth}{3}
+
+%% ============================================================
+%% カスタムコマンド
+%% ============================================================
+\newcommand{\good}{\textcolor{black}{\ding{51}}}
+\newcommand{\bad}{\textcolor{black}{\ding{55}}}
+\newcommand{\bvec}[1]{\bm{#1}}
+\newcommand{\tv}[1]{\bm{\mathsf{#1}}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\DDt}[1]{\frac{\mathrm{D} #1}{\mathrm{D} t}}
+\newcommand{\Rey}{\mathit{Re}}
+\newcommand{\Str}{\mathit{St}}
+\newcommand{\Mach}{\mathit{Ma}}
+
+%% ============================================================
+%% natbib 設定
+%% ============================================================
+\bibpunct{（}{）}{;}{a}{}{: }
+\renewcommand{\bibname}{参考文献}
+
+%% ============================================================
+%% ドキュメント本体　←　ここから下に本文・参考文献を書く
+%% ============================================================
+\begin{document}
+
+\title{%
+  {\large 第二回書評レポート}\\[0.6em]
+  {\normalsize
+    飯尾潤（2007）『日本の統治構造――官僚内閣制から議院内閣制へ』中公新書\\
+    第三章・第四章・第五章
+  }
+}
+\author{
+  滝田直輝\\
+  \small 学籍番号：M243160
+}
+\date{2026年6月26日}
+\maketitle
+\thispagestyle{empty}
+
+%% 本文
+\input{contents/contents}
+
+%% ============================================================
+%% 参考文献　←　\begin{document} の内側・\end{document} の前
+%% ============================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem[飯尾(2007)]{iio2007}
+飯尾潤（2007）
+『日本の統治構造――官僚内閣制から議院内閣制へ』
+中公新書.
+
+\bibitem[佐藤・松崎(1986)]{sato1986}
+佐藤誠三郎・松崎哲久（1986）
+『自民党政権』
+中央公論社.
+
+\end{thebibliography}
+
+\end{document}
+

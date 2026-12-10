@@ -1,0 +1,124 @@
+\begin{center}{\LARGE モード解析特論　課題(1)}\\[5pt]
+{\large 30自由度系の固有値解析と周波数応答}\\[6pt]
+学籍番号\ M243160\quad 氏名\ 滝田直輝
+\end{center}
+\input{contents/problem.tex}
+\section*{(1) 非減衰系の運動方程式と固有振動数}
+右向きを変位の正方向とし，$\boldsymbol{x}=(x_1,\ldots,x_{30})\T$ とする。
+図の左端を固定端 $x_0=0$，右端を自由端とする。ばね $k_i$ は節点 $i-1$ と $i$ を接続する。
+運動方程式は
+\begin{align*}
+m_i\ddot x_i+k_i(x_i-x_{i-1})+k_{i+1}(x_i-x_{i+1})&=0\quad(1\le i\le29),\\
+m_{30}\ddot x_{30}+k_{30}(x_{30}-x_{29})&=0.
+\end{align*}
+したがって，$\boldsymbol{M}\ddot{\boldsymbol{x}}+\boldsymbol{K}\boldsymbol{x}=\boldsymbol{0}$ であり，
+\[
+\boldsymbol{M}=\operatorname{diag}(\underbrace{1.4,\ldots,1.4}_{10},\underbrace{1.2,\ldots,1.2}_{10},\underbrace{1.0,\ldots,1.0}_{10})\quad[\mathrm{kg}],
+\]
+\[
+\boldsymbol{K}=\begin{bmatrix}
+k_1+k_2&-k_2&&&0\\
+-k_2&k_2+k_3&-k_3&&\\
+&\ddots&\ddots&\ddots&\\
+&&-k_{29}&k_{29}+k_{30}&-k_{30}\\
+0&&&-k_{30}&k_{30}
+\end{bmatrix}.
+\]
+ここで $k_{1:10}=1.2\times10^5$，$k_{11:20}=1.0\times10^5$，
+$k_{21:30}=0.8\times10^5\ \mathrm{N/m}$ である。右下成分は $k_{30}$ となる。
+
+一般化固有値問題
+\[
+\boldsymbol{K}\boldsymbol{\phi}^{(r)}=\omega_r^2\boldsymbol{M}\boldsymbol{\phi}^{(r)},
+\qquad f_r=\frac{\omega_r}{2\pi}
+\]
+を解き，$f_r$ の昇順に並べた。モードベクトルは
+\[
+\boldsymbol{\phi}^{(r)}=\frac{\boldsymbol{v}^{(r)}}{\sqrt{\boldsymbol{v}^{(r)\mathsf T}\boldsymbol{M}\boldsymbol{v}^{(r)}}},
+\qquad\boldsymbol{\phi}^{(r)\mathsf T}\boldsymbol{M}\boldsymbol{\phi}^{(r)}=1
+\]
+と質量正規化する。全体の符号は第1成分が正になるように統一した。
+\begin{center}
+\begin{tabular}{rrr}\toprule 次数 $r$ & $f_r$ [Hz] & $\omega_r$ [rad/s]\\\midrule
+\ReportFrequencyRows
+\bottomrule\end{tabular}\end{center}
+\newpage
+\section*{(1) 1次から6次のモードベクトル（続き）}
+表の各列が $\boldsymbol{\phi}^{(r)}$ に対応する。単位は $\mathrm{kg}^{-1/2}$，数値は小数点以下6桁で示す。
+正規化は丸める前の数値に対して行った。全成分の符号を同時に反転しても同じモードを表す。
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{r*{6}{r}}\toprule
+質点 $i$ & $\phi_i^{(1)}$ & $\phi_i^{(2)}$ & $\phi_i^{(3)}$ & $\phi_i^{(4)}$ & $\phi_i^{(5)}$ & $\phi_i^{(6)}$\\\midrule
+\ReportModeRows
+\bottomrule\end{tabular}\end{center}
+\newpage
+\section*{(1) モード形状（続き）}
+横軸を質点番号，縦軸を質量正規化したモード成分として示す。節点0は固定端である。
+各点は離散的な質点の成分を表し，線は形状を見やすくするために結んだ。
+\begin{center}\includegraphics[width=\textwidth,height=.77\textheight,keepaspectratio]{figures/modes.pdf}\end{center}
+\noindent 図1　1次から6次のモード形状。点線は質量・ばね定数の領域境界を示す。
+1次は全質点が同符号で変位し，高次になるほど符号の反転が増える。
+\newpage
+\section*{(2) モード減衰比}
+減衰行列を $\boldsymbol{C}=\beta_p\boldsymbol{K}$，$\beta_p=10^{-4}\ \mathrm{s}$ とする。
+質量正規化したモード行列を $\boldsymbol{\Phi}$ とすると，
+\[
+\boldsymbol{\Phi}\T\boldsymbol{C}\boldsymbol{\Phi}=\beta_p\operatorname{diag}(\omega_r^2),
+\qquad 2\zeta_r\omega_r=\beta_p\omega_r^2.
+\]
+よって，モード減衰比は
+\[\boxed{\zeta_r=\frac{\beta_p\omega_r}{2}=10^{-4}\pi f_r}\]
+となり，高次ほどモード減衰比が大きくなる。
+\begin{center}\begin{tabular}{rrrr}\toprule 次数 $r$ & $f_r$ [Hz] & $\zeta_r$ & $100\zeta_r$ [\%]\\\midrule
+\ReportDampingRowsEven
+\bottomrule\end{tabular}\end{center}
+\noindent\small 注：設問(2)は「1次から6次」と括弧内の $i=1,\ldots,5$ が一致しないため，6次まで示した。\normalsize
+\section*{(3) 周波数応答関数の導出}
+調和外力の振幅ベクトルを $\boldsymbol{F}=\boldsymbol{e}_{30}F_{30}$ とし，
+$\boldsymbol{x}(t)=\boldsymbol{X}(j\omega)e^{j\omega t}$ を代入すると，
+\[
+\boldsymbol{D}(\omega)\boldsymbol{X}=\boldsymbol{e}_{30}F_{30},\qquad
+\boldsymbol{D}(\omega)=\boldsymbol{K}-\omega^2\boldsymbol{M}+j\beta_p\omega\boldsymbol{K}.
+\]
+$\boldsymbol{X}=\sum_{r=1}^{30}\boldsymbol{\phi}^{(r)}q_r$ と展開し，モードの直交性を用いると，
+\[
+q_r=\frac{\phi_{30}^{(r)}F_{30}}{\omega_r^2-\omega^2+j\beta_p\omega\omega_r^2}.
+\]
+したがって，求める3つの周波数応答関数は
+\[
+\boxed{G_{l,30}(j\omega)=\frac{X_l}{F_{30}}=
+\sum_{r=1}^{30}\frac{\phi_l^{(r)}\phi_{30}^{(r)}}{\omega_r^2-\omega^2+j\beta_p\omega\omega_r^2}}
+\quad(l=10,20,30).
+\]
+変位応答は $x_l(t)=F_{30}G_{l,30}(j\omega)e^{j\omega t}$ であり，実際の変位はその実部で表される。
+gainは $|G_{l,30}|$ [m/N] とした。
+\newpage
+\section*{(3) 周波数応答の計算結果（続き）}
+比例粘性減衰について，30モードすべてを重ね合わせた結果を図2に示す。
+横軸は $f=\omega/(2\pi)$ [Hz]，縦軸はgainの対数目盛である。
+\begin{center}\includegraphics[width=\textwidth,height=.72\textheight,keepaspectratio]{figures/frf_even.pdf}\end{center}
+\noindent 図2　30番質点加振に対する10，20，30番質点の周波数応答。
+左列は0--100 Hz，右列は0--30 Hzの拡大。縦点線は非減衰固有振動数を示す。
+
+共振の現れ方は $\phi_l^{(r)}\phi_{30}^{(r)}$ の値に依存し，同じ固有振動数でも観測点によりピークの大きさが異なる。
+伝達応答では各モードの寄与が相殺され，反共振による谷が現れる。
+比例粘性減衰では減衰比が高次ほど大きくなり，高周波域の共振は低周波域より幅広くなる。
+\newpage
+\section*{付録：全30次の固有振動数と計算の確認}
+\begin{center}\begin{tabular}{rr rr rr}\toprule
+次数 & $f_r$ [Hz] & 次数 & $f_r$ [Hz] & 次数 & $f_r$ [Hz]\\\midrule
+\ReportAllRows
+\bottomrule\end{tabular}\end{center}
+全30個の固有振動数は0--100 Hzに含まれ，剛体モード（0 Hz）は存在しない。
+質量正規化と固有値方程式について，丸め前の数値を用いて
+\[
+\max_{r,s}|(\boldsymbol{\Phi}\T\boldsymbol{M}\boldsymbol{\Phi}-\boldsymbol{I})_{rs}|<10^{-12},
+\qquad
+\frac{\|\boldsymbol{K}\boldsymbol{\Phi}-\boldsymbol{M}\boldsymbol{\Phi}\operatorname{diag}(\omega_r^2)\|_F}{\|\boldsymbol{K}\boldsymbol{\Phi}\|_F}<10^{-12}
+\]
+を確認した。また，複数の周波数（1次・6次の固有振動数を含む）でモード重ね合わせによる応答を
+$\boldsymbol{D}(\omega)\boldsymbol{X}=\boldsymbol{F}$ の直接解と照合し，相対誤差が $10^{-8}$ 未満であることを確認した。
+
+周波数刻みは基本0.002 Hzとし，各固有振動数の前後0.12 Hzをさらに0.00015 Hz刻みで補間した。
+計算にはPython（NumPy，SciPy，Matplotlib）を用いた。
+0 Hzでは $G_{l,30}(0)=(\boldsymbol{K}^{-1})_{l,30}=\sum_{i=1}^{l}1/k_i$ となる。

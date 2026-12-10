@@ -1,0 +1,47 @@
+\section{対象と全体系の運動方程式}
+学籍番号の末尾は0である。したがって，加振点は$i=5$，応答点は$l=3$であり，
+求める量は$H_{3,5}(\omega)=\X{3}/\F$である。
+課題の例題と同じ非減衰系を扱い，$m_j>0$，$k_j>0$とする。
+ばね$k_j$は点$j-1$と点$j$を結び，左端は$x_0=0$，右端20は自由端である。
+各点の変位と力は右向きを正とする。
+
+各質点にニュートンの運動方程式を適用する。点$j$の左側のばね力は
+$-k_j(x_j-x_{j-1})$，右側のばね力は$k_{j+1}(x_{j+1}-x_j)$である。
+両端を区別すると，全20自由度の式は次の三つの範囲で過不足なく表される。
+\begin{align}
+m_1\ddot x_1+(k_1+k_2)x_1-k_2x_2&=0,\label{eq:whole-first}\\
+m_j\ddot x_j-k_jx_{j-1}+(k_j+k_{j+1})x_j-k_{j+1}x_{j+1}
+&=\delta_{j5}f_5(t),\quad 2\le j\le19,\label{eq:whole-middle}\\
+m_{20}\ddot x_{20}-k_{20}x_{19}+k_{20}x_{20}&=0.\label{eq:whole-last}
+\end{align}
+ここで$\delta_{j5}$は$j=5$で1，それ以外で0となるクロネッカーのデルタである。
+この添字範囲の指定は，途中の質点に対する式もすべて含む。
+
+調和応答を$x_j(t)=\operatorname{Re}[X_j(\omega)e^{\mathrm{i}\omega t}]$，
+$f_5(t)=\operatorname{Re}[F_5(\omega)e^{\mathrm{i}\omega t}]$と置く。
+$\ddot x_j$の複素振幅は$(\mathrm{i}\omega)^2X_j=-\omega^2X_j$となるため，
+全体系の振幅方程式は
+\begin{equation}
+D(\omega)\boldsymbol X=\boldsymbol e_5F_5(\omega),\qquad
+D(\omega)=K-\omega^2M
+\label{eq:whole-dynamic}
+\end{equation}
+となる。$\boldsymbol e_5$は第5成分のみが1の20次元単位ベクトルである。
+各行列の全成分を明示すると，$1\le a,b\le20$に対して
+\begin{align}
+M_{ab}&=m_a\delta_{ab},\\
+K_{ab}&=
+\begin{cases}
+k_a+k_{a+1},&a=b,\ 1\le a\le19,\\
+k_{20},&a=b=20,\\
+-k_{a+1},&b=a+1,\ 1\le a\le19,\\
+-k_a,&b=a-1,\ 2\le a\le20,\\
+0,&\text{それ以外}
+\end{cases}\label{eq:whole-k}
+\end{align}
+である。$D(\omega)$が可逆であれば，直接解は
+\begin{equation}
+H_{3,5}(\omega)=\boldsymbol e_3^{\mathsf T}D(\omega)^{-1}\boldsymbol e_5
+\label{eq:direct-h}
+\end{equation}
+となる。以下では，この同じ応答を分系のコンプライアンスから求める。

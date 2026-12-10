@@ -1,0 +1,8 @@
+Full eigenproblem relative residual: 6.886e-16
+Pattern 1 max absolute difference Hz: 9.726e-14
+Subsystem mass/stiffness assembly: PASS
+Static constraints psi1=i/10, psi2=1: PASS
+Ritz eigenvalues >= exact: PASS
+Pattern 1: DOF=20; max error=0.000000%; first mode=3.72634035 Hz
+Pattern 2: DOF=14; max error=7.256329%; first mode=3.72634822 Hz
+Pattern 3: DOF=9; max error=22.556556%; first mode=3.72646692 Hz

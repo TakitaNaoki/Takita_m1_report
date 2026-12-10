@@ -1,0 +1,39 @@
+% !TeX root = report.tex
+% 用紙・余白・書体
+\documentclass[uplatex,dvipdfmx,a4paper,11pt,nomag]{jsarticle}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+% 表題、学籍番号、氏名。未記入の欄には罫線を表示する。
+\newcommand{\reporttitleblock}[3]{%
+  \begin{center}
+    {\Large\bfseries #1}\par\medskip
+    学籍番号\ \IfBlankTF{#2}{\rule{28mm}{0.4pt}}{#2}\qquad
+    氏名\ \IfBlankTF{#3}{\rule{35mm}{0.4pt}}{#3}
+  \end{center}%
+}
+
+\newcommand{\questionheading}[2]{\section*{設問#1\quad #2}}
+
+% 模式図の配置。画像があるときは出典付きのキャプション、作図中は挿入枠を表示する。
+\newcommand{\schematicfigure}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=.95\linewidth,height=42mm,keepaspectratio]{#1}
+      \caption{#2（#3）}
+    }{%
+      \fbox{\parbox[c][38mm][c]{.92\linewidth}{\centering 自作模式図の挿入位置}}
+      \caption{#2（作図予定）}
+    }
+    \label{#4}
+  \end{figure}%
+}
+
+% 引用順の番号と、URL・DOIを含む参考文献一覧。
+\bibliographystyle{unsrturl}
+\AddToHook{env/thebibliography/begin}{\small\raggedright\urlstyle{same}}
