@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.2-u2.02-251130-2.6 (utf8.uptex) (TeX Live 2026/Homebrew) (preloaded format=uplatex 2026.3.4)  6 DEC 2026 07:21
+This is e-upTeX, Version 3.141592653-p4.1.2-u2.02-251130-2.6 (utf8.uptex) (TeX Live 2026/Homebrew) (preloaded format=uplatex 2026.3.4)  10 DEC 2026 12:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -468,41 +468,75 @@ LaTeX Font Info:    Trying to load font information for OT1+lmss on input line
 (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/lm/ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Calculating math sizes for size <10.95001> on input line 34
-.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 3
-4.
+LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
+(Font)              scaled to size 12.15033pt on input line 22.
+LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
+(Font)              scaled to size 12.15033pt on input line 22.
+LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
+(Font)              scaled to size 12.15033pt on input line 22.
+LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
+(Font)              scaled to size 12.15033pt on input line 22.
+File: figures/radovich-plocher-fig1-1.png Graphic file (type bmp)
+<figures/radovich-plocher-fig1-1.png>
+LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
+(Font)              scaled to size 9.11275pt on input line 35.
+LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
+(Font)              scaled to size 9.11275pt on input line 35.
+ [1
+
+] [2] (build/report.bbl
+LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
+(Font)              scaled to size 9.11275pt on input line 6.
+LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
+(Font)              scaled to size 9.11275pt on input line 6.
+LaTeX Font Info:    Font shape `JT2/gt/m/it' in size <9.85501> not available
+(Font)              Font shape `JT2/gt/m/n' tried instead on input line 6.
+LaTeX Font Info:    Font shape `JT2/gt/m/n' will be
+(Font)              scaled to size 9.11275pt on input line 6.
+LaTeX Font Info:    Font shape `JY2/gt/m/it' in size <9.85501> not available
+(Font)              Font shape `JY2/gt/m/n' tried instead on input line 6.
+LaTeX Font Info:    Font shape `JY2/gt/m/n' will be
+(Font)              scaled to size 9.11275pt on input line 6.
+LaTeX Font Info:    Calculating math sizes for size <9.85501> on input line 10.
+
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
+0.
 
 (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-34.
+10.
 
 (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-34.
+10.
 
 (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95001> on input line 34.
+(Font)              <9.85501> on input line 10.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7.66496> on input line 34.
+(Font)              <6.89847> on input line 10.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5.475> on input line 34.
+(Font)              <4.9275> on input line 10.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 7.08765pt on input line 34.
+(Font)              scaled to size 6.37889pt on input line 10.
 LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 5.06264pt on input line 34.
+(Font)              scaled to size 4.55637pt on input line 10.
 LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
-(Font)              scaled to size 9.11275pt on input line 34.
-LaTeX Font Info:    Font shape `JY2/mc/m/n' will be
-(Font)              scaled to size 9.11275pt on input line 34.
- (build/report.bbl) [1
+(Font)              scaled to size 6.37889pt on input line 10.
+LaTeX Font Info:    Font shape `JT2/mc/m/n' will be
+(Font)              scaled to size 4.55637pt on input line 10.
+LaTeX Font Info:    Trying to load font information for OT1+lmtt on input line 
+35.
+
+(/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/lm/ot1lmtt.fd
+File: ot1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)) [3
 
 ] (build/report.aux)
  ***********
@@ -512,12 +546,12 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 9598 strings out of 468171
- 150168 string characters out of 5426014
- 566786 words of memory out of 5000000
- 38412 multiletter control sequences out of 15000+600000
- 655351 words of font info for 86 fonts, out of 8000000 for 9000
+ 9672 strings out of 468171
+ 151604 string characters out of 5426014
+ 569015 words of memory out of 5000000
+ 38474 multiletter control sequences out of 15000+600000
+ 666638 words of font info for 98 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 77i,7n,82p,269b,452s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 77i,5n,82p,708b,455s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on build/report.dvi (1 page, 2028 bytes).
+Output written on build/report.dvi (3 pages, 14252 bytes).
